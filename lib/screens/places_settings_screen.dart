@@ -15,6 +15,7 @@
 //     une déclaration de résidence légale (HOM-3).
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -22,13 +23,16 @@ import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
 import 'package:snowbird_in_usa_tracker/logic/input_limits.dart';
 import 'package:snowbird_in_usa_tracker/logic/presence_ledger.dart';
 import 'package:snowbird_in_usa_tracker/logic/presence_table.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/home_base.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/tracked_place.dart';
+import 'package:snowbird_in_usa_tracker/screens/count_window_label.dart';
 import 'package:snowbird_in_usa_tracker/screens/pickers.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_names.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/section_heading.dart';
+import 'package:snowbird_in_usa_tracker/screens/value_row.dart';
 import 'package:snowbird_in_usa_tracker/services/storage_service.dart';
 import 'package:snowbird_in_usa_tracker/state/presence_settings.dart';
 import 'package:snowbird_in_usa_tracker/state/trip_repository.dart';
@@ -120,6 +124,18 @@ class PlacesSettingsScreen extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           Text(strings.conventionExplain, style: theme.textTheme.bodySmall),
+          // EN: Said once under the list rather than on every place card: at
+          //     large text, repeating it pushed the next place far down.
+          // FR: Dit une seule fois sous la liste plutôt que sur chaque carte
+          //     de lieu : en grand texte, le répéter repoussait loin le lieu
+          //     suivant.
+          if (tracked != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              strings.placesWindowExplain,
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
           const Divider(height: 32),
           SectionHeading(
             strings.workHeading,
@@ -295,9 +311,195 @@ class _TrackedTile extends StatelessWidget {
               onChanged: (v) =>
                   guard(() => settings.updateTracked(item.copyWith(pinned: v))),
             ),
+            // EN: The extra period for this row (TBL-11). Tapping chooses or
+            //     changes it; the clear button removes it.
+            // FR: La période supplémentaire de cette rangée (TBL-11). Toucher
+            //     la choisit ou la change ; le bouton d'effacement la retire.
+            ValueRow(
+              label: strings.placesWindowLabel,
+              value: item.window == null
+                  ? strings.placesWindowNone
+                  : countWindowLabel(strings, item.window!),
+              onTap: () => _chooseWindow(context),
+              clearTooltip: '${strings.placesWindowRemove}: $name',
+              onClear: item.window == null
+                  ? null
+                  : () => guard(
+                        () =>
+                            settings.updateTracked(item.copyWith(window: null)),
+                      ),
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  // EN: Choose the kind, then its value: a number of days, or dates through
+  //     the shared picker, which never offers a date after today (a period
+  //     never reaches past today). Cancelling at any step changes nothing.
+  // FR: Choisir la sorte, puis sa valeur : un nombre de jours, ou des dates
+  //     avec le sélecteur commun, qui n'offre jamais de date après aujourd'hui
+  //     (une période ne dépasse jamais aujourd'hui). Annuler à toute étape ne
+  //     change rien.
+  Future<void> _chooseWindow(BuildContext context) async {
+    final strings = AppLocalizations.of(context);
+    final settings = context.read<PresenceSettings>();
+    final current = item.window;
+    final kind = await showDialog<CountWindowKind?>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: Text(strings.placesWindowLabel),
+        children: [
+          for (final (value, text) in [
+            (CountWindowKind.lastDays, strings.placesWindowLastDaysOption),
+            (
+              CountWindowKind.twelveMonthsTo,
+              strings.placesWindowTwelveMonthsOption,
+            ),
+            (CountWindowKind.range, strings.placesWindowRangeOption),
+          ])
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(dialogContext).pop(value),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(text),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (kind == null || !context.mounted) return;
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final earliest = DateTime(InputLimits.minTripYear);
+    CountWindow? chosen;
+    switch (kind) {
+      case CountWindowKind.lastDays:
+        final days = await showDialog<int>(
+          context: context,
+          builder: (_) => _DaysDialog(
+            initial: current?.kind == CountWindowKind.lastDays
+                ? current!.days
+                : CountWindow.suggestedDays,
+          ),
+        );
+        if (days != null) chosen = CountWindow.lastDays(days);
+      case CountWindowKind.twelveMonthsTo:
+        final end = await pickDate(
+          context,
+          initial: current?.kind == CountWindowKind.twelveMonthsTo &&
+                  !current!.end!.isAfter(today)
+              ? current.end!
+              : today,
+          first: earliest,
+          last: today,
+          help: strings.placesWindowEndHelp,
+        );
+        if (end != null) chosen = CountWindow.twelveMonthsTo(end);
+      case CountWindowKind.range:
+        final wasRange = current?.kind == CountWindowKind.range;
+        final from = await pickDate(
+          context,
+          initial: wasRange && !current!.start!.isAfter(today)
+              ? current.start!
+              : DateTime(today.year),
+          first: earliest,
+          last: today,
+          help: strings.placesWindowFromHelp,
+        );
+        if (from == null || !context.mounted) return;
+        final to = await pickDate(
+          context,
+          initial: wasRange &&
+                  !current!.end!.isAfter(today) &&
+                  !current.end!.isBefore(from)
+              ? current.end!
+              : today,
+          first: from,
+          last: today,
+          help: strings.placesWindowToHelp,
+        );
+        if (to != null) chosen = CountWindow.range(from, to);
+    }
+    final picked = chosen;
+    if (picked == null || !context.mounted) return;
+    await guard(() => settings.updateTracked(item.copyWith(window: picked)));
+  }
+}
+
+// EN: Asks for a number of days within the same limits as alert windows. Its
+//     own State owns the text controller, so it is disposed with the dialog.
+// FR: Demande un nombre de jours dans les mêmes limites que les fenêtres
+//     d'alerte. Son propre State possède le contrôleur de texte, qui est donc
+//     libéré avec la boîte de dialogue.
+class _DaysDialog extends StatefulWidget {
+  final int initial;
+
+  const _DaysDialog({required this.initial});
+
+  @override
+  State<_DaysDialog> createState() => _DaysDialogState();
+}
+
+class _DaysDialogState extends State<_DaysDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final _controller = TextEditingController(text: '${widget.initial}');
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_formKey.currentState?.validate() ?? false) {
+      Navigator.of(context).pop(int.parse(_controller.text));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(strings.placesWindowLastDaysOption),
+      content: Form(
+        key: _formKey,
+        child: TextFormField(
+          controller: _controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(4),
+          ],
+          decoration: InputDecoration(
+            labelText: strings.placesWindowDaysField,
+            errorMaxLines: 5,
+          ),
+          validator: (raw) {
+            final value = int.tryParse(raw ?? '');
+            if (value == null ||
+                value < InputLimits.minWindowDays ||
+                value > InputLimits.maxWindowDays) {
+              return strings.alertRangeError(
+                InputLimits.minWindowDays,
+                InputLimits.maxWindowDays,
+              );
+            }
+            return null;
+          },
+          onFieldSubmitted: (_) => _submit(),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(strings.cancel),
+        ),
+        FilledButton(onPressed: _submit, child: Text(strings.save)),
+      ],
     );
   }
 }

@@ -1670,6 +1670,102 @@ abstract class AppLocalizations {
   /// **'worked: {year} this calendar year, {last} in the last 365 days'**
   String tableWorkedSemantics(String year, String last);
 
+  /// Label of an extra table period (TBL-11): the last N days up to today.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Today only} other{Last {days} days}}'**
+  String windowLastDays(int days);
+
+  /// Label of an extra table period: the 12 months ending on a date.
+  ///
+  /// In en, this message translates to:
+  /// **'12 months to {date}'**
+  String windowTwelveMonthsTo(String date);
+
+  /// Label of an extra table period: two dates the user chose, both included.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String windowRange(String from, String to);
+
+  /// Screen-reader text added to a table row for its extra period.
+  ///
+  /// In en, this message translates to:
+  /// **'{period}: {days}'**
+  String tableExtraSemantics(String period, String days);
+
+  /// Screen-reader text for days worked in the row's extra period.
+  ///
+  /// In en, this message translates to:
+  /// **'worked, {period}: {days}'**
+  String tableWorkedExtraSemantics(String period, String days);
+
+  /// Label of the extra period choice for a tracked place (TBL-11).
+  ///
+  /// In en, this message translates to:
+  /// **'Another period'**
+  String get placesWindowLabel;
+
+  /// No extra period for this place.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get placesWindowNone;
+
+  /// Tooltip of the button that removes a place's extra period; followed by the place name.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the other period'**
+  String get placesWindowRemove;
+
+  /// Extra period choice: the last N days.
+  ///
+  /// In en, this message translates to:
+  /// **'A number of days, up to today'**
+  String get placesWindowLastDaysOption;
+
+  /// Extra period choice: the 12 months ending on a chosen date.
+  ///
+  /// In en, this message translates to:
+  /// **'12 months to a date'**
+  String get placesWindowTwelveMonthsOption;
+
+  /// Extra period choice: two dates.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates you choose'**
+  String get placesWindowRangeOption;
+
+  /// Field for the number of days in the extra period.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of days, counting back from today'**
+  String get placesWindowDaysField;
+
+  /// Date picker title: end of the 12-month period.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of the 12 months'**
+  String get placesWindowEndHelp;
+
+  /// Date picker title: start of a chosen period.
+  ///
+  /// In en, this message translates to:
+  /// **'First day of the period'**
+  String get placesWindowFromHelp;
+
+  /// Date picker title: end of a chosen period.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day of the period'**
+  String get placesWindowToHelp;
+
+  /// Explanation under the extra period choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Another period is shown on its place\'s line and that place\'s regions, beside this year and the last 365 days. A period never goes past today: to look ahead, open “Explore days and plans”.'**
+  String get placesWindowExplain;
+
   /// Alert list title: the place, then what is counted.
   ///
   /// In en, this message translates to:

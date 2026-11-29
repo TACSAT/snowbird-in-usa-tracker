@@ -18,7 +18,9 @@ import 'package:provider/provider.dart';
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
 import 'package:snowbird_in_usa_tracker/logic/presence_ledger.dart';
 import 'package:snowbird_in_usa_tracker/logic/presence_table.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
+import 'package:snowbird_in_usa_tracker/screens/count_window_label.dart';
 import 'package:snowbird_in_usa_tracker/screens/explore_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_names.dart';
 import 'package:snowbird_in_usa_tracker/screens/places_settings_screen.dart';
@@ -49,6 +51,12 @@ class PresenceTableCard extends StatelessWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
 
+    // EN: The extra period's words (TBL-11), or null when the row has none.
+    // FR: Les mots de la période supplémentaire (TBL-11), ou null quand la
+    //     rangée n'en a pas.
+    String? extraLabel(CountWindow? window) =>
+        window == null ? null : countWindowLabel(strings, window);
+
     final rows = <Widget>[];
     for (final entry in table.entries) {
       final expanded = entry.expandable && settings.isExpanded(entry.row.place);
@@ -57,6 +65,7 @@ class PresenceTableCard extends StatelessWidget {
           name: placeFullName(strings, entry.row.place),
           figures: entry.row.recorded,
           worked: settings.workEnabled ? entry.row.worked : null,
+          extraLabel: extraLabel(entry.row.window),
           endOfDay: entry.row.convention == CountingConvention.endOfDay,
           large: large,
           expanded: entry.expandable ? expanded : null,
@@ -73,6 +82,7 @@ class PresenceTableCard extends StatelessWidget {
               semanticName: placeFullName(strings, region.place),
               figures: region.recorded,
               worked: settings.workEnabled ? region.worked : null,
+              extraLabel: extraLabel(region.window),
               large: large,
               depth: 1,
             ),
@@ -86,6 +96,7 @@ class PresenceTableCard extends StatelessWidget {
                 placeShortName(strings, entry.row.place),
               ),
               figures: entry.regionNotRecorded,
+              extraLabel: extraLabel(entry.row.window),
               large: large,
               depth: 1,
             ),
@@ -99,6 +110,7 @@ class PresenceTableCard extends StatelessWidget {
             semanticName: '${placeFullName(strings, entry.row.place)}, '
                 '${strings.tableAssumed}',
             figures: entry.row.assumed,
+            extraLabel: extraLabel(entry.row.window),
             large: large,
             depth: 1,
           ),
@@ -227,6 +239,14 @@ class _FigureRow extends StatelessWidget {
   //     n'est pas un lieu.
   final WindowFigures? worked;
 
+  // EN: Words for the row's extra period (TBL-11); with [WindowFigures.extra]
+  //     set, the row adds a line for it under the two fixed windows. Null when
+  //     the place has no extra period.
+  // FR: Les mots de la période supplémentaire de la rangée (TBL-11) ; avec
+  //     [WindowFigures.extra] renseigné, la rangée ajoute une ligne pour elle
+  //     sous les deux fenêtres fixes. Null quand le lieu n'en a pas.
+  final String? extraLabel;
+
   const _FigureRow({
     required this.name,
     required this.figures,
@@ -237,6 +257,7 @@ class _FigureRow extends StatelessWidget {
     this.expanded,
     this.onTap,
     this.worked,
+    this.extraLabel,
   });
 
   @override
@@ -253,12 +274,35 @@ class _FigureRow extends StatelessWidget {
       strings.daysCount(figures.last365),
     );
     final work = worked;
-    final label = work == null
+    final period = extraLabel;
+    final extra = period == null ? null : figures.extra;
+    final workExtra = period == null ? null : work?.extra;
+    // EN: Still ONE item per row for screen readers (TBL-10): the extra period
+    //     joins the row's label, after the fixed windows, then days worked.
+    // FR: Toujours UN seul élément par rangée pour les lecteurs d'écran
+    //     (TBL-10) : la période supplémentaire rejoint le libellé de la
+    //     rangée, après les fenêtres fixes, puis les jours travaillés.
+    final presenceText = extra == null
         ? presence
-        : '$presence; ${strings.tableWorkedSemantics(
-            strings.daysCount(work.thisYear),
-            strings.daysCount(work.last365),
+        : '$presence; ${strings.tableExtraSemantics(
+            period!,
+            strings.daysCount(extra),
           )}';
+    final workText = work == null
+        ? null
+        : workExtra == null
+            ? strings.tableWorkedSemantics(
+                strings.daysCount(work.thisYear),
+                strings.daysCount(work.last365),
+              )
+            : '${strings.tableWorkedSemantics(
+                strings.daysCount(work.thisYear),
+                strings.daysCount(work.last365),
+              )}; ${strings.tableWorkedExtraSemantics(
+                period!,
+                strings.daysCount(workExtra),
+              )}';
+    final label = workText == null ? presenceText : '$presenceText; $workText';
     final small = theme.textTheme.bodySmall;
     final nameWidget = Row(
       children: [
@@ -282,6 +326,7 @@ class _FigureRow extends StatelessWidget {
                 children: [
                   Text('${strings.tableColumnYear}  ${figures.thisYear}'),
                   Text('${strings.tableColumnLast365}  ${figures.last365}'),
+                  if (extra != null) Text('$period  $extra'),
                 ],
               ),
               if (work != null)
@@ -297,6 +342,8 @@ class _FigureRow extends StatelessWidget {
                       '${strings.tableColumnLast365}  ${work.last365}',
                       style: small,
                     ),
+                    if (workExtra != null)
+                      Text('$period  $workExtra', style: small),
                   ],
                 ),
             ],
@@ -310,6 +357,24 @@ class _FigureRow extends StatelessWidget {
                   _NumberCell('${figures.last365}', style: style),
                 ],
               ),
+              // EN: The extra period has no column heading of its own (each row
+              //     may have a different one), so its line carries its words,
+              //     with the figure under the last column.
+              // FR: La période supplémentaire n'a pas d'en-tête de colonne
+              //     (chaque rangée peut avoir la sienne) ; sa ligne porte donc
+              //     ses mots, avec le chiffre sous la dernière colonne.
+              if (extra != null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 20),
+                        child: Text(period!, style: small),
+                      ),
+                    ),
+                    _NumberCell('$extra', style: small),
+                  ],
+                ),
               if (work != null)
                 Row(
                   children: [
@@ -321,6 +386,22 @@ class _FigureRow extends StatelessWidget {
                     ),
                     _NumberCell('${work.thisYear}', style: small),
                     _NumberCell('${work.last365}', style: small),
+                  ],
+                ),
+              // EN: Indented under "Worked", so its name alone is enough; the
+              //     screen-reader label still says "worked" in full.
+              // FR: En retrait sous « Travaillés », son nom seul suffit donc ;
+              //     le libellé pour lecteur d'écran dit toujours « travaillés ».
+              if (workExtra != null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 36),
+                        child: Text(period!, style: small),
+                      ),
+                    ),
+                    _NumberCell('$workExtra', style: small),
                   ],
                 ),
             ],

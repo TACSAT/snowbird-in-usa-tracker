@@ -18,21 +18,30 @@
 
 import 'package:snowbird_in_usa_tracker/logic/day_counter.dart';
 import 'package:snowbird_in_usa_tracker/logic/presence_ledger.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/day_visit.dart';
 import 'package:snowbird_in_usa_tracker/models/home_base.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/tracked_place.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
 
-// EN: One figure over the table's two windows.
-// FR: Un chiffre sur les deux fenêtres du tableau.
+// EN: One figure over the table's two windows, plus the row's extra period
+//     (TBL-11) when its tracked place has one; [extra] is null otherwise. A row
+//     is "zero" only when every window it shows is zero, so a place the user
+//     gave a period to stays visible while that period has days (TBL-5).
+// FR: Un chiffre sur les deux fenêtres du tableau, plus la période
+//     supplémentaire de la rangée (TBL-11) quand son lieu suivi en a une ;
+//     [extra] est null sinon. Une rangée n'est « nulle » que lorsque chaque
+//     fenêtre qu'elle montre est à zéro ; un lieu auquel l'utilisateur a donné
+//     une période reste donc visible tant que cette période a des jours (TBL-5).
 class WindowFigures {
   final int thisYear;
   final int last365;
+  final int? extra;
 
-  const WindowFigures(this.thisYear, this.last365);
+  const WindowFigures(this.thisYear, this.last365, [this.extra]);
 
-  bool get isZero => thisYear == 0 && last365 == 0;
+  bool get isZero => thisYear == 0 && last365 == 0 && (extra ?? 0) == 0;
 }
 
 // EN: One place's line: recorded days, and assumed days at home kept apart
@@ -52,12 +61,20 @@ class PlaceRow {
   //     présence.
   final WindowFigures worked;
 
+  // EN: The extra period these figures' [WindowFigures.extra] covers, for its
+  //     label; null when the row has none. Regions inherit their country's.
+  // FR: La période supplémentaire que couvre [WindowFigures.extra], pour son
+  //     libellé ; null quand la rangée n'en a pas. Les régions héritent de
+  //     celle de leur pays.
+  final CountWindow? window;
+
   const PlaceRow({
     required this.place,
     required this.convention,
     required this.recorded,
     required this.assumed,
     this.worked = const WindowFigures(0, 0),
+    this.window,
   });
 
   bool get isEmpty => recorded.isZero && assumed.isZero;
@@ -155,35 +172,80 @@ class PresenceTable {
     final last365Start = DateTime(day.year, day.month, day.day - 364);
     final from = yearStart.isBefore(last365Start) ? yearStart : last365Start;
 
+    // EN: Extra periods (TBL-11) can reach further back than the two fixed
+    //     windows, and the ledger counts nothing before its first day, so it
+    //     starts at the earliest of them. [from] itself is unchanged: it still
+    //     bounds the crossing-day note to what the fixed windows show.
+    // FR: Les périodes supplémentaires (TBL-11) peuvent remonter plus loin que
+    //     les deux fenêtres fixes, et le registre ne compte rien avant son
+    //     premier jour ; il commence donc à la plus ancienne. [from] lui-même ne
+    //     change pas : il limite toujours la note sur les jours de passage à ce
+    //     que montrent les fenêtres fixes.
+    var ledgerFrom = from;
+    for (final item in tracked ?? const <TrackedPlace>[]) {
+      final b = item.window?.bounds(day);
+      if (b != null &&
+          !b.start.isAfter(b.end) &&
+          b.start.isBefore(ledgerFrom)) {
+        ledgerFrom = b.start;
+      }
+    }
+
     final ledgers = <CountingConvention, PresenceLedger>{};
     PresenceLedger ledger(CountingConvention c) =>
         ledgers[c] ??= PresenceLedger.build(
           stays: stays,
           visits: visits,
           home: home,
-          from: from,
+          from: ledgerFrom,
           to: day,
           today: day,
           convention: c,
         );
 
-    WindowFigures figures(int Function({DateTime? start, DateTime? end}) f) =>
-        WindowFigures(f(start: yearStart), f(start: last365Start));
+    // EN: An extra period entirely after today (possible only for a stored
+    //     range) counts zero rather than asking the ledger for a reversed span.
+    // FR: Une période supplémentaire entièrement après aujourd'hui (possible
+    //     seulement pour une plage enregistrée) compte zéro plutôt que de
+    //     demander au registre un intervalle inversé.
+    WindowFigures figures(
+      int Function({DateTime? start, DateTime? end}) f, [
+      CountWindow? window,
+    ]) {
+      final b = window?.bounds(day);
+      return WindowFigures(
+        f(start: yearStart),
+        f(start: last365Start),
+        b == null
+            ? null
+            : b.start.isAfter(b.end)
+                ? 0
+                : f(start: b.start, end: b.end),
+      );
+    }
 
-    PlaceRow rowFor(Place place, CountingConvention convention) {
+    PlaceRow rowFor(
+      Place place,
+      CountingConvention convention, [
+      CountWindow? window,
+    ]) {
       final l = ledger(convention);
       return PlaceRow(
         place: place,
         convention: convention,
         recorded: figures(
           ({start, end}) => l.daysIn(place, start: start, end: end),
+          window,
         ),
         assumed: figures(
           ({start, end}) => l.assumedIn(place, start: start, end: end),
+          window,
         ),
         worked: figures(
           ({start, end}) => l.workedIn(place, start: start, end: end),
+          window,
         ),
+        window: window,
       );
     }
 
@@ -206,7 +268,7 @@ class PresenceTable {
 
     final entries = <TableEntry>[];
     for (final item in list) {
-      final row = rowFor(item.place, item.convention);
+      final row = rowFor(item.place, item.convention, item.window);
       if (row.isEmpty && !item.pinned) continue;
       if (!item.place.isCountry) {
         entries.add(TableEntry(row: row));
@@ -218,7 +280,8 @@ class PresenceTable {
           if (!p.isCountry && item.place.contains(p)) p,
       };
       final regions = [
-        for (final region in regionCodes) rowFor(region, item.convention),
+        for (final region in regionCodes)
+          rowFor(region, item.convention, item.window),
       ]
         ..removeWhere((r) => r.isEmpty)
         // EN: Most days first, so the places that matter lead; ties by code
@@ -236,6 +299,7 @@ class PresenceTable {
           regionNotRecorded: figures(
             ({start, end}) =>
                 l.regionNotRecorded(item.place, start: start, end: end),
+            item.window,
           ),
         ),
       );

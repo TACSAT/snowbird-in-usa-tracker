@@ -100,6 +100,11 @@ the app never judges, but it computes any published formula the user could do by
   drawn by `screens/presence_table_card.dart`. Table and home-base preferences live in
   `state/presence_settings.dart` (`PresenceSettings`, a provider every widget-test wrapper
   must supply) and `screens/places_settings_screen.dart`.
+- Other periods per row (TBL-11): `models/count_window.dart` (`CountWindow`: last N days,
+  12 months to a date, or a range; never past today) on `TrackedPlace.window`, so only a
+  chosen list has them. `PresenceTable` fills `WindowFigures.extra` for the row, its regions,
+  "region not recorded" and assumed days, and starts the ledger at the earliest period (the
+  ledger counts nothing before its first day). Labels: `screens/count_window_label.dart`.
 - Days worked: `models/work_plan.dart` (weekday pattern + single-day corrections, read only
   inside the stay) on `Trip.work` and `DayVisit.worked`; the ledger's `workedIn`. Hidden
   everywhere until `PresenceSettings.workEnabled`. Alerts by place: `DayAlert.place /

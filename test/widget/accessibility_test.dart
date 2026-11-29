@@ -19,6 +19,7 @@ import 'package:snowbird_in_usa_tracker/logic/presence_ledger.dart';
 import 'package:snowbird_in_usa_tracker/models/home_base.dart';
 import 'package:snowbird_in_usa_tracker/screens/places_settings_screen.dart';
 import 'package:snowbird_in_usa_tracker/state/presence_settings.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/split_stay_screen.dart';
@@ -431,6 +432,22 @@ void main() {
           a.places.tracked![1]
               .copyWith(convention: CountingConvention.endOfDay),
         );
+        // EN: Extra periods (TBL-11): the longest label (two dates) on Canada,
+        //     inherited by its regions and "region not recorded", and 12 months
+        //     to a date on the United States.
+        // FR: Périodes supplémentaires (TBL-11) : le libellé le plus long (deux
+        //     dates) sur le Canada, hérité par ses régions et « région non
+        //     précisée », et 12 mois jusqu'à une date sur les États-Unis.
+        await a.places.updateTracked(
+          a.places.tracked![0].copyWith(
+            window: CountWindow.range(ago(200), ago(1)),
+          ),
+        );
+        await a.places.updateTracked(
+          a.places.tracked![1].copyWith(
+            window: CountWindow.twelveMonthsTo(ago(30)),
+          ),
+        );
         await a.places.setExpanded(Place.canada, true);
         // EN: Days worked on, with a worked stay: every row gains a line.
         // FR: Jours travaillés activés, avec un séjour travaillé : chaque
@@ -444,6 +461,21 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('Yukon'), findsOneWidget);
+        // EN: Both periods really are drawn: the range on Canada, its regions
+        //     and "region not recorded" (several), 12 months on the US (its
+        //     presence line and, with work on, its worked line).
+        // FR: Les deux périodes sont bien dessinées : la plage sur le Canada,
+        //     ses régions et « région non précisée » (plusieurs), 12 mois sur
+        //     les États-Unis (sa ligne de présence et, avec le travail activé,
+        //     sa ligne de jours travaillés).
+        expect(
+          find.textContaining(locale == 'en' ? '12 months to ' : '12 mois '),
+          findsNWidgets(2),
+        );
+        expect(
+          find.textContaining(locale == 'en' ? ' to ' : 'Du '),
+          findsAtLeastNWidgets(3),
+        );
         expect(_truncated(tester), isEmpty);
         expect(tester.takeException(), isNull);
         for (var i = 0; i < 12; i++) {
@@ -455,6 +487,20 @@ void main() {
           await tester.pump();
         }
         expect(_truncated(tester), isEmpty);
+        expect(tester.takeException(), isNull);
+        // EN: The places screen with both periods chosen, at the same size.
+        // FR: L'écran des lieux avec les deux périodes choisies, à la même
+        //     taille.
+        await _open(tester, const PlacesSettingsScreen());
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(
+            find.byType(Scrollable).hitTestable().first,
+            const Offset(0, -300),
+            warnIfMissed: false,
+          );
+          await tester.pump();
+          expect(_truncated(tester), isEmpty);
+        }
         expect(tester.takeException(), isNull);
         // EN: The stay screen with its days worked section, at the same size.
         // FR: L'écran du séjour avec sa section des jours travaillés, à la
