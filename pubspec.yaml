@@ -16,7 +16,7 @@ dependencies:
   # FR: intl est épinglé pour correspondre à la version livrée par flutter_localizations.
   #     En cas de conflit au `flutter pub get`, mettre à jour pour correspondre au SDK.
   intl: ^0.20.2
-  shared_preferences: ^2.2.0
+  shared_preferences: ^2.5.6
   path_provider: ^2.1.0
   # EN: Local, on-device scheduled notifications for user-defined alert targets.
   #     No push service, no network — notifications are computed and scheduled
@@ -42,7 +42,7 @@ dependencies:
   #     network call or external service — required for the offline-first design.
   # FR: UUID génère des identifiants de séjour locaux sans collision et sans appel
   #     réseau ni service externe — indispensable pour la conception hors-ligne.
-  uuid: ^4.4.0
+  uuid: ^4.6.0
   # EN: The flagship "US Presence Record" export (PLAN.md FR-8). `printing` builds
   #     the PDF, rasterises it to a PNG image, and drives the system PRINT dialog;
   #     `share_plus` hands the CSV / image / PDF file to the OS share sheet. Both
@@ -58,15 +58,15 @@ dependencies:
   #     entièrement sur l'appareil. IMPORTANT : ne jamais appeler `PdfGoogleFonts.*`
   #     — c'est le seul chemin de `printing` qui téléchargerait une police par le
   #     réseau ; nous utilisons les polices Roboto de assets/fonts (NFR-1).
-  printing: ^5.14.3
-  share_plus: ^13.2.0
+  printing: ^5.15.1
+  share_plus: ^13.3.1
   # EN: `pdf` builds the document; it ships transitively with `printing`, but we
   #     import it directly (pw.Document, PdfColors, PdfPageFormat) so it is listed
   #     explicitly.
   # FR: `pdf` construit le document ; il arrive de façon transitive avec `printing`,
   #     mais nous l'importons directement (pw.Document, PdfColors, PdfPageFormat),
   #     donc il est listé explicitement.
-  pdf: ^3.11.0
+  pdf: ^3.13.1
   # EN: `package_info_plus` reads the app's own version + build number from the
   #     installed bundle for the About screen (FR-18) — a local metadata read, no
   #     network. `url_launcher` opens the feedback/donate links in the OS browser
@@ -78,8 +78,8 @@ dependencies:
   #     navigateur de l'OS (FR-16) ; l'appli lanceuse n'a pas besoin de la permission
   #     INTERNET car c'est le navigateur, pas cette appli, qui fait la requête. Les
   #     deux vérifiés contre le manifeste de release.
-  package_info_plus: ^10.2.0
-  url_launcher: ^6.3.2
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
   # EN: The optional app lock (WRK-11): asks the phone's own face, fingerprint or
   #     code check, on the device. Adds USE_BIOMETRIC and USE_FINGERPRINT on
   #     Android (allowed in tools/check_apk_permissions.sh), no INTERNET. Needs
@@ -102,7 +102,7 @@ dev_dependencies:
   #     vrai rendu PDF. Pour les tests seulement ; jamais dans l'appli.
   integration_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
   # EN: Already present transitively; listed so tests may fake the share sheet and
   #     the browser.
   # FR: Déjà présents de façon transitive ; listés pour simuler la feuille de partage
