@@ -21,7 +21,9 @@ backed up, exported or shared.**
 - **What you share:** when you export, share or print a record, you choose who receives it,
   and what it covers: all places or one country. Before anything is shared, the app shows
   what the file will contain. Days worked are left out unless you add them for that export.
-  A temporary copy stays on the device until the next export or until the system clears it.
+  The app deletes its temporary copy of the file as soon as sharing is finished or
+  cancelled. On Android, the system's share step may keep its own copy until the next time
+  you share.
 - **Notifications:** created on the device, only for alerts you set up. An alert's name and
   the place it watches can appear on your lock screen.
 - **Permissions:** notifications, if you create an alert. On Android, also restoring alerts
@@ -64,8 +66,9 @@ décidez s'ils sont sauvegardés, exportés ou partagés.**
 - **Ce que vous partagez :** quand vous exportez, partagez ou imprimez une fiche, vous
   choisissez qui la reçoit et ce qu'elle couvre : tous les lieux ou un seul pays. Avant tout
   partage, l'appli montre ce que contiendra le fichier. Les jours travaillés en sont exclus,
-  sauf si vous les ajoutez pour cet export. Une copie temporaire reste sur l'appareil
-  jusqu'au prochain export ou jusqu'à ce que le système l'efface.
+  sauf si vous les ajoutez pour cet export. L'appli supprime sa copie temporaire du fichier
+  dès que le partage est terminé ou annulé. Sur Android, l'étape de partage du système peut
+  garder sa propre copie jusqu'au prochain partage.
 - **Notifications :** créées sur l'appareil, seulement pour les alertes que vous définissez.
   Le nom d'une alerte et le lieu qu'elle surveille peuvent apparaître sur l'écran
   verrouillé.
