@@ -36,6 +36,22 @@ void main() {
   // FR: Dans une appli en cours, flutter_localizations initialise les symboles de
   //     date d'intl pour la locale active ; un test nu doit le faire lui-même, sinon
   //     DateFormat lève une exception.
+  // EN: One fake share platform for the whole file, registered before any test:
+  //     SharePlus.instance binds to the first platform it sees and keeps it, so a
+  //     fake set later inside a test would never be called. Tests reset it.
+  // FR: Un seul faux de partage pour tout le fichier, inscrit avant tout test :
+  //     SharePlus.instance se lie à la première plateforme vue et la garde, donc
+  //     un faux posé plus tard dans un test ne serait jamais appelé. Les tests le
+  //     réinitialisent.
+  final fake = _FakeShare();
+  SharePlatform.instance = fake;
+  setUp(() {
+    fake
+      ..params = null
+      ..existedDuringShare = null
+      ..fail = false;
+  });
+
   setUpAll(() async {
     await initializeDateFormatting();
   });
@@ -200,20 +216,63 @@ void main() {
   });
 
   test('sharing passes a usable popover origin (required on iPad)', () async {
-    final fake = _FakeShare();
-    SharePlatform.instance = fake;
     const origin = Rect.fromLTWH(10, 20, 48, 48);
     await RecordExporter.shareFiles([File('x.png')], 'image/png', origin);
     expect(fake.params!.sharePositionOrigin, origin);
     expect(fake.params!.files!.single.path, 'x.png');
   });
+
+  // EN: No copy of the record may outlive the share: the folder is gone once the
+  //     share sheet is done, after a send and after a failure alike, and the
+  //     share sheet still saw the file while it existed.
+  // FR: Aucune copie de la fiche ne doit survivre au partage : le dossier
+  //     disparaît une fois la feuille de partage terminée, après un envoi comme
+  //     après un échec, et la feuille a bien vu le fichier tant qu'il existait.
+  test('the export folder is deleted after sharing, even when it fails',
+      () async {
+    final temp = await Directory.systemTemp.createTemp('snowbird');
+    addTearDown(() => temp.delete(recursive: true));
+    const origin = Rect.fromLTWH(0, 0, 1, 1);
+
+    final dir = await RecordExporter.freshExportDir(temp);
+    final file = await RecordExporter.writeText('record', dir);
+    await RecordExporter.shareThenDiscard(dir, [file], 'text/plain', origin);
+    expect(fake.existedDuringShare, isTrue);
+    expect(dir.existsSync(), isFalse);
+
+    // EN: Now the share itself fails, as a platform error would.
+    // FR: Maintenant le partage échoue, comme le ferait une erreur de plateforme.
+    fake.fail = true;
+    final again = await RecordExporter.freshExportDir(temp);
+    final second = await RecordExporter.writeText('record', again);
+    await expectLater(
+      RecordExporter.shareThenDiscard(again, [second], 'text/plain', origin),
+      throwsA(isA<StateError>()),
+    );
+    expect(again.existsSync(), isFalse);
+
+    // EN: Deleting a folder that is already gone is not an error.
+    // FR: Supprimer un dossier déjà disparu n'est pas une erreur.
+    await RecordExporter.discardExportDir(again);
+  });
 }
 
 class _FakeShare extends SharePlatform with MockPlatformInterfaceMixin {
+  // EN: When true, the share throws, as a platform error would.
+  // FR: Si vrai, le partage lève une exception, comme une erreur de plateforme.
+  bool fail = false;
   ShareParams? params;
+
+  // EN: Whether every shared file still existed while the share sheet had it.
+  // FR: Si chaque fichier partagé existait encore pendant que la feuille l'avait.
+  bool? existedDuringShare;
   @override
   Future<ShareResult> share(ShareParams p) async {
     params = p;
+    existedDuringShare = [
+      for (final f in p.files ?? <XFile>[]) File(f.path).existsSync(),
+    ].every((e) => e);
+    if (fail) throw StateError('share failed');
     return const ShareResult('', ShareResultStatus.success);
   }
 }
