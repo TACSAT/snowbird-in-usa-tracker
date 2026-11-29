@@ -146,6 +146,10 @@ abstract final class InputLimits {
   // FR: L'étiquette facultative d'emploi ou de contrat d'un séjour (WRK-7) :
   //     une courte marque, pas une description.
   static const int maxStayLabelLength = 80;
+
+  // EN: A journey name (STY-11) is a short title such as "Winter 2027".
+  // FR: Un nom de voyage (STY-11) est un titre court comme « Hiver 2027 ».
+  static const int maxJourneyNameLength = 60;
   static const int maxLocationLength = 120;
   static const int maxMeansOfTravelLength = 60;
   static const int maxCarrierLength = 120;

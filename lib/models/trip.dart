@@ -110,6 +110,19 @@ class Trip {
   final StayPurpose? purpose;
   final String? label;
 
+  // EN: Optional journey name grouping several stays, such as "Winter 2027"
+  //     (STY-11). A plain name, not a separate record: stays with the same name
+  //     form one journey, so no new storage key or schema change is needed,
+  //     and an older version that ignores the key still counts every stay the
+  //     same. It never changes a count, and it is not exported.
+  // FR: Nom de voyage facultatif qui regroupe plusieurs séjours, comme « Hiver
+  //     2027 » (STY-11). Un simple nom, pas un enregistrement séparé : les
+  //     séjours portant le même nom forment un voyage ; aucune nouvelle clé de
+  //     stockage ni aucun changement de schéma n'est donc nécessaire, et une
+  //     version plus ancienne qui ignore la clé compte toujours chaque séjour de
+  //     la même façon. Il ne change aucun compte et n'est pas exporté.
+  final String? journey;
+
   // EN: Direct constructor — prefer Trip.create() for new trips (it generates a
   //     UUID and strips time components). Use this constructor only when
   //     round-tripping from storage (Trip.fromJson) or in tests with fixed IDs.
@@ -131,6 +144,7 @@ class Trip {
     this.work,
     this.purpose,
     this.label,
+    this.journey,
   });
 
   // EN: Factory constructor for creating brand-new trips at runtime. Generates a
@@ -153,6 +167,7 @@ class Trip {
     WorkPlan? work,
     StayPurpose? purpose,
     String? label,
+    String? journey,
   }) {
     if (departureDate == null && status == TripStatus.planned) {
       throw ArgumentError('A planned trip needs a departureDate.');
@@ -181,6 +196,7 @@ class Trip {
       work: _workFor(work, arrivalDate, departureDate),
       purpose: purpose,
       label: _capText(label, InputLimits.maxStayLabelLength),
+      journey: _capText(journey, InputLimits.maxJourneyNameLength),
     );
   }
 
@@ -278,6 +294,7 @@ class Trip {
     Object? work = _sentinel,
     Object? purpose = _sentinel,
     Object? label = _sentinel,
+    Object? journey = _sentinel,
   }) {
     final nextPlace = place ?? this.place;
     return Trip(
@@ -322,6 +339,9 @@ class Trip {
       label: label == _sentinel
           ? this.label
           : _capText(label as String?, InputLimits.maxStayLabelLength),
+      journey: journey == _sentinel
+          ? this.journey
+          : _capText(journey as String?, InputLimits.maxJourneyNameLength),
     );
   }
 
@@ -352,6 +372,7 @@ class Trip {
         if (work != null) 'work': work!.toJson(),
         if (purpose != null) 'purpose': purpose!.name,
         if (label != null) 'label': label,
+        if (journey != null) 'journey': journey,
         if (name != null) 'name': name,
         if (notes != null) 'notes': notes,
         // EN: Only write crossing details that carry something. isNotEmpty is
@@ -498,6 +519,7 @@ class Trip {
           .where((p) => p.name == json['purpose'])
           .firstOrNull,
       label: _capText(readText('label'), InputLimits.maxStayLabelLength),
+      journey: _capText(readText('journey'), InputLimits.maxJourneyNameLength),
     );
   }
 

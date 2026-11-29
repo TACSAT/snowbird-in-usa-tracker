@@ -440,6 +440,60 @@ abstract class AppLocalizations {
   /// **'A name to help you remember what this trip was for.'**
   String get fieldTripNameHelper;
 
+  /// Label of the optional journey name of a stay (STY-11).
+  ///
+  /// In en, this message translates to:
+  /// **'Journey (optional)'**
+  String get fieldJourney;
+
+  /// Helper under the journey field.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays with the same journey name are grouped together, such as Winter 2027. Names you have used are suggested.'**
+  String get fieldJourneyHelper;
+
+  /// Stay list order: newest first.
+  ///
+  /// In en, this message translates to:
+  /// **'By date'**
+  String get listByDate;
+
+  /// Stay list grouped by journey (STY-11).
+  ///
+  /// In en, this message translates to:
+  /// **'By journey'**
+  String get listByJourney;
+
+  /// Group heading for stays without a journey.
+  ///
+  /// In en, this message translates to:
+  /// **'No journey'**
+  String get journeyNone;
+
+  /// Under a journey heading: how many stays and the dates they span.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stay} other{{count} stays}}, {from} – {to}'**
+  String journeySummary(int count, String from, String to);
+
+  /// Tooltip and dialog title for renaming a journey; the tooltip is followed by the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename journey'**
+  String get journeyRename;
+
+  /// Field in the rename dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey name'**
+  String get journeyRenameField;
+
+  /// Helper in the rename dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes every stay in this journey. Leave it empty to take them out of the journey; a name already in use joins the two journeys.'**
+  String get journeyRenameHelper;
+
   /// Expansion-tile title for the optional entry-crossing details.
   ///
   /// In en, this message translates to:

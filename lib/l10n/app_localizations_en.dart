@@ -215,6 +215,43 @@ class AppLocalizationsEn extends AppLocalizations {
       'A name to help you remember what this trip was for.';
 
   @override
+  String get fieldJourney => 'Journey (optional)';
+
+  @override
+  String get fieldJourneyHelper =>
+      'Stays with the same journey name are grouped together, such as Winter 2027. Names you have used are suggested.';
+
+  @override
+  String get listByDate => 'By date';
+
+  @override
+  String get listByJourney => 'By journey';
+
+  @override
+  String get journeyNone => 'No journey';
+
+  @override
+  String journeySummary(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stays',
+      one: '1 stay',
+    );
+    return '$_temp0, $from – $to';
+  }
+
+  @override
+  String get journeyRename => 'Rename journey';
+
+  @override
+  String get journeyRenameField => 'Journey name';
+
+  @override
+  String get journeyRenameHelper =>
+      'Changes every stay in this journey. Leave it empty to take them out of the journey; a name already in use joins the two journeys.';
+
+  @override
   String get entryDetailsTitle => 'Entry crossing (optional)';
 
   @override
