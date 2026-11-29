@@ -31,9 +31,11 @@ the app never judges, but it computes any published formula the user could do by
    feature.** Store data where iCloud/Google device backup captures it (never flag
    "exclude from backup"; keep Android `allowBackup` on) so it survives a phone
    migration, but build no in-app backup/restore/export-for-backup or cloud option:
-   the trip log is not sensitive data warranting bespoke protection, and no data is
-   ever sent to the developer (see PLAN.md → FR-11 / NFR-1). The flagship US Presence
-   Record export (#5) is a deliverable, not the backup mechanism.
+   the record is sensitive (places over time, home base, days worked, notes), which is
+   exactly why it stays on the device and nothing is ever sent to the developer; the OS
+   backup is the user's own choice, under the user's own account (see PLAN.md → FR-11 /
+   NFR-1). The flagship Presence Record export (#5) is a deliverable, not the backup
+   mechanism.
 5. **The "US Presence Record" (image / PDF / CSV export) is the flagship feature**,
    not a nice-to-have — it leads the store listing and every screenshot.
 

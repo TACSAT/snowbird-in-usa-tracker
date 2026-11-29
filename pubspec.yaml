@@ -1,5 +1,5 @@
 name: snowbird_in_usa_tracker
-description: "Privacy-first, on-device US trip record-keeper and planner for snowbirds. No cloud, no account, no tracking — just accurate day counts and a printable trip log."
+description: "Privacy-first, on-device record-keeper and planner of days by place (Canada, the US, Mexico and Saint-Pierre-et-Miquelon) and optional days worked. No cloud, no account, no tracking."
 publish_to: "none"
 version: 1.0.0+1
 

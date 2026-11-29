@@ -1,0 +1,28 @@
+# EN: Dependabot watches the Dart packages (pubspec.yaml / pubspec.lock) and the GitHub
+#     Actions pinned by commit in .github/workflows, and opens a pull request when an update
+#     or a security fix is available. Monthly, grouped, so the pull requests stay few; security
+#     updates are not held to the schedule. Every pull request still has to pass CI, including
+#     the check that the release APK cannot reach the network, and is merged by hand only.
+# FR: Dependabot surveille les paquets Dart (pubspec.yaml / pubspec.lock) et les actions
+#     GitHub figées par commit dans .github/workflows, et ouvre une demande de tirage quand une
+#     mise à jour ou un correctif de sécurité est disponible. Chaque mois, regroupées, pour
+#     limiter le nombre de demandes; les mises à jour de sécurité n'attendent pas le calendrier.
+#     Chaque demande doit encore réussir la CI, y compris la preuve que l'APK de release ne peut
+#     joindre le réseau, et n'est fusionnée qu'à la main.
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      dart-packages:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]

@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appDisclaimerBody(String appName) {
-    return '$appName counts your US trip days and lets you print or share that record. It does not give immigration, tax, or legal advice, and it does not tell you whether any stay is \'safe\'. Verify your own situation with a qualified professional.';
+    return '$appName counts the days you spend in each place you record, and lets you print or share that record. It does not give immigration, tax, or legal advice, and it does not tell you whether any stay is \'safe\'. Verify your own situation with a qualified professional.';
   }
 
   @override
@@ -283,7 +283,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordDisclaimer =>
-      'This is a personal record, not advice. It gives no immigration, tax, or legal opinion. Verify your situation with a qualified professional.';
+      'This is a personal record kept by you, not advice, verified evidence or an official document. It gives no immigration, tax, or legal opinion. Verify your situation with a qualified professional.';
 
   @override
   String get recordSummaryTitle => 'Days present in the US (actual)';

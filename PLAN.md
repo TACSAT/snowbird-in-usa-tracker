@@ -4,6 +4,10 @@ _Last updated: 2026-11-24. The July build was called feature-complete but was no
 found gaps in counting, persistence, exports, alerts and accessibility, since fixed (see
 "Status after the November review" at the end). Not yet tested on a physical device._
 
+> **Scope widened 2026-11-25.** The app now counts days by place, not only in the United
+> States. Where this plan describes a US-only app, [`REQUIREMENTS-places.md`](REQUIREMENTS-places.md)
+> overrides it (see "Change of foundation" near the end). The US-only sections are kept as history.
+
 ## Strategic context — why this app exists beyond itself
 
 This app is a **stepping stone, not the destination**. It fills a real need (day
@@ -112,9 +116,10 @@ exist. It should be the first store screenshot and the lead of every description
 5. **Data durability via the OS phone backup — no bespoke backup feature.** The app
    stores its data where the platform's normal device backup captures it, so a new
    phone or a migrated phone carries the history across automatically. The developer
-   ships **no** separate in-app backup, restore, or cloud-storage option: the trip
-   log is not sensitive data that warrants bespoke protection, and riding the user's
-   own iCloud/Google phone backup is sufficient. (The flagship US Presence Record
+   ships **no** separate in-app backup, restore, or cloud-storage option. The record is
+   sensitive (places over time, home base, days worked, notes; revised 2026-11-28), which
+   is why it never goes to the developer; riding the user's own iCloud/Google phone
+   backup, which the user controls, is sufficient. (The flagship US Presence Record
    export in #4 doubles as a manual, user-controlled archive, but it is a deliverable,
    not the backup mechanism.) See FR-11 for the concrete storage/backup rules.
 6. **Substantial Presence figure** — compute and display the IRS Substantial
@@ -206,8 +211,9 @@ invariants (published arithmetic, never verdicts) and the bilingual code-style r
   included in iCloud/Finder backup (never flagged "exclude from backup"), on Android under
   Auto Backup with `allowBackup` enabled — so it travels with the user's regular phone
   backup and device migration. The developer ships **no** separate in-app backup, restore,
-  export-for-backup, or cloud-storage option, and sends **no** data anywhere: the trip log
-  is not sensitive data warranting bespoke protection. At setup the app shows **one**
+  export-for-backup, or cloud-storage option, and sends **no** data anywhere. The record is
+  sensitive (revised 2026-11-28), which is why it stays on the device; the phone backup is
+  the user's own choice. At setup the app shows **one**
   reminder — not repeated afterwards — telling the user that their data is kept safe only by
   their normal phone backup and that they should make sure that backup is enabled.
 - **FR-12 — On-device schema versioning & migration.** Stored data carries a schema
@@ -386,8 +392,8 @@ shelf presence — apps here spread through trusted community channels or not at
 - **SnowbirdAdvisor's free web calculator** — no persistence, no record-keeping.
 
 **Our open lane is privacy.** Every serious competitor wants an account or is a
-sales funnel. "Your data never leaves your device, and you can read the source to
-verify it" is a position none of them occupy — and it is also the brand thesis
+sales funnel. "Your records are stored on your device, the app never sends them to the
+developer, and you can read the source to verify it" is a position none of them occupy — and it is also the brand thesis
 (see Strategic context). The listing writes itself: "Tracks your US trip dates
 entirely on your device. No account, no cloud, no tracking. Print your US
 Presence Record for the border, your accountant, or your insurer."
