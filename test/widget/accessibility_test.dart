@@ -24,6 +24,9 @@ import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/split_stay_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/visits_screen.dart';
 import 'package:snowbird_in_usa_tracker/app.dart';
+import 'package:snowbird_in_usa_tracker/config/app_identity.dart';
+import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
+import 'package:snowbird_in_usa_tracker/services/device_auth.dart';
 import 'package:snowbird_in_usa_tracker/models/crossing_info.dart';
 import 'package:snowbird_in_usa_tracker/models/day_alert.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
@@ -57,6 +60,19 @@ class _Scheduler implements AlertScheduler {
       log.add('schedule');
 }
 
+// EN: A phone check that always refuses, so the lock screen stays up with its
+//     longest text (the title plus the "not unlocked" line) for the layout check.
+// FR: Une vérification du téléphone qui refuse toujours, pour que l'écran de
+//     verrouillage reste affiché avec son texte le plus long (le titre et la ligne
+//     « non déverrouillé ») pendant la vérification de mise en page.
+class _RefusingAuth extends DeviceAuth {
+  @override
+  Future<bool> isAvailable() async => true;
+
+  @override
+  Future<bool> check(String reason) async => false;
+}
+
 class _App {
   late final TripRepository trips;
   late final AlertRepository alerts;
@@ -72,6 +88,8 @@ Future<_App> _start(
   String locale = 'en',
   bool highContrast = false,
   bool granted = true,
+  bool lock = false,
+  DeviceAuth? auth,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -84,6 +102,7 @@ Future<_App> _start(
     'snowbird.settings.textScale.v1': app,
     'snowbird.settings.locale.v1': locale,
     'snowbird.settings.highContrast.v1': highContrast,
+    'snowbird.settings.appLock.v1': lock,
   });
   PackageInfo.setMockInitialValues(
     appName: 'SnowBird',
@@ -111,7 +130,7 @@ Future<_App> _start(
         ChangeNotifierProvider.value(value: result.alerts),
         Provider<AlertScheduler>.value(value: result.scheduler),
       ],
-      child: const SnowBirdApp(),
+      child: auth == null ? const SnowBirdApp() : SnowBirdApp(deviceAuth: auth),
     ),
   );
   await tester.pumpAndSettle();
@@ -155,16 +174,22 @@ void main() {
     arrivalInfo: const CrossingInfo(timeMinutes: 870),
   );
 
+  // EN: The text sizes every layout test runs at: phone text scale (os), the app's
+  //     own text scale (app), and high contrast on or off.
+  // FR: Les tailles de texte de chaque test de mise en page : l'échelle du
+  //     téléphone (os), celle de l'appli (app), et le contraste élevé ou non.
+  const sizes = [
+    (1.0, 1.0, false),
+    (1.5, 1.6, false),
+    (2.0, 1.6, false),
+    (3.1, 1.0, false),
+    (1.0, 1.0, true),
+    (2.0, 1.6, true),
+    (3.1, 1.0, true),
+  ];
+
   for (final locale in ['en', 'fr']) {
-    for (final (os, app, high) in [
-      (1.0, 1.0, false),
-      (1.5, 1.6, false),
-      (2.0, 1.6, false),
-      (3.1, 1.0, false),
-      (1.0, 1.0, true),
-      (2.0, 1.6, true),
-      (3.1, 1.0, true),
-    ]) {
+    for (final (os, app, high) in sizes) {
       testWidgets('all screens fit: $locale os=$os app=$app high=$high',
           (tester) async {
         final a = await _start(
@@ -279,6 +304,84 @@ void main() {
         await tester.tap(find.text('Winter in Hallandale Beach'));
         await tester.pumpAndSettle();
         expect(find.byType(TripEditScreen), findsOneWidget);
+      });
+    }
+  }
+
+  // EN: Two parts that are not pushed screens, so the loop above misses them: the
+  //     "I have moved..." dialog (STY-3) and the lock screen (WRK-11). Both must fit
+  //     at every text size, in both languages, with nothing cut off (section 18).
+  // FR: Deux parties qui ne sont pas des écrans empilés, que la boucle ci-dessus
+  //     manque donc : la boîte « J'ai changé de lieu... » (STY-3) et l'écran de
+  //     verrouillage (WRK-11). Les deux doivent tenir à chaque taille de texte,
+  //     dans les deux langues, sans rien de coupé (section 18).
+  for (final locale in ['en', 'fr']) {
+    for (final (os, app, high) in sizes) {
+      testWidgets(
+          'move dialog and lock screen fit: $locale os=$os app=$app '
+          'high=$high', (tester) async {
+        final strings = lookupAppLocalizations(Locale(locale));
+        final a = await _start(
+          tester,
+          os: os,
+          app: app,
+          locale: locale,
+          highContrast: high,
+        );
+        // EN: An earlier stay in Yukon, so the move offers it as a recent place.
+        // FR: Un séjour antérieur au Yukon, pour que le changement le propose
+        //     parmi les lieux récents.
+        await a.trips.addTrip(
+          Trip.create(
+            arrivalDate: DateTime(today.year, today.month, today.day - 40),
+            departureDate: DateTime(today.year, today.month, today.day - 20),
+            status: TripStatus.actual,
+            place: Place.parse('CA-YT'),
+          ),
+        );
+        await a.trips.addTrip(openTrip);
+        await tester.pumpAndSettle();
+        final move = find.text(strings.movedOn);
+        await tester.scrollUntilVisible(move, 100);
+        await tester.ensureVisible(move);
+        await tester.pumpAndSettle();
+        await tester.tap(move);
+        await tester.pumpAndSettle();
+        final yukon = find.text('Yukon, Canada').first;
+        await tester.ensureVisible(yukon);
+        await tester.pumpAndSettle();
+        await tester.tap(yukon);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(
+          _truncated(tester),
+          isEmpty,
+          reason: 'move dialog cuts text off',
+        );
+        expect(tester.takeException(), isNull, reason: 'move dialog');
+
+        // EN: Unmount the first app, so the second starts fresh and locked
+        //     instead of reusing the unlocked state.
+        // FR: Démonter la première appli, pour que la seconde démarre à neuf et
+        //     verrouillée au lieu de reprendre l'état déverrouillé.
+        await tester.pumpWidget(const SizedBox());
+        await _start(
+          tester,
+          os: os,
+          app: app,
+          locale: locale,
+          highContrast: high,
+          lock: true,
+          auth: _RefusingAuth(),
+        );
+        expect(find.text(strings.lockTitle(AppIdentity.name)), findsOneWidget);
+        expect(find.text(strings.lockFailed), findsOneWidget);
+        expect(
+          _truncated(tester),
+          isEmpty,
+          reason: 'lock screen cuts text off',
+        );
+        expect(tester.takeException(), isNull, reason: 'lock screen');
       });
     }
   }

@@ -26,6 +26,8 @@ import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/split_stay_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/visits_screen.dart';
 import 'package:snowbird_in_usa_tracker/app.dart';
+import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
+import 'package:snowbird_in_usa_tracker/services/device_auth.dart';
 import 'package:snowbird_in_usa_tracker/models/crossing_info.dart';
 import 'package:snowbird_in_usa_tracker/models/day_alert.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
@@ -56,6 +58,19 @@ class _Scheduler implements AlertScheduler {
       log.add('schedule');
 }
 
+// EN: A phone check that always refuses, so the lock screen stays up, with its
+//     "not unlocked" line, while the guidelines are checked.
+// FR: Une vérification du téléphone qui refuse toujours, pour que l'écran de
+//     verrouillage reste affiché, avec sa ligne « non déverrouillé », pendant la
+//     vérification des règles.
+class _RefusingAuth extends DeviceAuth {
+  @override
+  Future<bool> isAvailable() async => true;
+
+  @override
+  Future<bool> check(String reason) async => false;
+}
+
 class _App {
   late final TripRepository trips;
   late final AlertRepository alerts;
@@ -70,6 +85,8 @@ Future<_App> _start(
   String locale = 'en',
   bool highContrast = false,
   bool granted = true,
+  bool lock = false,
+  DeviceAuth? auth,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -82,6 +99,7 @@ Future<_App> _start(
     'snowbird.settings.textScale.v1': app,
     'snowbird.settings.locale.v1': locale,
     'snowbird.settings.highContrast.v1': highContrast,
+    'snowbird.settings.appLock.v1': lock,
   });
   PackageInfo.setMockInitialValues(
     appName: 'SnowBird',
@@ -108,7 +126,7 @@ Future<_App> _start(
         ChangeNotifierProvider.value(value: result.alerts),
         Provider<AlertScheduler>.value(value: result.scheduler),
       ],
-      child: const SnowBirdApp(),
+      child: auth == null ? const SnowBirdApp() : SnowBirdApp(deviceAuth: auth),
     ),
   );
   await tester.pumpAndSettle();
@@ -273,6 +291,18 @@ void main() {
           highContrast: high,
         );
         tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        // EN: An earlier stay in Yukon, so the move dialog can be reached
+        //     through a recent place.
+        // FR: Un séjour antérieur au Yukon, pour atteindre la boîte de
+        //     changement par un lieu récent.
+        await a.trips.addTrip(
+          Trip.create(
+            arrivalDate: DateTime(now.year, now.month, now.day - 40),
+            departureDate: DateTime(now.year, now.month, now.day - 20),
+            status: TripStatus.actual,
+            place: Place.parse('CA-YT'),
+          ),
+        );
         await a.trips.addTrip(openTrip);
         await a.trips.addTrip(planned);
         await a.alerts.addAlert(alert());
@@ -346,6 +376,35 @@ void main() {
           }
           await check();
         }
+
+        // EN: The "I have moved..." dialog (STY-3) and the lock screen (WRK-11)
+        //     are not pushed screens, so they are reached by hand (section 18).
+        // FR: La boîte « J'ai changé de lieu... » (STY-3) et l'écran de
+        //     verrouillage (WRK-11) ne sont pas des écrans empilés ; on les
+        //     atteint donc à la main (section 18).
+        final strings = lookupAppLocalizations(Locale(locale));
+        tester
+            .state<NavigatorState>(find.byType(Navigator).first)
+            .popUntil((route) => route.isFirst);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(strings.movedOn));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Yukon, Canada').first);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget);
+        await check();
+
+        await tester.pumpWidget(const SizedBox());
+        await _start(
+          tester,
+          size: tall,
+          locale: locale,
+          highContrast: high,
+          lock: true,
+          auth: _RefusingAuth(),
+        );
+        expect(find.text(strings.lockFailed), findsOneWidget);
+        await check();
         handle.dispose();
       });
     }
