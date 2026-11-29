@@ -395,10 +395,10 @@ what is still missing.
       _`test/logic/presence_ledger_test.dart`: "splitting a stay into regions never changes its
       country (STY-9)"; `test/state/places_entry_test.dart`: "two regions, same country, same
       total"._
-- [ ] A single-country user sees no extra steps beyond choosing the country once.
-      _A new stay starts on the last place (`test/widget/places_entry_test.dart`: "a first stay
-      on a new install asks for its place once"). Open: a new day visit does not, so its place
-      is chosen every time (owner to decide whether it should start on the last place)._
+- [x] A single-country user sees no extra steps beyond choosing the country once.
+      _A new stay and a new day visit start on the last place (owner decision 2026-11-28).
+      `test/widget/places_entry_test.dart`: "a first stay on a new install asks for its place
+      once" and "a day visit asks for its place once, then starts on it"._
 - [x] US-only export contains no other place.
       _`test/logic/record_scope_test.dart`: "a US-only export contains no other place, in any
       format"._
