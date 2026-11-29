@@ -310,7 +310,8 @@ abstract final class RecordExporter {
       children: [
         pw.Text(
           fonts.printable(recordHeadingFor(record, strings)),
-          style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
+          style:
+              const pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
         ),
         pw.SizedBox(height: 2),
         pw.Text(
@@ -320,7 +321,7 @@ abstract final class RecordExporter {
         pw.SizedBox(height: 6),
         pw.Text(
           fonts.printable(strings.recordDisclaimer),
-          style: pw.TextStyle(
+          style: const pw.TextStyle(
             fontSize: 9,
             fontStyle: pw.FontStyle.italic,
             color: PdfColors.grey700,
@@ -348,7 +349,7 @@ abstract final class RecordExporter {
               ),
               pw.Text(
                 fonts.printable(value),
-                style: pw.TextStyle(
+                style: const pw.TextStyle(
                   fontSize: 10,
                   fontWeight: pw.FontWeight.bold,
                 ),
@@ -376,7 +377,10 @@ abstract final class RecordExporter {
                   ? strings.recordSummaryTitle
                   : strings.recordSummaryTitleAll,
             ),
-            style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold),
+            style: const pw.TextStyle(
+              fontSize: 11,
+              fontWeight: pw.FontWeight.bold,
+            ),
           ),
           pw.SizedBox(height: 4),
           if (record.isUnitedStates) ...[
@@ -393,7 +397,7 @@ abstract final class RecordExporter {
               pw.SizedBox(height: 4),
               pw.Text(
                 fonts.printable(placeFullName(strings, p.place)),
-                style: pw.TextStyle(
+                style: const pw.TextStyle(
                   fontSize: 10,
                   fontWeight: pw.FontWeight.bold,
                 ),
@@ -528,7 +532,8 @@ abstract final class RecordExporter {
     return pw.TableHelper.fromTextArray(
       headers: headers,
       data: data,
-      headerStyle: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
+      headerStyle:
+          const pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold),
       cellStyle: const pw.TextStyle(fontSize: 9),
       headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
       cellAlignments: {
