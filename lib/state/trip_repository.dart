@@ -133,6 +133,48 @@ class TripRepository extends ChangeNotifier {
     return seen;
   }
 
+  // EN: Journey names in use (STY-11), the most recently started first, so the
+  //     editor suggests the current journey before old ones. Names match
+  //     exactly: "Winter 2027" and "winter 2027" are two journeys, as typed.
+  // FR: Les noms de voyage utilisés (STY-11), le plus récemment commencé en
+  //     premier, afin que l'éditeur suggère le voyage en cours avant les
+  //     anciens. Les noms se comparent exactement : « Hiver 2027 » et « hiver
+  //     2027 » sont deux voyages, tels que saisis.
+  List<String> get journeys {
+    final latest = <String, DateTime>{};
+    for (final t in _trips) {
+      final name = t.journey;
+      if (name == null) continue;
+      final seen = latest[name];
+      if (seen == null || t.arrivalDate.isAfter(seen)) {
+        latest[name] = t.arrivalDate;
+      }
+    }
+    final names = latest.keys.toList()
+      ..sort((a, b) {
+        final byDate = latest[b]!.compareTo(latest[a]!);
+        return byDate != 0 ? byDate : a.compareTo(b);
+      });
+    return List.unmodifiable(names);
+  }
+
+  // EN: Rename a journey on every stay that carries it, in ONE saved step, so a
+  //     crash cannot leave a journey half renamed. An empty [to] removes the
+  //     journey from those stays (they become "no journey"); renaming onto an
+  //     existing name merges the two journeys, which is what the user asked.
+  // FR: Renommer un voyage sur chaque séjour qui le porte, en UNE seule étape
+  //     enregistrée, afin qu'une panne ne puisse laisser un voyage à moitié
+  //     renommé. Un [to] vide retire le voyage de ces séjours (ils deviennent
+  //     « sans voyage ») ; renommer vers un nom existant fusionne les deux
+  //     voyages, ce que l'utilisateur a demandé.
+  Future<void> renameJourney(String from, String to) => _mutate((current) {
+        if (!current.any((t) => t.journey == from)) return null;
+        return [
+          for (final t in current)
+            t.journey == from ? t.copyWith(journey: to) : t,
+        ];
+      });
+
   // EN: All trips, sorted newest-first (by arrival date). Returns an unmodifiable
   //     list so callers cannot bypass the mutation API and alter the list directly.
   // FR: Tous les séjours, triés du plus récent au plus ancien (par date d'arrivée).
@@ -230,6 +272,12 @@ class TripRepository extends ChangeNotifier {
         status: TripStatus.actual,
         place: place,
         placeName: placeName,
+        // EN: Moving on continues the same journey (STY-11): the next stop of
+        //     "Winter 2027" belongs to it until the user says otherwise.
+        // FR: Changer de lieu poursuit le même voyage (STY-11) : la prochaine
+        //     étape d'« Hiver 2027 » en fait partie jusqu'à ce que
+        //     l'utilisateur en décide autrement.
+        journey: stored.journey,
       );
       final updated = [...list]..[index] = closed;
       final result = [...updated, next];
@@ -288,6 +336,7 @@ class TripRepository extends ChangeNotifier {
         work: stored.work,
         purpose: stored.purpose,
         label: stored.label,
+        journey: stored.journey,
       );
       return [...list]
         ..[index] = first

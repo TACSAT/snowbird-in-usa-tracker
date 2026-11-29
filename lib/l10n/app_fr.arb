@@ -181,6 +181,15 @@
   "fieldTripName": "Nom du séjour (facultatif)",
 
   "fieldTripNameHelper": "Un nom pour vous rappeler le but de ce séjour.",
+  "fieldJourney": "Voyage (facultatif)",
+  "fieldJourneyHelper": "Les séjours qui portent le même nom de voyage sont regroupés, comme Hiver 2027. Les noms déjà utilisés vous sont suggérés.",
+  "listByDate": "Par date",
+  "listByJourney": "Par voyage",
+  "journeyNone": "Sans voyage",
+  "journeySummary": "{count, plural, =1{1 séjour} other{{count} séjours}}, {from} – {to}",
+  "journeyRename": "Renommer le voyage",
+  "journeyRenameField": "Nom du voyage",
+  "journeyRenameHelper": "Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.",
 
   "entryDetailsTitle": "Passage d'entrée (facultatif)",
 

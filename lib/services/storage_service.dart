@@ -127,6 +127,13 @@ class StorageService {
   // FR: Si les jours travaillés sont notés (WRK-1 : désactivé par défaut).
   static const _kWorkEnabledKey = 'snowbird.settings.workEnabled.v1';
 
+  // EN: Whether the stay list is grouped by journey (STY-11). Remembered,
+  //     unlike the list filter: grouping hides no stay, it only orders them.
+  // FR: Si la liste des séjours est groupée par voyage (STY-11). Mémorisé,
+  //     contrairement au filtre de la liste : grouper ne cache aucun séjour,
+  //     il ne fait que les ordonner.
+  static const _kListByJourneyKey = 'snowbird.settings.listByJourney.v1';
+
   final SharedPreferences _prefs;
 
   // EN: Inject SharedPreferences so this service can be unit-tested without a
@@ -406,6 +413,11 @@ class StorageService {
 
   Future<void> setWorkEnabled(bool value) =>
       _write(() => _prefs.setBool(_kWorkEnabledKey, value));
+
+  bool get listByJourney => _prefs.getBool(_kListByJourneyKey) ?? false;
+
+  Future<void> setListByJourney(bool value) =>
+      _write(() => _prefs.setBool(_kListByJourneyKey, value));
 
   Future<void> setPlacesNoteShown() => _prefs.setBool(_kPlacesNoteKey, true);
 

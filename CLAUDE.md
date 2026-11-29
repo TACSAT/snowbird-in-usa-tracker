@@ -105,6 +105,13 @@ the app never judges, but it computes any published formula the user could do by
   chosen list has them. `PresenceTable` fills `WindowFigures.extra` for the row, its regions,
   "region not recorded" and assumed days, and starts the ledger at the earliest period (the
   ledger counts nothing before its first day). Labels: `screens/count_window_label.dart`.
+- Journeys (STY-11): `Trip.journey`, a plain optional name (no separate record, no schema
+  change); stays with the same name form one journey. `TripRepository.journeys` (most recent
+  first) and `renameJourney` (one saved step; empty removes, an existing name merges).
+  `moveOn` and `splitStay` keep the journey. Editor field: `screens/journey_field.dart`
+  (suggests used names). The list's "By date / By journey" choice is remembered in
+  `PresenceSettings.listByJourney`; headings and rename live in `trip_list_screen.dart`.
+  A journey never changes a count and is not exported.
 - Days worked: `models/work_plan.dart` (weekday pattern + single-day corrections, read only
   inside the stay) on `Trip.work` and `DayVisit.worked`; the ledger's `workedIn`. Hidden
   everywhere until `PresenceSettings.workEnabled`. Alerts by place: `DayAlert.place /

@@ -309,6 +309,66 @@ void main() {
     }
   }
 
+  // EN: The list grouped by journey (STY-11), and its rename dialog, at every
+  //     text size in both languages: headings wrap, nothing is cut off.
+  // FR: La liste groupée par voyage (STY-11), et sa boîte de renommage, à
+  //     chaque taille de texte dans les deux langues : les en-têtes passent à
+  //     la ligne, rien n'est coupé.
+  for (final locale in ['en', 'fr']) {
+    for (final (os, app, high) in sizes) {
+      testWidgets('journeys fit: $locale os=$os app=$app high=$high',
+          (tester) async {
+        final strings = lookupAppLocalizations(Locale(locale));
+        final a = await _start(
+          tester,
+          os: os,
+          app: app,
+          locale: locale,
+          highContrast: high,
+        );
+        const journey = 'Winter along the Gulf coast, 2026 to 2027';
+        await a.trips.addTrip(openTrip.copyWith(journey: journey));
+        await a.trips.addTrip(
+          Trip.create(
+            arrivalDate: DateTime(today.year - 1, 1, 5),
+            departureDate: DateTime(today.year - 1, 2, 5),
+            status: TripStatus.actual,
+            place: Place.parse('CA-NL'),
+          ),
+        );
+        await a.places.setListByJourney(true);
+        await tester.pumpAndSettle();
+        final list = find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        );
+        await tester.scrollUntilVisible(
+          find.text(strings.journeyNone),
+          300,
+          scrollable: list,
+        );
+        await tester.pumpAndSettle();
+        expect(_truncated(tester), isEmpty);
+        expect(tester.takeException(), isNull);
+        await tester.scrollUntilVisible(
+          find.text(journey),
+          -300,
+          scrollable: list,
+        );
+        await tester.pumpAndSettle();
+        expect(_truncated(tester), isEmpty);
+        final rename = find.byTooltip('${strings.journeyRename}: $journey');
+        await tester.ensureVisible(rename);
+        await tester.pumpAndSettle();
+        await tester.tap(rename);
+        await tester.pumpAndSettle();
+        expect(find.text(strings.journeyRenameHelper), findsOneWidget);
+        expect(_truncated(tester), isEmpty);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   // EN: The other-period chooser and its days dialog (TBL-11) at every text
   //     size in both languages: every choice reachable, nothing cut off.
   // FR: Le choix d'une autre période et sa boîte de jours (TBL-11) à chaque

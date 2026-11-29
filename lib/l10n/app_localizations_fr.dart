@@ -219,6 +219,43 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un nom pour vous rappeler le but de ce séjour.';
 
   @override
+  String get fieldJourney => 'Voyage (facultatif)';
+
+  @override
+  String get fieldJourneyHelper =>
+      'Les séjours qui portent le même nom de voyage sont regroupés, comme Hiver 2027. Les noms déjà utilisés vous sont suggérés.';
+
+  @override
+  String get listByDate => 'Par date';
+
+  @override
+  String get listByJourney => 'Par voyage';
+
+  @override
+  String get journeyNone => 'Sans voyage';
+
+  @override
+  String journeySummary(int count, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count séjours',
+      one: '1 séjour',
+    );
+    return '$_temp0, $from – $to';
+  }
+
+  @override
+  String get journeyRename => 'Renommer le voyage';
+
+  @override
+  String get journeyRenameField => 'Nom du voyage';
+
+  @override
+  String get journeyRenameHelper =>
+      'Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.';
+
+  @override
   String get entryDetailsTitle => 'Passage d\'entrée (facultatif)';
 
   @override

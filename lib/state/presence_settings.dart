@@ -33,9 +33,11 @@ class PresenceSettings extends ChangeNotifier {
   bool _homeEnabled = false;
   List<HomePeriod> _homePeriods = [];
   bool _workEnabled = false;
+  bool _listByJourney = false;
 
   PresenceSettings(this._storage) {
     _workEnabled = _storage.workEnabled;
+    _listByJourney = _storage.listByJourney;
     _tracked = _readTracked();
     _expanded = {..._storage.expandedPlaces};
     _readHome();
@@ -61,6 +63,16 @@ class PresenceSettings extends ChangeNotifier {
   Future<void> setWorkEnabled(bool value) async {
     await _storage.setWorkEnabled(value);
     _workEnabled = value;
+    notifyListeners();
+  }
+
+  // EN: The stay list grouped by journey instead of by date (STY-11).
+  // FR: La liste des séjours groupée par voyage plutôt que par date (STY-11).
+  bool get listByJourney => _listByJourney;
+
+  Future<void> setListByJourney(bool value) async {
+    await _storage.setListByJourney(value);
+    _listByJourney = value;
     notifyListeners();
   }
 

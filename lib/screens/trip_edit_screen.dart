@@ -34,6 +34,7 @@ import 'package:snowbird_in_usa_tracker/logic/input_limits.dart';
 import 'package:snowbird_in_usa_tracker/models/crossing_info.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
+import 'package:snowbird_in_usa_tracker/screens/journey_field.dart';
 import 'package:snowbird_in_usa_tracker/screens/move_flow.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_names.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
@@ -114,6 +115,10 @@ class _TripEditScreenState extends State<TripEditScreen> {
   late StayPurpose? _purpose = widget.existing?.purpose;
   late final TextEditingController _jobLabel =
       TextEditingController(text: widget.existing?.label ?? '');
+  // EN: The stay's journey name (STY-11), empty when it has none.
+  // FR: Le nom de voyage du séjour (STY-11), vide quand il n'en a pas.
+  late final TextEditingController _journey =
+      TextEditingController(text: widget.existing?.journey ?? '');
   String? _placeError;
   final _placeKey = GlobalKey();
   // EN: Problem with the dates, shown under the row concerned until it changes.
@@ -211,6 +216,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
       _notes,
       _placeName,
       _jobLabel,
+      _journey,
       _entryTz,
       _entryLocation,
       _entryMeans,
@@ -337,6 +343,13 @@ class _TripEditScreenState extends State<TripEditScreen> {
                 maxLength: InputLimits.maxTripNameLength,
                 label: strings.fieldTripName,
                 helper: strings.fieldTripNameHelper,
+              ),
+              const SizedBox(height: 8),
+              JourneyField(
+                controller: _journey,
+                known: context.read<TripRepository>().journeys,
+                label: strings.fieldJourney,
+                helper: strings.fieldJourneyHelper,
               ),
               const SizedBox(height: 8),
               LabeledField(
@@ -571,6 +584,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
             work: _work,
             purpose: _purpose,
             label: _jobLabel.text,
+            journey: _journey.text,
           ),
         );
       } else {
@@ -588,6 +602,7 @@ class _TripEditScreenState extends State<TripEditScreen> {
             work: _work,
             purpose: _purpose,
             label: _jobLabel.text,
+            journey: _journey.text,
           ),
         );
       }

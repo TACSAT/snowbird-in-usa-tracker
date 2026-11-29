@@ -114,7 +114,10 @@ long periods, and will take the time that needs. The US-only version will not be
 - **STY-10 (Should)** Gaps between actual stays are listed, with an offer to fill them. No
   nagging.
 - **STY-11 (Must, first release since 2026-11-29)** Group stays into a journey; show the list
-  by date or by journey.
+  by date or by journey. _Built 2026-11-29 on branch `journeys`: an optional journey name per
+  stay, suggested from names already used, kept when moving on or splitting; the list shows
+  by date or by journey (remembered), each journey with its stay count and dates, and can be
+  renamed in one step. Not in exports._
 - **STY-12 (Could)** Repeat a past journey as a plan.
 
 ## 6. Home base (optional, off by default)

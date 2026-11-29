@@ -20,6 +20,7 @@ import 'package:provider/provider.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/config/app_identity.dart';
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
+import 'package:snowbird_in_usa_tracker/logic/input_limits.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
 import 'package:snowbird_in_usa_tracker/screens/about_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/alerts_screen.dart';
@@ -33,6 +34,7 @@ import 'package:snowbird_in_usa_tracker/screens/reference_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/settings_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/trip_edit_screen.dart';
 import 'package:snowbird_in_usa_tracker/services/storage_service.dart';
+import 'package:snowbird_in_usa_tracker/state/presence_settings.dart';
 import 'package:snowbird_in_usa_tracker/state/trip_repository.dart';
 
 // EN: Overflow-menu destinations (FR-14/15/20).
@@ -323,6 +325,50 @@ class _TripListScreenState extends State<TripListScreen> {
     );
   }
 
+  // EN: Any refused write is reported, never shown as saved.
+  // FR: Toute écriture refusée est signalée, jamais montrée comme enregistrée.
+  Future<void> _guarded(Future<void> Function() action) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final strings = AppLocalizations.of(context);
+    try {
+      await action();
+    } on StorageWriteException {
+      messenger.showSnackBar(SnackBar(content: Text(strings.errorSaveFailed)));
+    }
+  }
+
+  // EN: The (filtered) stays in journey order: each journey in [order], most
+  //     recently started first, as a heading followed by its stays, newest
+  //     first; stays without a journey come last under "No journey".
+  // FR: Les séjours (filtrés) dans l'ordre des voyages : chaque voyage de
+  //     [order], le plus récemment commencé en premier, comme un en-tête suivi
+  //     de ses séjours, du plus récent au plus ancien ; les séjours sans voyage
+  //     viennent en dernier sous « Sans voyage ».
+  static List<Object> _groupByJourney(List<Trip> shown, List<String> order) {
+    final items = <Object>[];
+    for (final name in [...order, null]) {
+      final stays = [
+        for (final t in shown)
+          if (t.journey == name) t,
+      ];
+      if (stays.isEmpty) continue;
+      items
+        ..add(_JourneyGroup(name, stays))
+        ..addAll(stays);
+    }
+    return items;
+  }
+
+  Future<void> _renameJourney(String name) async {
+    final repo = context.read<TripRepository>();
+    final renamed = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameJourneyDialog(initial: name),
+    );
+    if (renamed == null || renamed.trim() == name || !mounted) return;
+    await _guarded(() => repo.renameJourney(name, renamed));
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
@@ -340,6 +386,15 @@ class _TripListScreenState extends State<TripListScreen> {
     final ongoing = trips
         .where((t) => t.status == TripStatus.actual && t.departureDate == null)
         .firstOrNull;
+    // EN: By journey (STY-11) only when some stay has one; otherwise the
+    //     choice would group everything under "No journey" and say nothing.
+    // FR: Par voyage (STY-11) seulement si un séjour en a un ; sinon le choix
+    //     grouperait tout sous « Sans voyage » sans rien apporter.
+    final settings = context.watch<PresenceSettings>();
+    final hasJourneys = trips.any((t) => t.journey != null);
+    final byJourney = hasJourneys && settings.listByJourney;
+    final items =
+        byJourney ? _groupByJourney(shown, repo.journeys) : <Object>[...shown];
 
     return Scaffold(
       appBar: AppBar(
@@ -410,7 +465,7 @@ class _TripListScreenState extends State<TripListScreen> {
           //     laissait aucune place aux séjours (NFR-5).
           : ListView.builder(
               padding: const EdgeInsets.only(bottom: 88),
-              itemCount: shown.length + 1,
+              itemCount: items.length + 1,
               itemBuilder: (context, index) => index == 0
                   ? Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -426,6 +481,26 @@ class _TripListScreenState extends State<TripListScreen> {
                             ),
                           ),
                         const Divider(height: 1),
+                        if (hasJourneys)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                            child: SegmentedButton<bool>(
+                              segments: [
+                                ButtonSegment(
+                                  value: false,
+                                  label: Text(strings.listByDate),
+                                ),
+                                ButtonSegment(
+                                  value: true,
+                                  label: Text(strings.listByJourney),
+                                ),
+                              ],
+                              selected: {byJourney},
+                              onSelectionChanged: (v) => _guarded(
+                                () => settings.setListByJourney(v.first),
+                              ),
+                            ),
+                          ),
                         if (_filter.isActive)
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -455,7 +530,16 @@ class _TripListScreenState extends State<TripListScreen> {
                           ),
                       ],
                     )
-                  : _TripTile(trip: shown[index - 1]),
+                  : switch (items[index - 1]) {
+                      final _JourneyGroup group => _JourneyHeader(
+                          group: group,
+                          onRename: group.name == null
+                              ? null
+                              : () => _renameJourney(group.name!),
+                        ),
+                      final Trip trip => _TripTile(trip: trip),
+                      _ => const SizedBox.shrink(),
+                    },
             ),
       floatingActionButton: FloatingActionButton(
         tooltip: strings.addTrip,
@@ -546,6 +630,165 @@ class _TripTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+// EN: One journey heading in the grouped list: its stays (already sorted).
+// FR: Un en-tête de voyage dans la liste groupée : ses séjours (déjà triés).
+class _JourneyGroup {
+  final String? name;
+  final List<Trip> stays;
+
+  const _JourneyGroup(this.name, this.stays);
+}
+
+// EN: A journey heading: the name (or "No journey"), then how many stays and
+//     the dates they span; an ongoing stay ends the span with "ongoing". It is
+//     a heading for screen readers, so headings can be jumped between. A real
+//     journey has a rename button.
+// FR: Un en-tête de voyage : le nom (ou « Sans voyage »), puis le nombre de
+//     séjours et les dates qu'ils couvrent ; un séjour en cours termine
+//     l'intervalle par « en cours ». C'est un en-tête pour les lecteurs
+//     d'écran, afin de pouvoir passer d'un en-tête à l'autre. Un vrai voyage a
+//     un bouton pour le renommer.
+class _JourneyHeader extends StatelessWidget {
+  final _JourneyGroup group;
+  final VoidCallback? onRename;
+
+  const _JourneyHeader({required this.group, required this.onRename});
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final dateFmt = DateFormat.yMMMd(strings.localeName);
+    final first = group.stays
+        .map((t) => t.arrivalDate)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final open = group.stays.any((t) => t.departureDate == null);
+    final last = open
+        ? null
+        : group.stays
+            .map((t) => t.departureDate!)
+            .reduce((a, b) => a.isAfter(b) ? a : b);
+    final name = group.name ?? strings.journeyNone;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 16, 4, 0),
+      child: Row(
+        children: [
+          Expanded(
+            child: MergeSemantics(
+              child: Semantics(
+                header: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(name, style: theme.textTheme.titleMedium),
+                    Text(
+                      strings.journeySummary(
+                        group.stays.length,
+                        dateFmt.format(first),
+                        last == null
+                            ? strings.tripOngoing
+                            : dateFmt.format(last),
+                      ),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (onRename != null)
+            IconButton(
+              icon: const Icon(Icons.edit_outlined),
+              tooltip: '${strings.journeyRename}: $name',
+              onPressed: onRename,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// EN: Asks for a journey's new name. Its own State owns the controller, so it
+//     is disposed with the dialog. Returns the text as typed; empty means "take
+//     these stays out of the journey" (see TripRepository.renameJourney).
+// FR: Demande le nouveau nom d'un voyage. Son propre State possède le
+//     contrôleur, libéré avec la boîte de dialogue. Retourne le texte tel que
+//     saisi ; vide signifie « retirer ces séjours du voyage » (voir
+//     TripRepository.renameJourney).
+class _RenameJourneyDialog extends StatefulWidget {
+  final String initial;
+
+  const _RenameJourneyDialog({required this.initial});
+
+  @override
+  State<_RenameJourneyDialog> createState() => _RenameJourneyDialogState();
+}
+
+class _RenameJourneyDialogState extends State<_RenameJourneyDialog> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context);
+    return AlertDialog(
+      // EN: The whole dialog scrolls, title and buttons included, as the move
+      //     dialog does: at the largest text it is taller than a small phone.
+      // FR: Toute la boîte défile, titre et boutons compris, comme la boîte
+      //     de changement de lieu : au plus grand texte, elle dépasse un petit
+      //     téléphone.
+      scrollable: true,
+      title: Text(strings.journeyRename),
+      // EN: The label sits above the field, as everywhere in the app: a
+      //     floating label is one line and was cut off at large text.
+      // FR: L'étiquette est au-dessus du champ, comme partout dans l'appli :
+      //     une étiquette flottante tient sur une ligne et était coupée en
+      //     grand texte.
+      content: MergeSemantics(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(strings.journeyRenameField),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              maxLength: InputLimits.maxJourneyNameLength,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(counterText: ''),
+              onSubmitted: (v) => Navigator.of(context).pop(v),
+            ),
+            // EN: Plain text, not the field's helper: in a dialog at the
+            //     largest text the helper needed more than its line limit.
+            // FR: Du texte simple, pas l'aide du champ : dans une boîte au
+            //     plus grand texte, l'aide dépassait sa limite de lignes.
+            const SizedBox(height: 8),
+            Text(
+              strings.journeyRenameHelper,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(strings.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text),
+          child: Text(strings.save),
+        ),
+      ],
     );
   }
 }
