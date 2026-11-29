@@ -13,7 +13,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String appDisclaimerBody(String appName) {
-    return '$appName compte vos jours aux États-Unis et vous permet d\'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n\'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d\'un professionnel qualifié.';
+    return '$appName compte les jours passés dans chaque lieu que vous consignez et vous permet d\'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n\'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d\'un professionnel qualifié.';
   }
 
   @override
@@ -287,7 +287,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recordDisclaimer =>
-      'Ceci est une fiche personnelle, pas un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d\'un professionnel qualifié.';
+      'Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d\'un professionnel qualifié.';
 
   @override
   String get recordSummaryTitle => 'Jours de présence aux États-Unis (réels)';

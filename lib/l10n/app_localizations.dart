@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// Body of the first-launch disclaimer dialog.
   ///
   /// In en, this message translates to:
-  /// **'{appName} counts your US trip days and lets you print or share that record. It does not give immigration, tax, or legal advice, and it does not tell you whether any stay is \'safe\'. Verify your own situation with a qualified professional.'**
+  /// **'{appName} counts the days you spend in each place you record, and lets you print or share that record. It does not give immigration, tax, or legal advice, and it does not tell you whether any stay is \'safe\'. Verify your own situation with a qualified professional.'**
   String appDisclaimerBody(String appName);
 
   /// Button label to dismiss the disclaimer dialog.
@@ -563,7 +563,7 @@ abstract class AppLocalizations {
   /// Not-advice line printed on the record.
   ///
   /// In en, this message translates to:
-  /// **'This is a personal record, not advice. It gives no immigration, tax, or legal opinion. Verify your situation with a qualified professional.'**
+  /// **'This is a personal record kept by you, not advice, verified evidence or an official document. It gives no immigration, tax, or legal opinion. Verify your situation with a qualified professional.'**
   String get recordDisclaimer;
 
   /// Heading of the summary block on the record.

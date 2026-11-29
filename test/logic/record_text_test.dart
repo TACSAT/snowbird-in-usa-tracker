@@ -65,7 +65,8 @@ void main() {
       'US Presence Record',
       'As of November 24, 2026',
       '',
-      'This is a personal record, not advice. It gives no immigration, tax, '
+      'This is a personal record kept by you, not advice, verified evidence '
+          'or an official document. It gives no immigration, tax, '
           'or legal opinion. Verify your situation with a qualified '
           'professional.',
       '',

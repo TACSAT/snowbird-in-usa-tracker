@@ -4,7 +4,9 @@
 
 Created and maintained by teagarden.net
 
-**SENALOVIRA collects nothing. Everything you enter stays on your device.**
+**Your records are stored on your device. SENALOVIRA does not send them to teagarden.net or to
+any service run by the developer, and collects nothing. You choose whether your records are
+backed up, exported or shared.**
 
 - **What the app stores:** your stays and the places you record for them (countries,
   provinces, territories or states), day visits, the details and notes you add, your home
@@ -45,7 +47,9 @@ Created and maintained by teagarden.net
 
 Créé et maintenu par teagarden.net
 
-**SENALOVIRA ne recueille rien. Tout ce que vous saisissez reste sur votre appareil.**
+**Vos historiques sont conservés sur votre appareil. SENALOVIRA ne les transmet ni à
+teagarden.net ni à aucun service exploité par le développeur, et ne recueille rien. Vous
+décidez s'ils sont sauvegardés, exportés ou partagés.**
 
 - **Ce que l'appli conserve :** vos séjours et les lieux que vous y notez (pays, provinces,
   territoires ou États), vos visites d'un jour, les détails et notes que vous ajoutez, votre

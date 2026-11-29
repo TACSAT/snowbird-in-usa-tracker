@@ -5,7 +5,7 @@
 
   "appDisclaimerTitle": "Outil de suivi personnel — pas un conseil",
 
-  "appDisclaimerBody": "{appName} compte vos jours aux États-Unis et vous permet d'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d'un professionnel qualifié.",
+  "appDisclaimerBody": "{appName} compte les jours passés dans chaque lieu que vous consignez et vous permet d'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d'un professionnel qualifié.",
   "@appDisclaimerBody": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -239,7 +239,7 @@
     }
   },
 
-  "recordDisclaimer": "Ceci est une fiche personnelle, pas un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d'un professionnel qualifié.",
+  "recordDisclaimer": "Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d'un professionnel qualifié.",
 
   "recordSummaryTitle": "Jours de présence aux États-Unis (réels)",
 

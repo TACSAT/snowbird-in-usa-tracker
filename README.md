@@ -2,29 +2,37 @@
 
 _Working name, formerly SnowBird. / Nom provisoire, auparavant SnowBird._
 
-A privacy-first, **on-device** record-keeper and trip planner that helps visitors
-keep track of the days they have spent — and plan to spend — in the United States.
-No accounts, no cloud, no tracking: everything you enter stays on your device. Print
-or share your trip list for your own planning or to share with others.
+A privacy-first, **on-device** record-keeper and planner for people who spend long
+periods moving around North America: full-time RV travellers, seasonal and travelling
+workers, snowbirds and cross-border families. It counts the days you spend in each place
+(Canada and its provinces and territories, the United States and its states, Mexico, and
+Saint-Pierre-et-Miquelon), and optionally the days you work there. No accounts, no cloud,
+no tracking, and no location detection: you enter your stays yourself.
 
 > **This is a personal tracking tool, not legal, tax, or immigration advice.** It does
-> not tell you whether a trip is "allowed" and it sets no limits of its own. It records
-> your trip dates, counts your days, lets you set reminders at numbers you choose, and
-> lets you print the list. You remain
-> responsible for your own decisions — verify your situation with the appropriate
-> authority or a qualified professional.
+> not tell you whether a stay is "allowed" and it sets no limits of its own. It records
+> your stays, counts your days, lets you set reminders at numbers you choose, and lets
+> you print or share your own record. You remain responsible for your own decisions:
+> verify your situation with the appropriate authority or a qualified professional.
 
 ## Features
 
-- Log the trips you have already taken (actual dates).
-- Log a trip in progress, without inventing a departure date.
-- Plan future trips, or try a what-if without saving it, and see how they affect your counts.
-- Set your own reminders. None are built in.
+- Record stays by place, at country level or by province, territory or state.
+- Record a stay in progress without inventing an end date, move on to the next place in a
+  few taps, split a stay into regions later, and add day visits without moving.
+- See a table of days present in each place, by "any part of the day" or "end of day",
+  with days not recorded shown as unknown, never assumed.
+- Optionally record days worked in each place (off unless you turn it on).
+- Plan future stays, or try a what-if with one or several stops without saving it.
 - View day totals over windows you choose (e.g. a calendar year or a rolling 365 days).
-- Print or export your trip list as a PDF, plain text (for screen readers), image, or CSV.
-- Your data never leaves your device, and nothing is sent to the developer. It rides
-  along with your normal phone backup (iCloud / Google), so it moves to a new phone
-  automatically — there is no separate account, cloud, or sign-in.
+- Set your own reminders. None are built in.
+- Print or export a Presence Record for all places or one country, as a PDF, plain text
+  (for screen readers), image or CSV, after a preview of what it will contain. It is a
+  personal record that you keep, not verified evidence or an official document.
+- Optionally lock the app with your phone's face, fingerprint or code check.
+- Your records are stored on your device. The app does not send them to teagarden.net
+  or to any service run by the developer. You choose whether they are backed up (with
+  your normal iCloud or Google phone backup), exported or shared.
 
 ## Built with
 
@@ -61,32 +69,46 @@ Released under the MIT License — see [`LICENSE`](LICENSE).
 # SENALOVIRA (Français)
 
 Un outil **local** et respectueux de la vie privée pour enregistrer et planifier les
-jours passés aux États-Unis. Aucun compte, aucun nuage, aucun pistage : tout ce que
-vous saisissez reste sur votre appareil. Imprimez ou partagez votre liste de voyages
-pour votre planification ou pour la communiquer à d'autres.
+séjours des personnes qui se déplacent longtemps en Amérique du Nord : voyageurs en VR à
+temps plein, travailleurs saisonniers et itinérants, hivernants et familles
+transfrontalières. Il compte les jours passés dans chaque lieu (le Canada et ses provinces
+et territoires, les États-Unis et leurs États, le Mexique et Saint-Pierre-et-Miquelon) et,
+si vous le souhaitez, les jours travaillés. Aucun compte, aucun nuage, aucun pistage et
+aucune détection de position : vous saisissez vous-même vos séjours.
 
 > **Ceci est un outil de suivi personnel, et non un avis juridique, fiscal ou en matière
-> d'immigration.** L'application n'indique pas si un voyage est « permis » et ne fixe
-> elle-même aucune limite. Elle enregistre vos dates de voyage, compte vos jours, permet
-> des rappels aux nombres que vous choisissez et imprime la liste. Vous demeurez responsable de vos propres
-> décisions : vérifiez votre situation auprès de l'autorité compétente ou d'un
-> professionnel qualifié.
+> d'immigration.** L'application n'indique pas si un séjour est « permis » et ne fixe
+> elle-même aucune limite. Elle enregistre vos séjours, compte vos jours, permet des
+> rappels aux nombres que vous choisissez et vous laisse imprimer ou partager votre propre
+> historique. Vous demeurez responsable de vos propres décisions : vérifiez votre situation
+> auprès de l'autorité compétente ou d'un professionnel qualifié.
 
 ## Fonctionnalités
 
-- Enregistrer les voyages déjà effectués (dates réelles).
-- Consigner un voyage en cours, sans inventer de date de départ.
-- Planifier de futurs voyages, ou essayer une hypothèse sans l'enregistrer, et voir leur
-  effet sur le décompte.
-- Définir vos propres rappels. Aucun n'est intégré.
+- Enregistrer des séjours par lieu, au niveau du pays ou par province, territoire ou État.
+- Consigner un séjour en cours sans inventer de date de fin, passer au lieu suivant en
+  quelques touches, diviser plus tard un séjour par région et ajouter des visites d'un jour
+  sans déménager.
+- Voir un tableau des jours de présence dans chaque lieu, selon « une partie de la
+  journée » ou « fin de journée »; les jours non consignés restent inconnus, jamais
+  supposés.
+- Consigner, si vous le souhaitez, les jours travaillés dans chaque lieu (désactivé tant
+  que vous ne l'activez pas).
+- Planifier de futurs séjours, ou essayer une hypothèse à une ou plusieurs étapes sans
+  l'enregistrer.
 - Consulter les totaux de jours sur les périodes de votre choix (année civile ou
   365 jours glissants).
-- Imprimer ou exporter votre liste de voyages en PDF, texte brut (pour lecteurs d'écran),
-  image ou CSV.
-- Vos données ne quittent jamais votre appareil et rien n'est transmis au développeur.
-  Elles sont incluses dans la sauvegarde normale de votre téléphone (iCloud / Google),
-  donc elles se transfèrent automatiquement vers un nouveau téléphone — sans compte,
-  sans nuage, sans connexion.
+- Définir vos propres rappels. Aucun n'est intégré.
+- Imprimer ou exporter une fiche de présence pour tous les lieux ou un seul pays, en PDF,
+  texte brut (pour lecteurs d'écran), image ou CSV, après un aperçu de son contenu. C'est
+  un historique personnel que vous tenez vous-même, et non une preuve vérifiée ni un
+  document officiel.
+- Verrouiller, si vous le souhaitez, l'appli avec la reconnaissance du visage, l'empreinte
+  ou le code de votre téléphone.
+- Vos historiques sont conservés sur votre appareil. L'application ne les transmet ni à
+  teagarden.net ni à aucun service exploité par le développeur. Vous décidez s'ils sont
+  sauvegardés (avec la sauvegarde iCloud ou Google habituelle de votre téléphone),
+  exportés ou partagés.
 
 ## Conçu avec
 
