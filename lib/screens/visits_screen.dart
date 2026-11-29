@@ -107,6 +107,17 @@ class _VisitEditScreenState extends State<VisitEditScreen> {
     super.initState();
     final now = DateTime.now();
     _date = DateTime(now.year, now.month, now.day);
+    // EN: Start on the most recent place, as a new stay does, so someone who
+    //     records one country sees no extra step on every visit (section 18,
+    //     owner decision 2026-11-28). The place stays shown and can be changed
+    //     before saving; with nothing recorded yet it is still asked for.
+    // FR: Partir du lieu le plus récent, comme un nouveau séjour, pour que
+    //     quelqu'un qui ne consigne qu'un pays n'ait pas d'étape de plus à chaque
+    //     visite (section 18, décision du propriétaire du 2026-11-28). Le lieu
+    //     reste affiché et peut être changé avant d'enregistrer ; sans rien de
+    //     consigné, il est encore demandé.
+    final recent = context.read<TripRepository>().recentPlaces(limit: 1);
+    _place = recent.isEmpty ? null : recent.first;
   }
 
   Future<void> _save() async {

@@ -263,6 +263,42 @@ void main() {
     expect(trips.trips.map((t) => t.place), contains(Place.parse('CA-YT')));
   });
 
+  // EN: Section 18: a single-country user chooses the place once. The first
+  //     visit on a new install asks for it; the next one starts on it.
+  // FR: Section 18 : un utilisateur d'un seul pays choisit le lieu une fois. La
+  //     première visite d'une nouvelle installation le demande ; la suivante
+  //     part de lui.
+  testWidgets('a day visit asks for its place once, then starts on it',
+      (tester) async {
+    final (storage, trips) = await _setUp(tester);
+    await tester.pumpWidget(_wrap(storage, trips));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Day visits'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Add day visit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a place.'), findsOneWidget);
+    expect(trips.visits, isEmpty);
+    await tester.tap(find.text('Place'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('United States'));
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Michigan');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(trips.visits.single.place, Place.parse('US-MI'));
+
+    await tester.tap(find.text('Add day visit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Michigan, United States'), findsOneWidget);
+    expect(find.text('Choose a place.'), findsNothing);
+  });
+
   testWidgets('a day visit is added, listed, and counted as a US day',
       (tester) async {
     final (storage, trips) = await _setUp(tester);
@@ -286,9 +322,11 @@ void main() {
     expect(find.text('No day visits recorded.'), findsOneWidget);
     await tester.tap(find.text('Add day visit'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save'));
-    await tester.pumpAndSettle();
-    expect(find.text('Choose a place.'), findsOneWidget);
+    // EN: A new visit starts on the most recent place (section 18); it can be
+    //     changed before saving.
+    // FR: Une nouvelle visite part du lieu le plus récent (section 18) ; on
+    //     peut le changer avant d'enregistrer.
+    expect(find.text('Ontario, Canada'), findsOneWidget);
     await tester.tap(find.text('Place'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('United States'));
