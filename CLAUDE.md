@@ -1,4 +1,4 @@
-# CLAUDE.md — SENALOVIRA (working name; folder SnowBird-In-USA-Tracker)
+# CLAUDE.md — SENALOVIRA (working name; folder SENALOVIRA, repository snowbird)
 
 Privacy-first, **on-device** Flutter app: a record-keeper and planner for US-days
 (snowbirds logging past trips, sketching planned ones, seeing day counts over any
@@ -51,7 +51,9 @@ the app never judges, but it computes any published formula the user could do by
   screen, LICENSE, exports and store listings; no personal name.
 - **The app name is provisional: `SENALOVIRA`.** It lives in `lib/config/app_identity.dart`
   and the two native labels, never in ARB text (use `{appName}`). Storage keys, bundle IDs,
-  package, folder and repository names keep `snowbird` and must not follow the name.
+  package and repository names keep `snowbird` and must not follow the name. The one
+  exception is the local folder, renamed `SENALOVIRA` on 2026-11-28 (owner decision): only
+  the working copy's path changed, and the build symlink target keeps `snowbird`.
 - **Links never name the app** (`teagarden.net/apps/days/...`): installed apps cannot
   change them. Site requirements live in the workspace repo,
   `Projects/Web-Sites/teagarden.net/REQUIREMENTS-app-hub.md`.
