@@ -346,27 +346,48 @@ class _TrackedTile extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final settings = context.read<PresenceSettings>();
     final current = item.window;
-    final kind = await showDialog<CountWindowKind?>(
+    // EN: A bottom sheet with a scrolling list, not a SimpleDialog: at the
+    //     largest text on a small phone the dialog was taller than the screen
+    //     and its last choices could not be reached (caught by the
+    //     accessibility tests). The stay filter uses the same kind of sheet.
+    // FR: Une feuille du bas avec une liste qui défile, pas un SimpleDialog :
+    //     au plus grand texte sur un petit téléphone, la boîte était plus haute
+    //     que l'écran et ses derniers choix étaient inatteignables (relevé par
+    //     les tests d'accessibilité). Le filtre des séjours utilise le même
+    //     genre de feuille.
+    final kind = await showModalBottomSheet<CountWindowKind>(
       context: context,
-      builder: (dialogContext) => SimpleDialog(
-        title: Text(strings.placesWindowLabel),
-        children: [
-          for (final (value, text) in [
-            (CountWindowKind.lastDays, strings.placesWindowLastDaysOption),
-            (
-              CountWindowKind.twelveMonthsTo,
-              strings.placesWindowTwelveMonthsOption,
-            ),
-            (CountWindowKind.range, strings.placesWindowRangeOption),
-          ])
-            SimpleDialogOption(
-              onPressed: () => Navigator.of(dialogContext).pop(value),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(text),
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (sheet) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  strings.placesWindowLabel,
+                  style: Theme.of(sheet).textTheme.titleMedium,
+                ),
               ),
             ),
-        ],
+            for (final (value, text) in [
+              (CountWindowKind.lastDays, strings.placesWindowLastDaysOption),
+              (
+                CountWindowKind.twelveMonthsTo,
+                strings.placesWindowTwelveMonthsOption,
+              ),
+              (CountWindowKind.range, strings.placesWindowRangeOption),
+            ])
+              ListTile(
+                title: Text(text),
+                onTap: () => Navigator.of(sheet).pop(value),
+              ),
+          ],
+        ),
       ),
     );
     if (kind == null || !context.mounted) return;
@@ -463,34 +484,50 @@ class _DaysDialogState extends State<_DaysDialog> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     return AlertDialog(
+      // EN: The whole dialog scrolls, title and buttons included, as the move
+      //     dialog does: at the largest text it is taller than a small phone.
+      //     The label sits above the field, as everywhere in the app: a
+      //     floating label is one line and is cut off at large text.
+      // FR: Toute la boîte défile, titre et boutons compris, comme la boîte
+      //     de changement de lieu : au plus grand texte, elle dépasse un petit
+      //     téléphone. L'étiquette est au-dessus du champ, comme partout dans
+      //     l'appli : une étiquette flottante tient sur une ligne et est coupée
+      //     en grand texte.
+      scrollable: true,
       title: Text(strings.placesWindowLastDaysOption),
       content: Form(
         key: _formKey,
-        child: TextFormField(
-          controller: _controller,
-          autofocus: true,
-          keyboardType: TextInputType.number,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(4),
-          ],
-          decoration: InputDecoration(
-            labelText: strings.placesWindowDaysField,
-            errorMaxLines: 5,
+        child: MergeSemantics(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(strings.placesWindowDaysField),
+              TextFormField(
+                controller: _controller,
+                autofocus: true,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(4),
+                ],
+                decoration: const InputDecoration(errorMaxLines: 20),
+                validator: (raw) {
+                  final value = int.tryParse(raw ?? '');
+                  if (value == null ||
+                      value < InputLimits.minWindowDays ||
+                      value > InputLimits.maxWindowDays) {
+                    return strings.alertRangeError(
+                      InputLimits.minWindowDays,
+                      InputLimits.maxWindowDays,
+                    );
+                  }
+                  return null;
+                },
+                onFieldSubmitted: (_) => _submit(),
+              ),
+            ],
           ),
-          validator: (raw) {
-            final value = int.tryParse(raw ?? '');
-            if (value == null ||
-                value < InputLimits.minWindowDays ||
-                value > InputLimits.maxWindowDays) {
-              return strings.alertRangeError(
-                InputLimits.minWindowDays,
-                InputLimits.maxWindowDays,
-              );
-            }
-            return null;
-          },
-          onFieldSubmitted: (_) => _submit(),
         ),
       ),
       actions: [

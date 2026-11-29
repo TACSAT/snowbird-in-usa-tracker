@@ -309,6 +309,47 @@ void main() {
     }
   }
 
+  // EN: The other-period chooser and its days dialog (TBL-11) at every text
+  //     size in both languages: every choice reachable, nothing cut off.
+  // FR: Le choix d'une autre période et sa boîte de jours (TBL-11) à chaque
+  //     taille de texte dans les deux langues : chaque choix atteignable, rien
+  //     de coupé.
+  for (final locale in ['en', 'fr']) {
+    for (final (os, app, high) in sizes) {
+      testWidgets('period dialogs fit: $locale os=$os app=$app high=$high',
+          (tester) async {
+        final strings = lookupAppLocalizations(Locale(locale));
+        final a = await _start(
+          tester,
+          os: os,
+          app: app,
+          locale: locale,
+          highContrast: high,
+        );
+        await a.places.setAutomatic(false, initial: [Place.canada]);
+        await _open(tester, const PlacesSettingsScreen());
+        final row = find.widgetWithText(ListTile, strings.placesWindowLabel);
+        await tester.scrollUntilVisible(
+          row,
+          200,
+          scrollable: find.byType(Scrollable).hitTestable().first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(_truncated(tester), isEmpty, reason: 'kind chooser');
+        final option = find.text(strings.placesWindowLastDaysOption);
+        await tester.ensureVisible(option);
+        await tester.pumpAndSettle();
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(find.text(strings.placesWindowDaysField), findsOneWidget);
+        expect(_truncated(tester), isEmpty, reason: 'days dialog');
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   // EN: Two parts that are not pushed screens, so the loop above misses them: the
   //     "I have moved..." dialog (STY-3) and the lock screen (WRK-11). Both must fit
   //     at every text size, in both languages, with nothing cut off (section 18).
