@@ -293,8 +293,10 @@ invariants and the target demographic. Extend or override as needed._
   stay responsive on older/low-end phones; the FR-5 input caps bound worst-case work.
 - **NFR-7 — Reliability & data integrity.** No data loss across app updates, crashes, or
   interrupted writes (see FR-12 / FR-13).
-- **NFR-8 — Localization quality.** Idiomatic EN and FR (not machine-literal); dates and
-  numbers formatted per the active locale.
+- **NFR-8 — Localization quality.** Idiomatic EN, FR and (from the first release) ES, not
+  machine-literal; dates and numbers formatted per the active locale. After the first
+  release, wording is reviewed for regional differences (EN Canada/UK/US, FR Canada/France,
+  ES Mexico/Spain; `REQUIREMENTS-places.md` LNG-5).
 - **NFR-9 — Maintainability.** `flutter analyze` stays clean; bilingual verbose comments per
   the code-style rules; the day-count engine stays decoupled and reusable (it is the platform
   asset for future secure-by-design apps); schema migrations are documented and tested.
@@ -435,7 +437,7 @@ this plan where they differ**. Its decisions were accepted 2026-11-25; nothing i
 | FR-9, FR-10 (alerts) | Each names a place |
 | FR-12, FR-13 (data) | Schema 3; existing counts must not change |
 | FR-15 (reference) | Every country, no unsourced figures |
-| FR-17 (languages) | Spanish proposed |
+| FR-17 (languages) | Spanish in the first release, once a fluent reviewer has checked it (decided 2026-11-29); regional variants of EN, FR and ES in the release after (LNG-5) |
 | Distribution | Wider audience; competitors re-listed in its section 15 |
 | Store release | After that document's steps 0 to 7; the US-only version is not published |
 
@@ -502,5 +504,10 @@ Where this differs from a tick above, this section governs.
 - **FR-12 / FR-13:** stored data is versioned; unreadable data is quarantined and announced.
 - **FR-20 / FR-21:** every screen is tested at large text in both languages. High contrast
   with bold text follows the phone or an in-app switch.
-- **Open:** device testing, French review, the teagarden.net app pages, final name, icon, signing key,
-  privacy policy publication, and the remaining dependency upgrades.
+- **First release scope (2026-11-29):** also journeys, other windows per place, Spanish and
+  up-to-date libraries (`REQUIREMENTS-places.md` section 17, decision 12). The public roadmap
+  at `teagarden.net/apps/days/roadmap` shows the same.
+- **Open:** journeys and other windows per place (not built), Spanish and its fluent review,
+  device testing, French review, final name (SENALOVIRA now shown on teagarden.net; trademark
+  search not done), icon, signing key, privacy policy publication, and the remaining
+  dependency upgrades.

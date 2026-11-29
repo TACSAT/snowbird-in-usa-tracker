@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | Version 3. **Approved by the owner 2026-11-25 (decisions in section 17).** Step 0 reported done by the owner 2026-11-26. Step 1 (model, migration, engine) is PR #3 (`places-engine`), 2026-11-26. Step 2 (entry) built on branch `places-entry`, 2026-11-26; STY-4 manual reorder, STY-10 and STY-11 not done. Step 3 (table, home base, MIG-4 note) is PR #5; TBL-11 not done. Step 4 (work, alerts, ranges, what-if, list filter) is PR #6; Step 5 (exports, ledger, preview) is PR #7. Step 6, non-language part (reference page, PRIVACY.md, teagarden.net interim app pages) built 2026-11-26 on branch `places-reference` and in the workspace repo, not deployed; Spanish and the French review are on hold. Step 4 leftovers (WRK-7 purpose and label, a what-if with several stops and days worked, WRK-11 app lock) built 2026-11-27 on branch `places-extras`. |
+| **Status** | Version 3. **Approved by the owner 2026-11-25 (decisions in section 17).** Step 0 reported done by the owner 2026-11-26. Step 1 (model, migration, engine) is PR #3 (`places-engine`), 2026-11-26. Step 2 (entry) built on branch `places-entry`, 2026-11-26; STY-4 manual reorder, STY-10 and STY-11 not done. Step 3 (table, home base, MIG-4 note) is PR #5; TBL-11 not done. Step 4 (work, alerts, ranges, what-if, list filter) is PR #6; Step 5 (exports, ledger, preview) is PR #7. Step 6, non-language part (reference page, PRIVACY.md, teagarden.net interim app pages) built 2026-11-26 on branch `places-reference` and in the workspace repo, not deployed; Spanish and the French review are on hold. Step 4 leftovers (WRK-7 purpose and label, a what-if with several stops and days worked, WRK-11 app lock) built 2026-11-27 on branch `places-extras`. 2026-11-29: first-release scope widened by the owner (section 17, decision 12): journeys, other windows per place, Spanish and up-to-date libraries; a regional wording review follows (LNG-5). |
 | **Date** | 2026-11-25 |
 | **Changes** | The app counts days in *any place the user tracks*, not only the United States |
 | **Maker** | teagarden.net |
@@ -113,7 +113,8 @@ long periods, and will take the time that needs. The US-only version will not be
   country total must not change.
 - **STY-10 (Should)** Gaps between actual stays are listed, with an offer to fill them. No
   nagging.
-- **STY-11 (Should)** Group stays into a journey; show the list by date or by journey.
+- **STY-11 (Must, first release since 2026-11-29)** Group stays into a journey; show the list
+  by date or by journey.
 - **STY-12 (Could)** Repeat a past journey as a plan.
 
 ## 6. Home base (optional, off by default)
@@ -219,7 +220,8 @@ Replaces the current two figures and the SPT row.
   reader gets one item per place ("Canada: 120 days this year, 180 in the last 365").
 - **TBL-12 (Must)** With work on, each row adds days worked, as a second line and never as a sum
   with days present.
-- **TBL-11 (Should)** Other windows (last 180 days, 12 months to a date, custom) per row.
+- **TBL-11 (Must, first release since 2026-11-29)** Other windows (last 180 days, 12 months to
+  a date, custom) per row.
 
 Sketch:
 
@@ -283,6 +285,11 @@ Sketch:
   sentences per place, or wording that avoids the preposition.
 - **LNG-2 (Must, if a fluent reviewer is available)** Spanish at first release: seasonal workers from Mexico are a main
   audience. Reviewed by a fluent person, like French.
+- **LNG-5 (Should, release after the first)** Review the wording in every language for
+  regional differences, as appropriate: English for Canada, the United Kingdom and the United
+  States; French for Canada and France; Spanish for Mexico and Spain. Spelling, words and
+  date and number formats follow the phone's region where they differ; place names and the
+  counting stay the same everywhere.
 - **LNG-4 (Must)** Plain words, short sentences; no tax or immigration terms where everyday ones
   exist.
 - **LNG-3 (Must)** Remove "US" from general wording: "I am still in the US" becomes "I am still
@@ -346,8 +353,13 @@ the combination, which no product above was seen to offer in full:
 | 7 | Full device pass, 4-week trial by real travellers | No open data-loss or count defect |
 | 8 | Stores | `RELEASING.md` complete |
 
-After the first release: journeys, custom places (a campsite or job site), repeating a journey,
-app lock if not already done.
+Also in the first release (owner decision 2026-11-29): journeys (STY-11) and other windows per
+place (TBL-11), built before step 7 so the device pass and trial cover them; Spanish (LNG-2,
+step 6); supporting libraries up to date at submission (step 8). The app lock (WRK-11) and the
+what-if with several stops are already built.
+
+After the first release: the regional wording review (LNG-5), custom places (a campsite or job
+site), repeating a journey (STY-12).
 
 | Risk | Response |
 |---|---|
@@ -373,6 +385,8 @@ app lock if not already done.
 | 9 | Do not ask citizenship (PRN-3)? | Agree |
 | 10 | Offer dated, sourced figures on the reference page? | No figures at first |
 | 11 | Work tracking as in section 7? | Yes |
+| 12 | (2026-11-29) What is in the first release? | Everything above plus journeys (STY-11), other windows per place (TBL-11), Spanish once a fluent reviewer has checked it (LNG-2), and up-to-date supporting libraries. Matches `teagarden.net/apps/days/roadmap` |
+| 13 | (2026-11-29) Regional variants of each language? | In the release after the first (LNG-5): EN Canada, UK, United States; FR Canada, France; ES Mexico, Spain |
 | 12 | Talk to users before building (MKT-1)? | Yes; it is the cheapest protection |
 | 13 | App lock in the first release? | Yes **if simple**; otherwise soon after |
 | 14 | With a home base, do crossing days count as home too? (2026-11-26) | Yes, by "any part of the day" (HOM-5) |
