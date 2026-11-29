@@ -1,0 +1,13 @@
+# EN: gitleaks false positives, one fingerprint (commit:file:rule:line) per line. Each is a
+#     shared_preferences storage key name (e.g. snowbird.trips.v1), not a secret; gitleaks'
+#     generic-api-key rule fires because the variable names end in "key". Checked by hand
+#     2026-11-28. Add a line here only after confirming a finding holds no secret.
+# FR: Faux positifs de gitleaks, une empreinte (commit:fichier:règle:ligne) par ligne. Chacun
+#     est un nom de clé de stockage shared_preferences (p. ex. snowbird.trips.v1), pas un
+#     secret : la règle generic-api-key de gitleaks se déclenche parce que les noms de
+#     variables finissent par « key ». Vérifié à la main le 2026-11-28. N'ajouter une ligne
+#     qu'après avoir confirmé qu'un signalement ne contient aucun secret.
+6945f306909b5a84965c87e1b184eeee94fc6e45:test/logic/migration_test.dart:generic-api-key:28
+ab7aa39a3bfa0a6257ede8ddb06f50bf3868b4d2:lib/services/storage_service.dart:generic-api-key:118
+f9d47ca1f57c291d812f36bb84c433ef9a17431b:test/state/trip_integrity_test.dart:generic-api-key:17
+9d4914785ed6ee3195cdd2f7276101c9e7a70d01:lib/services/storage_service.dart:generic-api-key:35
