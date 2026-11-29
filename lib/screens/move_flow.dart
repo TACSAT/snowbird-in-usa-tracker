@@ -48,40 +48,48 @@ Future<bool> startMove(BuildContext context, Trip current) async {
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (dialogContext, setState) => AlertDialog(
+        // EN: The whole dialog scrolls, title and buttons included: at the
+        //     largest text on a small phone, the title, the explanation and the
+        //     date together are taller than the screen, and a body-only scroll
+        //     pushed Save off the bottom (found by the section 18 layout test).
+        // FR: Toute la boîte défile, titre et boutons compris : au plus grand
+        //     texte sur un petit téléphone, le titre, l'explication et la date
+        //     ensemble dépassent la hauteur de l'écran, et un défilement du seul
+        //     contenu faisait sortir Enregistrer par le bas (trouvé par le test
+        //     de mise en page de la section 18).
+        scrollable: true,
         title: Text(strings.moveConfirmTitle(placeFullName(strings, place))),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                strings.moveExplain(
-                  stayPlaceName(strings, current),
-                  placeFullName(strings, place),
-                ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              strings.moveExplain(
+                stayPlaceName(strings, current),
+                placeFullName(strings, place),
               ),
-              const SizedBox(height: 8),
-              ValueRow(
-                label: strings.moveDateLabel,
-                value: DateFormat.yMMMMd(strings.localeName).format(date),
-                error: error,
-                onTap: () async {
-                  final picked = await pickDate(
-                    dialogContext,
-                    initial: date,
-                    first: DateTime(InputLimits.minTripYear),
-                    last: DateTime(now.year, now.month, now.day),
-                  );
-                  if (picked != null) {
-                    setState(() {
-                      date = picked;
-                      error = null;
-                    });
-                  }
-                },
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 8),
+            ValueRow(
+              label: strings.moveDateLabel,
+              value: DateFormat.yMMMMd(strings.localeName).format(date),
+              error: error,
+              onTap: () async {
+                final picked = await pickDate(
+                  dialogContext,
+                  initial: date,
+                  first: DateTime(InputLimits.minTripYear),
+                  last: DateTime(now.year, now.month, now.day),
+                );
+                if (picked != null) {
+                  setState(() {
+                    date = picked;
+                    error = null;
+                  });
+                }
+              },
+            ),
+          ],
         ),
         actions: [
           TextButton(

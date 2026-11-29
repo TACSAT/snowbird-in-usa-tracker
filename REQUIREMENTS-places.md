@@ -379,20 +379,49 @@ app lock if not already done.
 
 ## 18. Acceptance
 
-- [ ] Old data: identical US counts and SPT, over randomly generated histories.
-- [ ] Both worked examples in section 8 pass as tests, with both conventions.
-- [ ] For any history: each place's days are no more than calendar days; a country is never
+Matched to tests on 2026-11-28. A ticked check names the test that proves it; an open one says
+what is still missing.
+
+- [x] Old data: identical US counts and SPT, over randomly generated histories.
+      _`test/logic/migration_test.dart`: "every US count and the SPT are identical after
+      migration (MIG-1)", 300 histories against the frozen old engine._
+- [x] Both worked examples in section 8 pass as tests, with both conventions.
+      _`test/logic/presence_ledger_test.dart`: the two "worked example" groups._
+- [x] For any history: each place's days are no more than calendar days; a country is never
       less than its largest region nor more than the sum of its regions; "end of day" places
       plus unrecorded days equal the calendar.
-- [ ] Splitting a stay never changes its country's total.
+      _`test/logic/presence_ledger_test.dart`: "invariants over random histories (section 18)"._
+- [x] Splitting a stay never changes its country's total.
+      _`test/logic/presence_ledger_test.dart`: "splitting a stay into regions never changes its
+      country (STY-9)"; `test/state/places_entry_test.dart`: "two regions, same country, same
+      total"._
 - [ ] A single-country user sees no extra steps beyond choosing the country once.
-- [ ] US-only export contains no other place.
+      _A new stay starts on the last place (`test/widget/places_entry_test.dart`: "a first stay
+      on a new install asks for its place once"). Open: a new day visit does not, so its place
+      is chosen every time (owner to decide whether it should start on the last place)._
+- [x] US-only export contains no other place.
+      _`test/logic/record_scope_test.dart`: "a US-only export contains no other place, in any
+      format"._
 - [ ] Accessibility suite green on every new screen; French place names reviewed.
-- [ ] With work off, no work field, figure or export column exists anywhere (tested).
-- [ ] Days worked never exceed days present, by any part, for the same place and dates.
-- [ ] A default export contains no work detail, label or purpose.
+      _Every new screen, the "I have moved" dialog and the lock screen are in
+      `test/widget/accessibility_test.dart` and `test/widget/screen_reader_test.dart`. Open:
+      the French review of place names (on hold until a reviewer is found)._
+- [x] With work off, no work field, figure or export column exists anywhere (tested).
+      _`test/widget/work_flow_test.dart`: the main screen and table, stay and visit editors,
+      Explore and Export; `test/widget/step4_screens_test.dart`: alerts;
+      `test/logic/record_scope_test.dart`: "work in exports (WRK-8)"._
+- [x] Days worked never exceed days present, by any part, for the same place and dates.
+      _`test/logic/work_test.dart`: "days worked never exceed days present, any part (section
+      18)", 300 histories._
+- [x] A default export contains no work detail, label or purpose.
+      _`test/logic/record_scope_test.dart`: "work in exports (WRK-8)", every scope and format._
 - [ ] Every entry and count works with no network permission, as now.
+      _CI proves the Android release APK has no INTERNET permission
+      (`tools/check_apk_permissions.sh`). Open: confirm on a real phone with the network off._
 - [ ] 10,000 stays: table and exports stay responsive on an old phone.
+      _`test/logic/presence_ledger_test.dart`: "10,000 stays build a three-year ledger quickly"
+      (desktop). Open: the table and exports on an old phone; the app still caps stays at 2,000
+      (`InputLimits.maxTrips`) until that measurement (decision 8)._
 
 ## 19. Facts checked and to check
 

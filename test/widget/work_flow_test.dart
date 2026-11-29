@@ -17,6 +17,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
+import 'package:snowbird_in_usa_tracker/screens/explore_screen.dart';
+import 'package:snowbird_in_usa_tracker/screens/export_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/trip_edit_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/trip_list_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/visits_screen.dart';
@@ -104,6 +106,51 @@ void main() {
       expect(find.text('Job or contract (optional)'), findsNothing);
     }
   });
+
+  // EN: Explore (ranges and what-if) and Export (its option and preview) have
+  //     no work line or field with work off (section 18). The same screens with
+  //     work on must show them, or the "nothing" half of the test could pass by
+  //     looking at the wrong place.
+  // FR: Explorer (périodes et hypothèse) et Exporter (son option et son aperçu)
+  //     n'ont aucune ligne ni aucun champ de travail quand le travail est
+  //     désactivé (section 18). Les mêmes écrans, travail activé, doivent les
+  //     montrer ; sinon la moitié « rien » du test pourrait réussir en regardant
+  //     au mauvais endroit.
+  for (final work in [false, true]) {
+    testWidgets('Explore shows work only when it is on (work=$work)',
+        (tester) async {
+      await _start(
+        tester,
+        work: work,
+        stays: [_march()],
+        home: const ExploreScreen(),
+      );
+      final worked = find.textContaining(
+        RegExp('worked', caseSensitive: false),
+      );
+      expect(worked, work ? findsWidgets : findsNothing);
+      expect(
+        find.text('Usually worked on'),
+        work ? findsWidgets : findsNothing,
+      );
+    });
+  }
+
+  for (final work in [false, true]) {
+    testWidgets('Export shows work only when it is on (work=$work)',
+        (tester) async {
+      await _start(
+        tester,
+        work: work,
+        stays: [_march()],
+        home: const ExportScreen(),
+      );
+      expect(
+        find.textContaining(RegExp('work', caseSensitive: false)),
+        work ? findsWidgets : findsNothing,
+      );
+    });
+  }
 
   testWidgets('a pattern and a correction are saved; the table shows them',
       (tester) async {
