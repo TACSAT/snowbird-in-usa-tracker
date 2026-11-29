@@ -1071,6 +1071,72 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String windowLastDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last $days days',
+      one: 'Today only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String windowTwelveMonthsTo(String date) {
+    return '12 months to $date';
+  }
+
+  @override
+  String windowRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String tableExtraSemantics(String period, String days) {
+    return '$period: $days';
+  }
+
+  @override
+  String tableWorkedExtraSemantics(String period, String days) {
+    return 'worked, $period: $days';
+  }
+
+  @override
+  String get placesWindowLabel => 'Another period';
+
+  @override
+  String get placesWindowNone => 'None';
+
+  @override
+  String get placesWindowRemove => 'Remove the other period';
+
+  @override
+  String get placesWindowLastDaysOption => 'A number of days, up to today';
+
+  @override
+  String get placesWindowTwelveMonthsOption => '12 months to a date';
+
+  @override
+  String get placesWindowRangeOption => 'Dates you choose';
+
+  @override
+  String get placesWindowDaysField =>
+      'Number of days, counting back from today';
+
+  @override
+  String get placesWindowEndHelp => 'Last day of the 12 months';
+
+  @override
+  String get placesWindowFromHelp => 'First day of the period';
+
+  @override
+  String get placesWindowToHelp => 'Last day of the period';
+
+  @override
+  String get placesWindowExplain =>
+      'Another period is shown on its place\'s line and that place\'s regions, beside this year and the last 365 days. A period never goes past today: to look ahead, open “Explore days and plans”.';
+
+  @override
   String alertSummaryAt(String place, String summary) {
     return '$place: $summary';
   }

@@ -16,6 +16,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
 import 'package:snowbird_in_usa_tracker/screens/places_settings_screen.dart';
@@ -231,5 +232,88 @@ void main() {
     await _start(tester, home: const PlacesSettingsScreen());
     expect(find.text('Places in the table'), findsOneWidget);
     expect(find.text('Home base'), findsOneWidget);
+  });
+
+  // EN: TBL-11 end to end: choose a period for a place, see it on its row and
+  //     in that row's single screen-reader item, then remove it.
+  // FR: TBL-11 de bout en bout : choisir une période pour un lieu, la voir sur
+  //     sa rangée et dans l'unique élément de lecteur d'écran de cette rangée,
+  //     puis la retirer.
+  group('another period per place (TBL-11)', () {
+    Future<_App> openPlaces(WidgetTester tester) async {
+      final app = await _start(tester, stays: _canadian);
+      await tester.tap(find.text('Choose places'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Show places with recorded days'));
+      await tester.pumpAndSettle();
+      expect(app.settings.tracked!.single.place, Place.canada);
+      expect(find.text('None'), findsOneWidget);
+      return app;
+    }
+
+    testWidgets('last N days: refused out of limits, shown, then removed',
+        (tester) async {
+      final handle = tester.ensureSemantics();
+      final app = await openPlaces(tester);
+
+      await tester.tap(find.text('Another period'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('A number of days, up to today'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextFormField, '180'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField), '0');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('between 1 and 3660'), findsOneWidget);
+      expect(app.settings.tracked!.single.window, isNull);
+
+      await tester.enterText(find.byType(TextFormField), '30');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(app.settings.tracked!.single.window, CountWindow.lastDays(30));
+      expect(find.text('Last 30 days'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      // EN: Yukon from 40 days ago to today: the last 30 days are all in
+      //     Canada.
+      // FR: Yukon depuis 40 jours jusqu'à aujourd'hui : les 30 derniers jours
+      //     sont tous au Canada.
+      expect(find.text('Last 30 days'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r'^Canada: .*; Last 30 days: 30 days$')),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.text('Choose places'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Remove the other period: Canada'));
+      await tester.pumpAndSettle();
+      expect(app.settings.tracked!.single.window, isNull);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Last 30 days'), findsNothing);
+      handle.dispose();
+    });
+
+    testWidgets('12 months to a date, through the date picker', (tester) async {
+      final app = await openPlaces(tester);
+      await tester.tap(find.text('Another period'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('12 months to a date'));
+      await tester.pumpAndSettle();
+      expect(find.text('Last day of the 12 months'), findsOneWidget);
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      final window = app.settings.tracked!.single.window!;
+      expect(window.kind, CountWindowKind.twelveMonthsTo);
+      expect(window.end, _daysAgo(0), reason: 'defaults to today');
+      expect(find.textContaining('12 months to '), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.textContaining('12 months to '), findsOneWidget);
+    });
   });
 }

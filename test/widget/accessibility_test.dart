@@ -19,6 +19,7 @@ import 'package:snowbird_in_usa_tracker/logic/presence_ledger.dart';
 import 'package:snowbird_in_usa_tracker/models/home_base.dart';
 import 'package:snowbird_in_usa_tracker/screens/places_settings_screen.dart';
 import 'package:snowbird_in_usa_tracker/state/presence_settings.dart';
+import 'package:snowbird_in_usa_tracker/models/count_window.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/screens/place_picker_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/split_stay_screen.dart';
@@ -308,6 +309,47 @@ void main() {
     }
   }
 
+  // EN: The other-period chooser and its days dialog (TBL-11) at every text
+  //     size in both languages: every choice reachable, nothing cut off.
+  // FR: Le choix d'une autre période et sa boîte de jours (TBL-11) à chaque
+  //     taille de texte dans les deux langues : chaque choix atteignable, rien
+  //     de coupé.
+  for (final locale in ['en', 'fr']) {
+    for (final (os, app, high) in sizes) {
+      testWidgets('period dialogs fit: $locale os=$os app=$app high=$high',
+          (tester) async {
+        final strings = lookupAppLocalizations(Locale(locale));
+        final a = await _start(
+          tester,
+          os: os,
+          app: app,
+          locale: locale,
+          highContrast: high,
+        );
+        await a.places.setAutomatic(false, initial: [Place.canada]);
+        await _open(tester, const PlacesSettingsScreen());
+        final row = find.widgetWithText(ListTile, strings.placesWindowLabel);
+        await tester.scrollUntilVisible(
+          row,
+          200,
+          scrollable: find.byType(Scrollable).hitTestable().first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(_truncated(tester), isEmpty, reason: 'kind chooser');
+        final option = find.text(strings.placesWindowLastDaysOption);
+        await tester.ensureVisible(option);
+        await tester.pumpAndSettle();
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(find.text(strings.placesWindowDaysField), findsOneWidget);
+        expect(_truncated(tester), isEmpty, reason: 'days dialog');
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
   // EN: Two parts that are not pushed screens, so the loop above misses them: the
   //     "I have moved..." dialog (STY-3) and the lock screen (WRK-11). Both must fit
   //     at every text size, in both languages, with nothing cut off (section 18).
@@ -431,6 +473,22 @@ void main() {
           a.places.tracked![1]
               .copyWith(convention: CountingConvention.endOfDay),
         );
+        // EN: Extra periods (TBL-11): the longest label (two dates) on Canada,
+        //     inherited by its regions and "region not recorded", and 12 months
+        //     to a date on the United States.
+        // FR: Périodes supplémentaires (TBL-11) : le libellé le plus long (deux
+        //     dates) sur le Canada, hérité par ses régions et « région non
+        //     précisée », et 12 mois jusqu'à une date sur les États-Unis.
+        await a.places.updateTracked(
+          a.places.tracked![0].copyWith(
+            window: CountWindow.range(ago(200), ago(1)),
+          ),
+        );
+        await a.places.updateTracked(
+          a.places.tracked![1].copyWith(
+            window: CountWindow.twelveMonthsTo(ago(30)),
+          ),
+        );
         await a.places.setExpanded(Place.canada, true);
         // EN: Days worked on, with a worked stay: every row gains a line.
         // FR: Jours travaillés activés, avec un séjour travaillé : chaque
@@ -444,6 +502,21 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('Yukon'), findsOneWidget);
+        // EN: Both periods really are drawn: the range on Canada, its regions
+        //     and "region not recorded" (several), 12 months on the US (its
+        //     presence line and, with work on, its worked line).
+        // FR: Les deux périodes sont bien dessinées : la plage sur le Canada,
+        //     ses régions et « région non précisée » (plusieurs), 12 mois sur
+        //     les États-Unis (sa ligne de présence et, avec le travail activé,
+        //     sa ligne de jours travaillés).
+        expect(
+          find.textContaining(locale == 'en' ? '12 months to ' : '12 mois '),
+          findsNWidgets(2),
+        );
+        expect(
+          find.textContaining(locale == 'en' ? ' to ' : 'Du '),
+          findsAtLeastNWidgets(3),
+        );
         expect(_truncated(tester), isEmpty);
         expect(tester.takeException(), isNull);
         for (var i = 0; i < 12; i++) {
@@ -455,6 +528,20 @@ void main() {
           await tester.pump();
         }
         expect(_truncated(tester), isEmpty);
+        expect(tester.takeException(), isNull);
+        // EN: The places screen with both periods chosen, at the same size.
+        // FR: L'écran des lieux avec les deux périodes choisies, à la même
+        //     taille.
+        await _open(tester, const PlacesSettingsScreen());
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(
+            find.byType(Scrollable).hitTestable().first,
+            const Offset(0, -300),
+            warnIfMissed: false,
+          );
+          await tester.pump();
+          expect(_truncated(tester), isEmpty);
+        }
         expect(tester.takeException(), isNull);
         // EN: The stay screen with its days worked section, at the same size.
         // FR: L'écran du séjour avec sa section des jours travaillés, à la

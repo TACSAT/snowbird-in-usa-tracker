@@ -221,7 +221,9 @@ Replaces the current two figures and the SPT row.
 - **TBL-12 (Must)** With work on, each row adds days worked, as a second line and never as a sum
   with days present.
 - **TBL-11 (Must, first release since 2026-11-29)** Other windows (last 180 days, 12 months to
-  a date, custom) per row.
+  a date, custom) per row. _Built 2026-11-29 on branch `place-windows`: each place in a chosen
+  list may have one extra period (last N days, 180 suggested; 12 months to a date; or two
+  dates), shown on its row, its regions and its worked line; a period never goes past today._
 
 Sketch:
 
