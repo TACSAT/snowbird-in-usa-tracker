@@ -29,7 +29,6 @@ Created and maintained by teagarden.net
       screen, a translation or the name changes.
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.
-- [ ] Store screenshots, led by the Presence Record by place.
 - [ ] Review the store texts in `store/listing/` (en, fr, es). The French and Spanish need a
       fluent person, like the app.
 - [ ] Store descriptions, README, `PRIVACY.md`, the in-app text and the teagarden.net pages
@@ -62,14 +61,18 @@ do not want that, keep the real file elsewhere and symlink it.
 
 ## Every release
 
-1. Raise `version:` in `pubspec.yaml` (both the name and the build number).
-2. `dart format lib test && flutter analyze && flutter test`
-3. `flutter build appbundle --release` and `flutter build ipa --release`
-4. `flutter build apk --release`, then
-   `tools/check_apk_permissions.sh build/app/outputs/flutter-apk/app-release.apk`
-5. Confirm the APK is not signed with the debug key:
-   `apksigner verify --print-certs build/app/outputs/flutter-apk/app-release.apk`
-   must not show `CN=Android Debug`.
+1. Raise `version:` in `pubspec.yaml`: the name when the app changes for users, the build number
+   (after the `+`) for every upload. A store accepts a build number only once.
+2. Commit, and wait for CI to pass on `main`.
+3. `tools/build_release.sh android` and `tools/build_release.sh ios`. They run every check (code,
+   tests, links, permissions, 16 KB memory pages, signature), stop on the first problem, and
+   leave the files under `build/`. They upload nothing. `tools/build_release.sh check` only checks.
+4. Upload the files yourself: the `.aab` in Play Console, the `.ipa` with Apple's Transporter app.
+5. Tag the uploaded commit, as the script says: it then refuses to use that version again.
+
+`ios/ExportOptions.plist` holds the App Store packaging settings; signing uses your own account in
+Xcode. Store requirements checked on 2026-12-24: Google wants Android 16 (API 36) and 16 KB pages;
+Apple wants the iOS 26 SDK or later. The app meets all three.
 
 ## Device checklist (iPhone, iPad, Android)
 
