@@ -1,0 +1,3 @@
+/* EN: The Face ID prompt in this language. Keep in step with Info.plist.
+   FR: La demande Face ID dans cette langue. Garder accordé avec Info.plist. */
+"NSFaceIDUsageDescription" = "Face ID unlocks the app when you turn on the app lock in Settings.";

@@ -1,7 +1,7 @@
 // EN: Holds the user's app preferences (FR-20) and persists them through
 //     StorageService. Three independent settings, each defaulting to "follow the
 //     phone / framework" so a fresh install never imposes a choice:
-//       • locale      — null follows the OS language; 'en'/'fr' overrides it,
+//       • locale      — null follows the OS language; 'en'/'fr'/'es' overrides it,
 //       • themeMode    — system / light / dark,
 //       • textScale    — an IN-APP multiplier applied on top of the OS text size,
 //                        so a user can enlarge THIS app without changing every app.
@@ -11,7 +11,7 @@
 //     StorageService. Trois réglages indépendants, chacun par défaut « suivre le
 //     téléphone / le framework » pour qu'une nouvelle installation n'impose jamais
 //     un choix :
-//       • locale      — null suit la langue de l'OS ; « en »/« fr » l'outrepasse,
+//       • locale      — null suit la langue de l'OS ; « en »/« fr »/« es » l'outrepasse,
 //       • themeMode    — système / clair / sombre,
 //       • textScale    — un multiplicateur DANS l'appli appliqué par-dessus la
 //                        taille de texte de l'OS, pour qu'un utilisateur agrandisse

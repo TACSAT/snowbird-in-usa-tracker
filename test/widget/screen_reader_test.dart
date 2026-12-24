@@ -276,7 +276,7 @@ void main() {
         .load();
   });
 
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final (brightness, high) in [
       for (final b in Brightness.values)
         for (final h in [false, true]) (b, h),
@@ -389,7 +389,16 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(strings.movedOn));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Yukon, Canada').first);
+        await tester.tap(
+          find
+              .text(
+                strings.placeInCountry(
+                  strings.placeName('CA_YT'),
+                  strings.placeName('CA'),
+                ),
+              )
+              .first,
+        );
         await tester.pumpAndSettle();
         expect(find.byType(AlertDialog), findsOneWidget);
         await check();
@@ -566,14 +575,14 @@ void main() {
     handle.dispose();
   });
 
-  test('iOS declares both languages', () {
+  test('iOS declares every language', () {
     final plist = File('ios/Runner/Info.plist').readAsStringSync();
     expect(
       plist,
       matches(
         RegExp(
           r'CFBundleLocalizations</key>\s*<array>\s*<string>en</string>'
-          r'\s*<string>fr</string>',
+          r'\s*<string>fr</string>\s*<string>es</string>\s*</array>',
         ),
       ),
     );

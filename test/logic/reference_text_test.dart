@@ -1,10 +1,10 @@
 // EN: The reference page carries no figures (owner's decision 10): no number
-//     that could go stale, in either language. Only the dated source lines may
+//     that could go stale, in any language. Only the dated source lines may
 //     hold digits, and those are dates. It also keeps the CNT-8 statement that
 //     no legal exclusion is applied.
 // FR: La page de référence ne porte aucun chiffre (décision 10 du
-//     propriétaire) : aucun nombre qui pourrait devenir périmé, dans aucune des
-//     deux langues. Seules les lignes de source datées peuvent contenir des
+//     propriétaire) : aucun nombre qui pourrait devenir périmé, dans aucune
+//     langue. Seules les lignes de source datées peuvent contenir des
 //     chiffres, et ce sont des dates. Elle garde aussi l'énoncé de CNT-8 selon
 //     lequel aucune exclusion légale n'est appliquée.
 
@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
 
 void main() {
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     final s = lookupAppLocalizations(Locale(locale));
     test('no figures on the reference page: $locale', () {
       final texts = [
@@ -39,14 +39,18 @@ void main() {
         final named = t
             .replaceAll('I-94', '')
             .replaceAll('180-day rule', '')
-            .replaceAll('règle des 180 jours', '');
+            .replaceAll('règle des 180 jours', '')
+            .replaceAll('regla de los 180 días', '');
         expect(
           RegExp(r'\d').hasMatch(named),
           isFalse,
           reason: t,
         );
       }
-      expect(s.referenceHowBody('APP').toLowerCase(), contains('transit'));
+      expect(
+        s.referenceHowBody('APP').toLowerCase(),
+        contains(locale == 'es' ? 'tránsito' : 'transit'),
+      );
     });
   }
 }

@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:snowbird_in_usa_tracker/l10n/app_localizations.dart';
 
 void main() {
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     test('counts show their own number: $locale', () {
       final s = lookupAppLocalizations(Locale(locale));
       for (final n in [0, 1, 2, 11, 21, 101, 365, 1000000]) {
@@ -21,6 +21,7 @@ void main() {
   test('wording for 0, 1 and 2 days', () {
     final en = lookupAppLocalizations(const Locale('en'));
     final fr = lookupAppLocalizations(const Locale('fr'));
+    final es = lookupAppLocalizations(const Locale('es'));
     expect(
       [
         for (final n in [0, 1, 2]) en.daysCount(n),
@@ -32,6 +33,12 @@ void main() {
         for (final n in [0, 1, 2]) fr.daysCount(n),
       ],
       ['0 jour', '1 jour', '2 jours'],
+    );
+    expect(
+      [
+        for (final n in [0, 1, 2]) es.daysCount(n),
+      ],
+      ['0 días', '1 día', '2 días'],
     );
   });
 }

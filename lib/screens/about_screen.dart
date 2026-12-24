@@ -82,6 +82,15 @@ class AboutScreen extends StatelessWidget {
               fontStyle: FontStyle.italic,
             ),
           ),
+          // EN: An unreviewed translation says so (LNG-2); empty once reviewed.
+          // FR: Une traduction non révisée le signale (LNG-2) ; vide ensuite.
+          if (strings.translationDraftNote.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              strings.translationDraftNote,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ],
           const Divider(height: 32),
 
           SectionHeading(

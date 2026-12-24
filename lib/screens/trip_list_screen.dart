@@ -209,7 +209,15 @@ class _TripListScreenState extends State<TripListScreen> {
       final strings = AppLocalizations.of(context);
       await _showAck(
         title: strings.appDisclaimerTitle,
-        body: strings.appDisclaimerBody(AppIdentity.name),
+        // EN: A phone set to Spanish starts in Spanish without passing through
+        //     Settings, so the draft note (LNG-2) must also be seen here.
+        // FR: Un téléphone en espagnol démarre en espagnol sans passer par les
+        //     Réglages ; la mention d'ébauche (LNG-2) doit donc aussi être vue ici.
+        body: [
+          strings.appDisclaimerBody(AppIdentity.name),
+          if (strings.translationDraftNote.isNotEmpty)
+            strings.translationDraftNote,
+        ].join('\n\n'),
         button: strings.appDisclaimerAcknowledge,
       );
       await storage.setDisclaimerAcknowledged();

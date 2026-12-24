@@ -239,8 +239,9 @@ invariants (published arithmetic, never verdicts) and the bilingual code-style r
   see what is planned, contribute voluntarily, privacy policy. Nothing is sent by the app,
   no in-app purchase, nothing gated behind contributing. _(Revised 2026-11-25; replaces the
   Tally / PayPal / Ko-fi options discussed below.)_
-- **FR-17 — Bilingual EN/FR throughout.** Every user-facing string is localised in English
-  and French via the l10n pipeline; no hard-coded strings in widgets. ✅
+- **FR-17 — English, French and Spanish throughout.** Every user-facing string is localised via
+  the l10n pipeline; no hard-coded strings in widgets. ✅ _(Spanish added 2026-12-24 as a draft,
+  marked as one in the app until a fluent person has reviewed it.)_
 - **FR-18 — Diagnostics without telemetry.** An About/diagnostics area shows the app version
   and build number so user-reported issues are actionable, while collecting and transmitting
   nothing. _(Supports maintenance without breaking the no-data-collection invariant.)_
@@ -251,7 +252,7 @@ invariants (published arithmetic, never verdicts) and the bilingual code-style r
 ### Preferences & accessibility
 
 - **FR-20 — In-app preferences.** The app offers user-settable options, each independent
-  of the phone's system settings: **language** (English / French), **theme** (light /
+  of the phone's system settings: **language** (English / French / Spanish), **theme** (light /
   dark / follow system), and an **in-app font-size / text-scale control separate from the
   OS font size** — so a user can enlarge this app's text without changing every other app
   on their phone. These matter because the likely users are older adults who want to see
@@ -502,12 +503,12 @@ Where this differs from a tick above, this section governs.
   decision.
 - **FR-9 / FR-10 / FR-19:** alerts fire on the crossing day only; permission is asked first.
 - **FR-12 / FR-13:** stored data is versioned; unreadable data is quarantined and announced.
-- **FR-20 / FR-21:** every screen is tested at large text in both languages. High contrast
+- **FR-20 / FR-21:** every screen is tested at large text in every language. High contrast
   with bold text follows the phone or an in-app switch.
 - **First release scope (2026-11-29):** also journeys, other windows per place, Spanish and
   up-to-date libraries (`REQUIREMENTS-places.md` section 17, decision 12). The public roadmap
   at `teagarden.net/apps/days/roadmap` shows the same.
-- **Open:** journeys and other windows per place (not built), Spanish and its fluent review,
+- **Open:** journeys and other windows per place (not built), the fluent review of the Spanish draft,
   device testing, French review, final name (SENALOVIRA now shown on teagarden.net; trademark
   search not done), icon, signing key, privacy policy publication, and the remaining
   dependency upgrades.

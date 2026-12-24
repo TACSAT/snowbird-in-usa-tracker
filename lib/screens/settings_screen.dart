@@ -79,9 +79,9 @@ class SettingsScreen extends StatelessWidget {
           ),
           const Divider(height: 32),
           _sectionLabel(context, strings.settingsLanguage),
-          // EN: null = follow the phone's language; the two endonyms are shown in
+          // EN: null = follow the phone's language; the language names are shown in
           //     their own language, as is convention for a language picker.
-          // FR: null = suivre la langue du téléphone ; les deux endonymes sont
+          // FR: null = suivre la langue du téléphone ; les noms des langues sont
           //     affichés dans leur propre langue, comme il est d'usage.
           _ChoiceTile<Locale?>(
             value: settings.locale,
@@ -89,9 +89,20 @@ class SettingsScreen extends StatelessWidget {
               null: strings.optionFollowPhone,
               const Locale('en'): strings.languageEnglish,
               const Locale('fr'): strings.languageFrench,
+              const Locale('es'): strings.languageSpanish,
             },
             onChanged: (v) => context.read<SettingsController>().setLocale(v),
           ),
+          // EN: Says so while the language on screen is an unreviewed draft
+          //     (LNG-2). The text is empty, and nothing shows, once reviewed.
+          // FR: Le signaler tant que la langue affichée est une ébauche non
+          //     révisée (LNG-2). Le texte est vide, et rien ne s'affiche, une
+          //     fois la révision faite.
+          if (strings.translationDraftNote.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(strings.translationDraftNote),
+            ),
           const Divider(height: 32),
 
           _sectionLabel(context, strings.settingsAppearance),

@@ -95,10 +95,10 @@ class StorageService {
   static const _kBackupReminderKey = 'snowbird.flags.backupReminderShown.v1';
 
   // EN: User preference keys (FR-20). Locale is stored as a language code
-  //     ('en'/'fr') or ABSENT to mean "follow the phone"; theme as a ThemeMode
+  //     ('en'/'fr'/'es') or ABSENT to mean "follow the phone"; theme as a ThemeMode
   //     name; text scale as a multiplier applied on top of the OS setting.
   // FR: Clés de préférences utilisateur (FR-20). La locale est stockée comme code
-  //     de langue (« en »/« fr ») ou ABSENTE pour « suivre le téléphone » ; le
+  //     de langue (« en »/« fr »/« es ») ou ABSENTE pour « suivre le téléphone » ; le
   //     thème comme nom de ThemeMode ; l'échelle du texte comme multiplicateur
   //     appliqué par-dessus le réglage de l'OS.
   static const _kLocaleKey = 'snowbird.settings.locale.v1';

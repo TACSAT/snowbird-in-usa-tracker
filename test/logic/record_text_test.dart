@@ -125,9 +125,34 @@ void main() {
     expect(fr, isNot(contains('⅓')));
   });
 
-  test('no verdict words in either language', () {
-    for (final t in [text('en'), text('fr')]) {
-      for (final banned in ['over the limit', 'exceeded', 'dépass', 'alarm']) {
+  test('Spanish: labels and dates are Spanish', () {
+    final es = text('es');
+    for (final part in [
+      'Registro de presencia en Estados Unidos',
+      'Estancia 1 de 3',
+      'Tipo: Real',
+      'Fecha de llegada: 1 de enero de 2026',
+      'Fecha de salida: en curso',
+      'Este año calendario: 36 días',
+      'Nombre de la estancia: Chez ma sœur 🏌',
+    ]) {
+      expect(es, contains(part));
+    }
+    expect(es, isNot(contains('Trip ')));
+    expect(es, isNot(contains('⅓')));
+  });
+
+  test('no verdict words in any language', () {
+    for (final t in [text('en'), text('fr'), text('es')]) {
+      for (final banned in [
+        'over the limit',
+        'exceeded',
+        'dépass',
+        'alarm',
+        'excedi',
+        'rebas',
+        'superó',
+      ]) {
         expect(t.toLowerCase(), isNot(contains(banned)));
       }
     }

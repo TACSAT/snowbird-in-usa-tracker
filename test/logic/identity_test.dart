@@ -31,7 +31,7 @@ void main() {
   });
 
   test('no shown text hard-codes a name or an earlier maker', () {
-    for (final locale in ['en', 'fr']) {
+    for (final locale in ['en', 'fr', 'es']) {
       final arb = jsonDecode(
         File('lib/l10n/app_$locale.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
@@ -73,7 +73,7 @@ void main() {
 
   test('every page is on the maker site, in the app language', () {
     for (final page in AppPage.values) {
-      for (final lang in ['en', 'fr']) {
+      for (final lang in ['en', 'fr', 'es']) {
         final uri = AppLinks.page(page, lang);
         expect(uri.scheme, 'https');
         expect(uri.host, AppIdentity.maker);
