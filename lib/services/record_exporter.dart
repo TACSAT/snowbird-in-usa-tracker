@@ -79,14 +79,29 @@ abstract final class RecordExporter {
         // EN: US Letter — the paper of both the users (Canada) and the readers (US).
         // FR: Format Lettre US — le papier des utilisateurs (Canada) comme des
         //     lecteurs (É.-U.).
-        pageFormat: PdfPageFormat.letter,
+        pageTheme: pw.PageTheme(
+          pageFormat: PdfPageFormat.letter,
+          margin: const pw.EdgeInsets.all(28),
+          // EN: A PDF page has no colour of its own. iOS therefore made the shared
+          //     image transparent, and its black text vanished in any app that
+          //     shows pictures on black. Painting the page white fixes every
+          //     image made from it; print is unchanged.
+          // FR: Une page PDF n'a pas de couleur propre. iOS rendait donc l'image
+          //     partagée transparente, et son texte noir disparaissait dans toute
+          //     appli qui montre les images sur fond noir. Peindre la page en
+          //     blanc corrige toutes les images qui en viennent ; l'impression ne
+          //     change pas.
+          buildBackground: (_) => pw.FullPage(
+            ignoreMargins: true,
+            child: pw.Container(color: PdfColors.white),
+          ),
+        ),
         // EN: The library stops at 20 pages by default, which would refuse a long
         //     history. Rows always fit a page (see _chunks), so layout terminates.
         // FR: La bibliothèque s'arrête à 20 pages par défaut, ce qui refuserait un
         //     long historique. Les rangées tiennent toujours sur une page (voir
         //     _chunks), donc la mise en page se termine.
         maxPages: 1000,
-        margin: const pw.EdgeInsets.all(28),
         header: (context) => context.pageNumber == 1
             ? pw.SizedBox()
             : pw.Padding(

@@ -5,7 +5,7 @@
 
   "appDisclaimerTitle": "Outil de suivi personnel — pas un conseil",
 
-  "appDisclaimerBody": "{appName} compte les jours passés dans chaque lieu que vous consignez et vous permet d'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d'un professionnel qualifié.",
+  "appDisclaimerBody": "{appName} compte les jours passés dans chaque lieu que vous consignez et vous permet d'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d'un professionnel qualifié.",
   "@appDisclaimerBody": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -44,7 +44,7 @@
 
   "deleteTrip": "Supprimer le séjour",
 
-  "deleteTripConfirm": "Supprimer ce séjour ? Cette action est irréversible.",
+  "deleteTripConfirm": "Supprimer ce séjour ? Cette action est irréversible.",
 
   "cancel": "Annuler",
 
@@ -99,7 +99,7 @@
 
   "deleteAlert": "Supprimer l'alerte",
 
-  "deleteAlertConfirm": "Supprimer cette alerte ? Vos séjours ne sont pas touchés.",
+  "deleteAlertConfirm": "Supprimer cette alerte ? Vos séjours ne sont pas touchés.",
 
   "alertLabelField": "Nom (facultatif)",
 
@@ -144,7 +144,7 @@
     }
   },
 
-  "alertPermissionDenied": "Les notifications sont désactivées pour {appName} dans les réglages de votre appareil ; cette alerte ne peut donc pas être livrée.",
+  "alertPermissionDenied": "Les notifications sont désactivées pour {appName} dans les réglages de votre appareil ; cette alerte ne peut donc pas être livrée.",
   "@alertPermissionDenied": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -189,7 +189,7 @@
   "journeySummary": "{count, plural, =1{1 séjour} other{{count} séjours}}, {from} – {to}",
   "journeyRename": "Renommer le voyage",
   "journeyRenameField": "Nom du voyage",
-  "journeyRenameHelper": "Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.",
+  "journeyRenameHelper": "Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.",
 
   "entryDetailsTitle": "Passage d'entrée (facultatif)",
 
@@ -230,7 +230,7 @@
 
   "exportPrint": "Imprimer",
 
-  "exportError": "Impossible de créer l'export : {reason}",
+  "exportError": "Impossible de créer l'export : {reason}",
   "@exportError": {
     "placeholders": {
       "reason": { "type": "String" }
@@ -248,7 +248,7 @@
     }
   },
 
-  "recordDisclaimer": "Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d'un professionnel qualifié.",
+  "recordDisclaimer": "Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d'un professionnel qualifié.",
 
   "recordSummaryTitle": "Jours de présence aux États-Unis (réels)",
 
@@ -323,7 +323,7 @@
 
   "referenceTitle": "Repères par lieu",
 
-  "referenceIntro": "Des repères neutres pour chaque lieu que compte l'application. {appName} ne fixe aucune limite pour vous : vous saisissez les vôtres dans les Alertes. Cette page n'est pas un conseil : vérifiez votre propre situation auprès d'un professionnel qualifié.",
+  "referenceIntro": "Des repères neutres pour chaque lieu que compte l'application. {appName} ne fixe aucune limite pour vous : vous saisissez les vôtres dans les Alertes. Cette page n'est pas un conseil : vérifiez votre propre situation auprès d'un professionnel qualifié.",
   "@referenceIntro": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -332,7 +332,7 @@
 
   "referenceSptTitle": "Test de présence substantielle (É.-U.)",
 
-  "referenceSptBody": "Un test de résidence fiscale américaine fondé sur un compte pondéré sur trois ans : tous vos jours cette année, plus un tiers de l'an dernier, plus un sixième de l'année d'avant. {appName} affiche cette valeur comme un nombre neutre.",
+  "referenceSptBody": "Un test de résidence fiscale américaine fondé sur un compte pondéré sur trois ans : tous vos jours cette année, plus un tiers de l'an dernier, plus un sixième de l'année d'avant. {appName} affiche cette valeur comme un nombre neutre.",
   "@referenceSptBody": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -349,7 +349,7 @@
 
   "referenceMythTitle": "Il n'existe aucune limite cumulative unique",
 
-  "referenceMythBody": "Il n'existe aucune limite unique de « jours » cumulés que cette appli pourrait appliquer pour vous. Les avocats en immigration qualifient souvent la « règle des 180 jours » de mythe ; les vraies contraintes sont l'admission par entrée, la discrétion de l'agent et des tests fiscaux distincts. C'est pourquoi {appName} compte et ne juge jamais.",
+  "referenceMythBody": "Il n'existe aucune limite unique de « jours » cumulés que cette appli pourrait appliquer pour vous. Les avocats en immigration qualifient souvent la « règle des 180 jours » de mythe ; les vraies contraintes sont l'admission par entrée, la discrétion de l'agent et des tests fiscaux distincts. C'est pourquoi {appName} compte et ne juge jamais.",
   "@referenceMythBody": {
     "placeholders": {
       "appName": { "type": "String" }
@@ -408,7 +408,7 @@
 
   "storageProblemTitle": "Des données enregistrées sont illisibles",
 
-  "storageProblemBody": "Une partie de vos données enregistrées n'a pas pu être lue; elle n'est donc ni affichée ni comptée. Rien n'a été effacé : l'original est conservé sur cet appareil, même après vos modifications.",
+  "storageProblemBody": "Une partie de vos données enregistrées n'a pas pu être lue; elle n'est donc ni affichée ni comptée. Rien n'a été effacé : l'original est conservé sur cet appareil, même après vos modifications.",
 
   "storageNewerBody": "Vos données ont été enregistrées par une version plus récente de {appName}. Veuillez mettre l'appli à jour. D'ici là, les changements à ces données ne peuvent pas être enregistrés, afin de ne rien écraser.",
   "@storageNewerBody": {
@@ -419,14 +419,14 @@
 
   "alertInUsNow": "Sera mesuré quand vous aurez consigné le départ de votre séjour en cours",
 
-  "recordEntryLabel": "Entrée : {details}",
+  "recordEntryLabel": "Entrée : {details}",
   "@recordEntryLabel": {
     "placeholders": {
       "details": { "type": "String" }
     }
   },
 
-  "recordExitLabel": "Sortie : {details}",
+  "recordExitLabel": "Sortie : {details}",
   "@recordExitLabel": {
     "placeholders": {
       "details": { "type": "String" }
@@ -447,14 +447,14 @@
 
   "rangeTo": "Au",
 
-  "rangeActual": "Jours réels à ce jour : {days}",
+  "rangeActual": "Jours réels à ce jour : {days}",
   "@rangeActual": {
     "placeholders": {
       "days": { "type": "String" }
     }
   },
 
-  "rangeWithPlanned": "Séjours planifiés compris : {days}",
+  "rangeWithPlanned": "Séjours planifiés compris : {days}",
   "@rangeWithPlanned": {
     "placeholders": {
       "days": { "type": "String" }
@@ -469,14 +469,14 @@
 
   "whatIfDeparture": "Départ possible",
 
-  "whatIfWithout": "Sans ce séjour : {value}",
+  "whatIfWithout": "Sans ce séjour : {value}",
   "@whatIfWithout": {
     "placeholders": {
       "value": { "type": "String" }
     }
   },
 
-  "whatIfWith": "Avec ce séjour : {value}",
+  "whatIfWith": "Avec ce séjour : {value}",
   "@whatIfWith": {
     "placeholders": {
       "value": { "type": "String" }
@@ -527,7 +527,7 @@
     }
   },
 
-  "alertToggleLabel": "Alerte active : {name}",
+  "alertToggleLabel": "Alerte active : {name}",
   "@alertToggleLabel": {
     "placeholders": {
       "name": { "type": "String" }
@@ -536,7 +536,7 @@
 
   "exportAsText": "Texte brut (pour lecteurs d'écran)",
 
-  "recordLine": "{label} : {value}",
+  "recordLine": "{label} : {value}",
   "@recordLine": {
     "placeholders": {
       "label": { "type": "String" },
@@ -572,7 +572,7 @@
 
   "aboutContribute": "Faire une contribution volontaire",
 
-  "aboutContributeNote": "Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent {maker}, ou GitHub pour le code source, dans votre navigateur.",
+  "aboutContributeNote": "Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent {maker}, ou GitHub pour le code source, dans votre navigateur.",
   "@aboutContributeNote": {
     "placeholders": {
       "maker": { "type": "String" }
@@ -597,7 +597,7 @@
   "tripPlaceSubtitle": "{place} · {rest}",
   "addNextStop": "Ajouter l'étape suivante",
   "movedOn": "J'ai changé de lieu…",
-  "moveConfirmTitle": "Nouveau lieu : {place}",
+  "moveConfirmTitle": "Nouveau lieu : {place}",
   "moveDateLabel": "Date du changement",
   "moveExplain": "Le séjour actuel ({from}) se termine à cette date, et un nouveau séjour ({to}) commence le même jour. Ce jour compte dans les deux lieux.",
   "errorMoveBeforeArrival": "Le changement ne peut pas précéder le début du séjour actuel.",
@@ -606,26 +606,26 @@
   "splitDateLabel": "Second lieu à partir du",
   "splitBeforeLabel": "Lieu avant cette date",
   "splitAfterLabel": "Lieu à partir de cette date",
-  "splitExplain": "Les deux parties restent dans le pays ({country}) ; son total ne change donc pas. La date choisie termine la première partie et commence la seconde ; elle compte donc dans les deux lieux.",
+  "splitExplain": "Les deux parties restent dans le pays ({country}) ; son total ne change donc pas. La date choisie termine la première partie et commence la seconde ; elle compte donc dans les deux lieux.",
   "errorSplitDate": "Choisissez une date comprise dans le séjour.",
   "visitsTitle": "Visites d'un jour",
-  "visitsExplain": "Une visite d'un jour est une partie de journée passée dans un autre lieu, sans y déménager : travail, courses ou rendez-vous. Elle compte comme un jour de présence dans ce lieu, sans séjour aller ni séjour retour.",
+  "visitsExplain": "Une visite d'un jour est une partie de journée passée dans un autre lieu, sans y déménager : travail, courses ou rendez-vous. Elle compte comme un jour de présence dans ce lieu, sans séjour aller ni séjour retour.",
   "visitsEmpty": "Aucune visite d'un jour enregistrée.",
-  "addVisit": "Ajouter une visite d'un jour",
+  "addVisit": "Ajouter une visite",
   "deleteVisit": "Supprimer la visite d'un jour",
   "fieldVisitDate": "Date de la visite",
   "errorTooManyVisits": "Vous avez atteint la limite de {max} visites d'un jour.",
 
   "tableColumnYear": "Cette année",
   "tableColumnLast365": "365 derniers",
-  "tableRowSemantics": "{place} : {year} cette année civile, {last} au cours des 365 derniers jours",
+  "tableRowSemantics": "{place} : {year} cette année civile, {last} au cours des 365 derniers jours",
   "tableRegionNotRecorded": "Région non précisée",
   "tableAssumed": "Présumés au domicile",
   "tableNotRecorded": "Non enregistrés",
-  "tableCrossingNote": "Les jours de passage comptent dans les deux lieux ; les lieux peuvent donc totaliser plus que le calendrier.",
-  "tableNow": "Actuellement : {place}, {days}",
+  "tableCrossingNote": "Les jours de passage comptent dans les deux lieux ; les lieux peuvent donc totaliser plus que le calendrier.",
+  "tableNow": "Actuellement : {place}, {days}",
   "tableAnyPartNote": "Compté selon toute partie du jour.",
-  "tableEndOfDayNote": "Les lignes marquées « fin de journée » comptent là où vous étiez à minuit.",
+  "tableEndOfDayNote": "Les lignes marquées « fin de journée » comptent là où vous étiez à minuit.",
   "tableEndOfDayTag": "fin de journée",
   "tableEmpty": "Aucun jour enregistré pendant ces périodes.",
   "tableChoosePlaces": "Choisir les lieux",
@@ -643,7 +643,7 @@
   "placesConventionLabel": "Façon de compter les jours",
   "conventionAnyPart": "Toute partie du jour",
   "conventionEndOfDay": "Fin de la journée",
-  "conventionExplain": "Toute partie du jour : une date compte si vous étiez sur place à un moment quelconque ; un jour de passage compte donc dans les deux lieux. Fin de la journée : une date compte là où vous étiez à minuit. Les règles diffèrent d'un lieu à l'autre ; l'application ne choisit pas pour vous.",
+  "conventionExplain": "Toute partie du jour : une date compte si vous étiez sur place à un moment quelconque ; un jour de passage compte donc dans les deux lieux. Fin de la journée : une date compte là où vous étiez à minuit. Les règles diffèrent d'un lieu à l'autre ; l'application ne choisit pas pour vous.",
   "homeHeading": "Domicile",
   "homeSwitch": "Compter les jours non enregistrés au domicile",
   "homeExplain": "Lorsque cette option est activée, un jour passé sans séjour compte comme un jour présumé au domicile, affiché à part des jours enregistrés. Les jours de départ et de retour y comptent aussi. Ce n'est pas une déclaration de résidence légale.",
@@ -652,7 +652,7 @@
   "homeRemove": "Retirer ce domicile",
   "homeFromLabel": "Domicile à partir du",
   "homeNeedPlace": "Ajoutez d'abord votre lieu de domicile.",
-  "whatsNewTitle": "Nouveau : les jours par lieu",
+  "whatsNewTitle": "Nouveau : les jours par lieu",
   "whatsNewBody": "{appName} compte maintenant les jours au Canada, aux États-Unis, au Mexique et à Saint-Pierre-et-Miquelon, par province, territoire ou État si vous le souhaitez. Vos séjours sont désormais des séjours aux États-Unis, et chaque total des États-Unis reste inchangé. Choisissez les lieux et un domicile facultatif dans les Paramètres.",
 
   "workHeading": "Jours travaillés",
@@ -662,17 +662,17 @@
   "workCorrectDays": "Corriger des jours isolés",
   "workStayCount": "{count, plural, =0{Aucun jour travaillé pour l'instant} =1{1 jour travaillé} other{{count} jours travaillés}}",
   "workCalendarHelp": "Touchez un jour pour le marquer travaillé ou non travaillé.",
-  "workDayWorked": "{date} : travaillé",
-  "workDayNotWorked": "{date} : non travaillé",
+  "workDayWorked": "{date} : travaillé",
+  "workDayNotWorked": "{date} : non travaillé",
   "workDone": "Terminé",
   "visitWorked": "Travaillé sur place ce jour-là",
   "tableWorked": "Travaillés",
-  "tableWorkedSemantics": "travaillés : {year} cette année civile, {last} au cours des 365 derniers jours",
+  "tableWorkedSemantics": "travaillés : {year} cette année civile, {last} au cours des 365 derniers jours",
   "windowLastDays": "{days, plural, =1{Aujourd'hui seulement} other{{days} derniers jours}}",
   "windowTwelveMonthsTo": "12 mois jusqu'au {date}",
   "windowRange": "Du {from} au {to}",
-  "tableExtraSemantics": "{period} : {days}",
-  "tableWorkedExtraSemantics": "travaillés, {period} : {days}",
+  "tableExtraSemantics": "{period} : {days}",
+  "tableWorkedExtraSemantics": "travaillés, {period} : {days}",
   "placesWindowLabel": "Autre période",
   "placesWindowNone": "Aucune",
   "placesWindowRemove": "Retirer l'autre période",
@@ -683,17 +683,17 @@
   "placesWindowEndHelp": "Dernier jour des 12 mois",
   "placesWindowFromHelp": "Premier jour de la période",
   "placesWindowToHelp": "Dernier jour de la période",
-  "placesWindowExplain": "Une autre période s'affiche sur la ligne de son lieu et de ses régions, à côté de cette année et des 365 derniers jours. Une période ne dépasse jamais aujourd'hui : pour regarder plus loin, ouvrez « Explorer les jours et projets ».",
+  "placesWindowExplain": "Une autre période s'affiche sur la ligne de son lieu et de ses régions, à côté de cette année et des 365 derniers jours. Une période ne dépasse jamais aujourd'hui : pour regarder plus loin, ouvrez « Explorer les jours et projets ».",
 
-  "alertSummaryAt": "{place} : {summary}",
+  "alertSummaryAt": "{place} : {summary}",
   "alertSummaryWorked": "{threshold} jours travaillés dans les {window} derniers jours",
   "alertMeasureLabel": "Ce qui est compté",
   "alertMeasurePresent": "Jours de présence",
   "alertMeasureWorked": "Jours travaillés",
-  "alertNotificationWithPlace": "{place} : {body}",
-  "alertNotificationWorkedPlace": "{place}, jours travaillés : {body}",
+  "alertNotificationWithPlace": "{place} : {body}",
+  "alertNotificationWorkedPlace": "{place}, jours travaillés : {body}",
 
-  "rangeWorked": "Jours travaillés : {days}",
+  "rangeWorked": "Jours travaillés : {days}",
   "whatIfPlaceLabel": "Lieu de ce voyage",
 
   "filterTooltip": "Filtrer les séjours",
@@ -705,48 +705,48 @@
   "filterApply": "Afficher",
 
   "recordHeadingAll": "Fiche de présence",
-  "recordHeadingPlace": "Fiche de présence : {place}",
+  "recordHeadingPlace": "Fiche de présence : {place}",
   "recordSummaryTitleAll": "Jours de présence (réels)",
-  "recordCountedBy": "Compté selon : {convention}",
-  "recordAssumedLine": "Présumés au domicile, non enregistrés : {year} cette année civile, {last} au cours des 365 derniers jours",
-  "recordPlannedLine": "Planifiés pour le reste de {year} : {days}",
-  "recordWorkedLine": "Jours travaillés : {year} cette année civile, {last} au cours des 365 derniers jours",
+  "recordCountedBy": "Compté selon : {convention}",
+  "recordAssumedLine": "Présumés au domicile, non enregistrés : {year} cette année civile, {last} au cours des 365 derniers jours",
+  "recordPlannedLine": "Planifiés pour le reste de {year} : {days}",
+  "recordWorkedLine": "Jours travaillés : {year} cette année civile, {last} au cours des 365 derniers jours",
   "recordVisit": "Visite d'un jour",
 
   "exportScopeHeading": "Ce que couvre la fiche",
   "exportScopeAll": "Tous les lieux",
   "exportScopeOnly": "{place} seulement",
   "exportIncludeWork": "Ajouter les jours travaillés à cet export",
-  "exportIncludeWorkHelper": "Désactivé à chaque ouverture de cet écran : ce que l'on fait dans un pays peut compter pour le droit d'y être.",
+  "exportIncludeWorkHelper": "Désactivé à chaque ouverture de cet écran : ce que l'on fait dans un pays peut compter pour le droit d'y être.",
   "exportPreviewHeading": "Cet export contient",
-  "exportPreviewPlaces": "Lieux : {places}",
-  "exportPreviewDates": "Dates : du {from} au {to}",
+  "exportPreviewPlaces": "Lieux : {places}",
+  "exportPreviewDates": "Dates : du {from} au {to}",
   "exportPreviewStays": "{count, plural, =0{Aucun séjour} =1{1 séjour} other{{count} séjours}}",
   "exportPreviewVisits": "{count, plural, =0{Aucune visite d'un jour} =1{1 visite d'un jour} other{{count} visites d'un jour}}",
   "exportPreviewNames": "{count, plural, =0{Aucun nom de séjour} =1{Le nom d'un séjour} other{Les noms de {count} séjours}}",
   "exportPreviewNotes": "{count, plural, =0{Aucune note} =1{Les notes d'un séjour} other{Les notes de {count} séjours}}",
   "exportPreviewCrossings": "{count, plural, =0{Aucun détail de passage} =1{Les détails de passage d'un séjour} other{Les détails de passage de {count} séjours}}",
-  "exportPreviewWorkYes": "Jours travaillés : inclus",
-  "exportPreviewWorkNo": "Jours travaillés : non inclus",
-  "exportPreviewHome": "Jours présumés au domicile : inclus, affichés à part",
+  "exportPreviewWorkYes": "Jours travaillés : inclus",
+  "exportPreviewWorkNo": "Jours travaillés : non inclus",
+  "exportPreviewHome": "Jours présumés au domicile : inclus, affichés à part",
   "exportFormatsHeading": "Partager ou imprimer",
   "exportAsLedger": "Registre jour par jour (CSV)",
 
   "referenceHowTitle": "Comment l'application compte",
-  "referenceHowBody": "Chaque séjour a lieu dans un seul lieu : un pays, avec une province, un territoire ou un État si vous le souhaitez. Par défaut, une date compte dans un lieu si vous y étiez à un moment quelconque ; un jour de passage de frontière compte donc dans les deux lieux. Vous pouvez plutôt choisir la fin de la journée pour n'importe quel lieu. Les jours sans séjour apparaissent comme non enregistrés, ou comme présumés au domicile si vous avez défini un domicile. {appName} n'applique aucune exclusion (transit, navette, soins médicaux ni aucune autre) : elles dépendent de circonstances que l'application ne connaît pas.",
-  "referenceSptExclusions": "Le critère publié exclut certains jours, par exemple pour certains navetteurs réguliers venant du Canada ou du Mexique. {appName} n'applique pas ces exclusions : le chiffre compte chaque jour enregistré.",
+  "referenceHowBody": "Chaque séjour a lieu dans un seul lieu : un pays, avec une province, un territoire ou un État si vous le souhaitez. Par défaut, une date compte dans un lieu si vous y étiez à un moment quelconque ; un jour de passage de frontière compte donc dans les deux lieux. Vous pouvez plutôt choisir la fin de la journée pour n'importe quel lieu. Les jours sans séjour apparaissent comme non enregistrés, ou comme présumés au domicile si vous avez défini un domicile. {appName} n'applique aucune exclusion (transit, navette, soins médicaux ni aucune autre) : elles dépendent de circonstances que l'application ne connaît pas.",
+  "referenceSptExclusions": "Le critère publié exclut certains jours, par exemple pour certains navetteurs réguliers venant du Canada ou du Mexique. {appName} n'applique pas ces exclusions : le chiffre compte chaque jour enregistré.",
   "referenceTerritoriesTitle": "Territoires des États-Unis",
-  "referenceTerritoriesBody": "Porto Rico, les Îles Vierges des États-Unis, Guam, les Samoa américaines et les Îles Mariannes du Nord sont enregistrés comme des lieux distincts. Ils ne font pas partie du total des États-Unis : le critère de présence substantielle ne les inclut pas.",
+  "referenceTerritoriesBody": "Porto Rico, les Îles Vierges des États-Unis, Guam, les Samoa américaines et les Îles Mariannes du Nord sont enregistrés comme des lieux distincts. Ils ne font pas partie du total des États-Unis : le critère de présence substantielle ne les inclut pas.",
   "referenceCanadaTaxTitle": "Résidence réputée au Canada",
   "referenceCanadaTaxBody": "Pour la résidence réputée, l'Agence du revenu du Canada compte chaque jour ou partie de jour passé au Canada, ce qui correspond à la façon de compter par défaut de l'application. D'autres règles canadiennes peuvent compter autrement.",
   "referenceMexicoTitle": "Jours au Mexique",
-  "referenceMexicoBody": "Les règles qui visent les visiteurs, les travailleurs et les résidents au Mexique sont fixées par les autorités mexicaines. {appName} peut compter les jours par État si vous les notez ; vérifiez les règles en vigueur qui s'appliquent à vous.",
+  "referenceMexicoBody": "Les règles qui visent les visiteurs, les travailleurs et les résidents au Mexique sont fixées par les autorités mexicaines. {appName} peut compter les jours par État si vous les notez ; vérifiez les règles en vigueur qui s'appliquent à vous.",
   "referenceSpmTitle": "Hors de l'espace Schengen",
   "referenceSpmBody": "Saint-Pierre-et-Miquelon fait partie de la France mais se trouve hors de l'espace Schengen, avec ses propres règles d'entrée. {appName} compte ses jours à part, jamais comme des jours en France métropolitaine, qui est notée pour l'instant comme Ailleurs.",
-  "referenceSource": "Source : {source}. Vérifiée le {date}.",
-  "referenceSourceIrs": "IRS, « Substantial Presence Test » (en anglais)",
-  "referenceSourceCra": "Agence du revenu du Canada, « Résidents réputés du Canada »",
-  "referenceSourceTravel": "Gouvernement du Canada, « Conseils aux voyageurs : Saint-Pierre-et-Miquelon »",
+  "referenceSource": "Source : {source}. Vérifiée le {date}.",
+  "referenceSourceIrs": "IRS, « Substantial Presence Test » (en anglais)",
+  "referenceSourceCra": "Agence du revenu du Canada, « Résidents réputés du Canada »",
+  "referenceSourceTravel": "Gouvernement du Canada, « Conseils aux voyageurs : Saint-Pierre-et-Miquelon »",
   "referenceGeneralTitle": "Tous les lieux",
 
   "workPurposeLabel": "But de ce séjour",
@@ -764,7 +764,7 @@
   "whatIfWorkedLast365": "Jours travaillés, 365 jours se terminant le {date}",
 
   "lockSetting": "Verrouiller par visage, empreinte ou code",
-  "lockSettingHelper": "Demande le déverrouillage du téléphone à chaque ouverture de {appName}. C'est le téléphone qui vérifie ; rien n'en sort.",
+  "lockSettingHelper": "Demande le déverrouillage du téléphone à chaque ouverture de {appName}. C'est le téléphone qui vérifie ; rien n'en sort.",
   "lockUnavailable": "Ce téléphone n'a aucun visage, empreinte ni code configuré.",
   "lockTitle": "{appName} est verrouillée",
   "lockUnlock": "Déverrouiller",

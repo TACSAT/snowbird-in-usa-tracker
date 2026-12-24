@@ -113,11 +113,11 @@ void main() {
     for (final part in [
       'Fiche de présence aux États-Unis',
       'Séjour 1 sur 3',
-      'Type : Réel',
-      "Date d'arrivée : 1 janvier 2026",
-      'Date de départ : en cours',
-      'Cette année civile : 36 jours',
-      'Nom du séjour : Chez ma sœur 🏌',
+      'Type\u00a0: Réel',
+      "Date d'arrivée\u00a0: 1 janvier 2026",
+      'Date de départ\u00a0: en cours',
+      'Cette année civile\u00a0: 36 jours',
+      'Nom du séjour\u00a0: Chez ma sœur 🏌',
     ]) {
       expect(fr, contains(part));
     }

@@ -925,7 +925,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get visitsEmpty => 'No hay visitas de un día registradas.';
 
   @override
-  String get addVisit => 'Agregar visita de un día';
+  String get addVisit => 'Agregar visita';
 
   @override
   String get deleteVisit => 'Eliminar visita de un día';
