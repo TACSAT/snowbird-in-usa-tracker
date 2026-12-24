@@ -20,6 +20,11 @@ Created and maintained by teagarden.net
 - [ ] Review `PRIVACY.md`, then publish it at a public URL for both store listings.
       It has the privacy contact Google requires; it still needs its effective date.
 - [ ] Check and submit the store forms: draft answers in `store/privacy-forms.md`.
+- [ ] Store pictures: `store/screenshots/` (not in git; `tools/store_shots.py` makes them again).
+      Build with `--target=integration_test/store_shots_test.dart` (`flutter build ios --simulator
+      --debug`, `flutter build apk --debug`), run `capture` for the 6.9-inch iPhone, the 13-inch
+      iPad and Android, then `compose`. It clears the app's data on that device. Retake them if a
+      screen, a translation or the name changes.
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.
 - [ ] Store screenshots, led by the Presence Record by place.

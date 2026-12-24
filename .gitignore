@@ -98,3 +98,7 @@ token.json
 #     com.apple.FinderInfo sur les dossiers qu'il gere, et codesign de Xcode 26
 #     rejette les bundles de framework portant cet attribut.
 /build
+
+# EN: Store pictures, made again by tools/store_shots.py.
+# FR: Images des magasins, refaites par tools/store_shots.py.
+store/screenshots/
