@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EN: A release build drops resources nothing on the Android side uses. The alert icon is
+         named only in Dart (notification_service.dart), so it must be kept by name, or
+         alerts would fail in the released app while working in every debug build.
+     FR: Une version publiée retire les ressources que rien n'utilise côté Android. L'icône
+         des alertes n'est nommée qu'en Dart (notification_service.dart) ; il faut donc la
+         garder par son nom, sinon les alertes échoueraient dans l'appli publiée tout en
+         fonctionnant dans chaque version de débogage. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification" />

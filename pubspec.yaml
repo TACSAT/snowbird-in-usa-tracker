@@ -118,4 +118,5 @@ flutter:
   # EN: PDF fonts (Apache 2.0, taken from the Flutter SDK) and their license.
   # FR: Polices du PDF (Apache 2.0, tirées du SDK Flutter) et leur licence.
   assets:
+    - assets/icon/app_icon.png
     - assets/fonts/

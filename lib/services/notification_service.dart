@@ -94,7 +94,12 @@ class NotificationService implements AlertScheduler {
       await initializeDateFormatting();
 
       const initSettings = InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // EN: Android draws an alert's icon in one colour, from its shape alone, so
+        //     the app icon would be a plain block: this one is only the outline.
+        // FR: Android dessine l'icône d'une alerte en une couleur, d'après sa seule
+        //     forme ; l'icône de l'appli serait un simple bloc : celle-ci n'est que
+        //     la silhouette.
+        android: AndroidInitializationSettings('ic_notification'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,

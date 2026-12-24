@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EN: Made by tools/make_icons.py; do not edit by hand. Alerts: Android keeps only the shape, so a full icon would be a plain block.
+     FR: Produit par tools/make_icons.py ; ne pas modifier à la main. Alertes : Android ne garde que la forme ; une icône pleine serait un simple bloc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:pathData="M527.2,179.7L508.1,179.7L489.1,180.7L470.2,182.5L451.7,185.3L433.6,189.1L416.0,193.8L399.0,199.5L382.8,206.2L367.5,214.0L353.2,222.8L340.0,232.6L328.0,243.6L317.4,255.6L308.2,268.8L300.6,283.1L294.7,298.6L290.6,315.2L288.4,333.0L288.2,350.6L290.4,365.8L294.7,380.0L301.2,393.2L309.5,405.6L319.6,417.1L331.4,428.0L344.7,438.1L359.3,447.7L375.1,456.7L391.9,465.2L409.7,473.4L428.2,481.2L447.3,488.7L466.9,496.0L486.8,503.2L507.0,510.2L527.1,517.3L547.2,524.4L566.9,531.6L586.3,539.0L605.2,546.7L623.3,554.6L640.6,563.0L657.0,571.8L672.2,581.0L686.1,590.9L698.7,601.4L709.6,612.6L718.9,624.5L726.3,637.3L731.7,651.0L735.0,665.7L736.0,681.6L734.8,700.0L731.6,717.3L726.6,733.3L719.8,748.2L711.4,761.9L701.5,774.5L690.1,786.0L677.5,796.4L663.7,805.8L648.9,814.0L633.2,821.3L616.6,827.5L599.3,832.7L581.4,836.9L563.1,840.2L544.4,842.5L525.4,843.9L506.4,844.4"
+        android:strokeColor="#FFFFFF" android:strokeWidth="156.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M610.0,271.2a131.6,131.6 0 1,0 263.2,0a131.6,131.6 0 1,0 -263.2,0zM688.4,271.2a53.2,53.2 0 1,0 106.4,0a53.2,53.2 0 1,0 -106.4,0zM150.8,752.8a131.6,131.6 0 1,0 263.2,0a131.6,131.6 0 1,0 -263.2,0zM229.2,752.8a53.2,53.2 0 1,0 106.4,0a53.2,53.2 0 1,0 -106.4,0z"
+        android:fillColor="#FFFFFF" android:fillType="evenOdd" />
+</vector>

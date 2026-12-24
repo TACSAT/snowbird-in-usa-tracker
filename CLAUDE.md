@@ -60,6 +60,9 @@ the app never judges, but it computes any published formula the user could do by
   bundle identifier. It becomes **permanent at the first upload** to either store: settle the
   name first, and never change it afterwards, even if the name changes
   (`test/logic/identity_test.dart` checks it).
+- **Icons come from `tools/make_icons.py`** (option B3, 2026-12-24): edit the numbers there and
+  rerun, never the image files. Android alerts use `ic_notification`, named only in Dart, so
+  `res/raw/keep.xml` must keep it or release builds drop it.
 - **Links never name the app** (`teagarden.net/apps/days/...`): installed apps cannot
   change them. Site requirements live in the workspace repo,
   `Projects/Web-Sites/teagarden.net/REQUIREMENTS-app-hub.md`.

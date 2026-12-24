@@ -40,8 +40,8 @@ The PDF grows much faster than the number of stays, so 10,000 is not ready. Keep
 
 **Noted, not changed**
 
-- Both app icons are still Flutter's default, and the About screen shows a snowflake from the
-  old name (icon work, `RELEASING.md`).
+- Both app icons were still Flutter's default, and the About screen showed a snowflake from the
+  old name. Replaced later the same day (`tools/make_icons.py`).
 - At the largest text on iOS some titles are cut short ("Explorer les jours et ...").
 
 # Step 7 pass, 2026-11-27
