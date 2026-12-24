@@ -6,8 +6,8 @@
 //        the new build reads them as United States stays, and shows the
 //        one-time note (checklist item 7, MIG-1, MIG-4);
 //     2. adds stays in several places, a day visit, a home base and days
-//        worked, then captures every screen in English and French, and again
-//        at the largest app text with dark mode and high contrast;
+//        worked, then captures every screen in English, French and
+//        Spanish, and again at the largest app text with dark mode and high contrast;
 //     3. builds the PDF, its first page as an image, the text, CSV and the
 //        day-by-day ledger exactly as the export screen would, and hands them
 //        to the host for a person to open (checklist item 4);
@@ -23,8 +23,8 @@
 //        États-Unis, et montre la note unique (point 7 de la liste, MIG-1,
 //        MIG-4) ;
 //     2. ajoute des séjours dans plusieurs lieux, une visite d'un jour, un
-//        domicile et des jours travaillés, puis capture chaque écran en anglais
-//        et en français, puis au plus grand texte de l'appli en mode sombre et
+//        domicile et des jours travaillés, puis capture chaque écran en anglais,
+//        en français et en espagnol, puis au plus grand texte de l'appli en mode sombre et
 //        contraste élevé ;
 //     3. construit le PDF, sa première page en image, le texte, le CSV et le
 //        registre jour par jour exactement comme l'écran d'export, et les
@@ -51,6 +51,7 @@ import 'package:snowbird_in_usa_tracker/models/home_base.dart';
 import 'package:snowbird_in_usa_tracker/models/place.dart';
 import 'package:snowbird_in_usa_tracker/models/trip.dart';
 import 'package:snowbird_in_usa_tracker/models/work_plan.dart';
+import 'package:snowbird_in_usa_tracker/screens/about_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/alerts_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/explore_screen.dart';
 import 'package:snowbird_in_usa_tracker/screens/export_screen.dart';
@@ -104,6 +105,17 @@ DateTime _ago(int n) {
 String _iso(DateTime d) => '${d.year.toString().padLeft(4, '0')}-'
     '${d.month.toString().padLeft(2, '0')}-'
     '${d.day.toString().padLeft(2, '0')}';
+
+// EN: "normal" (every screen, the exports and the lock screen), "large" (every
+//     screen at the largest text) or "all". All captures travel to the host in
+//     one message at the end, and on Android the connection dropped when that
+//     message held both; tools/device_pass.sh therefore runs the two in turn.
+// FR: « normal » (chaque écran, les exports et le verrouillage), « large »
+//     (chaque écran au plus grand texte) ou « all ». Toutes les captures vont à
+//     l'hôte en un seul message à la fin, et sur Android la connexion s'est
+//     coupée quand ce message contenait les deux ; tools/device_pass.sh les
+//     lance donc l'une après l'autre.
+const _part = String.fromEnvironment('PART', defaultValue: 'all');
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -195,6 +207,7 @@ void main() {
         purpose: StayPurpose.work,
         label: 'Greenhouse',
         notes: 'Seasonal contract',
+        journey: 'Northern season',
       ),
     );
     await trips.addTrip(
@@ -204,6 +217,7 @@ void main() {
         status: TripStatus.actual,
         place: Place.parse('CA-YT'),
         work: WorkPlan(weekdays: const {2, 3, 4, 5, 6}),
+        journey: 'Northern season',
       ),
     );
     await trips.addTrip(
@@ -246,12 +260,27 @@ void main() {
       ),
       '12_split': SplitStayScreen(stay: ontario),
       '13_settings': const SettingsScreen(),
+      '15_about': const AboutScreen(),
     };
     NavigatorState nav() =>
         tester.state<NavigatorState>(find.byType(Navigator).first);
 
     Future<void> walk(String prefix) async {
       await shot(tester, '${prefix}_02_main');
+      // EN: The stays below the table, by date and then by journey (STY-11).
+      // FR: Les séjours sous le tableau, par date puis par voyage (STY-11).
+      for (final byJourney in [false, true]) {
+        await places.setListByJourney(byJourney);
+        await tester.pumpAndSettle();
+        await tester.drag(
+          find.byType(Scrollable).first,
+          const Offset(0, -3000),
+        );
+        await shot(tester, '${prefix}_16_${byJourney ? 'journeys' : 'stays'}');
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 6000));
+        await tester.pumpAndSettle();
+      }
+      await places.setListByJourney(false);
       for (final entry in screens.entries) {
         nav()
             .push(MaterialPageRoute<void>(builder: (_) => entry.value))
@@ -263,35 +292,35 @@ void main() {
       }
     }
 
-    await walk('en');
-    await settings.setLocale(const Locale('fr'));
-    await tester.pumpAndSettle();
-    await walk('fr');
-    await settings.setLocale(const Locale('es'));
-    await tester.pumpAndSettle();
-    await walk('es');
+    if (_part != 'large') {
+      for (final language in ['en', 'fr', 'es']) {
+        await settings.setLocale(Locale(language));
+        await tester.pumpAndSettle();
+        await walk(language);
+      }
+    }
 
     // EN: The hardest case: largest app text, dark, high contrast.
     // FR: Le cas le plus difficile : plus grand texte de l'appli, sombre,
     //     contraste élevé.
-    await settings.setLocale(const Locale('en'));
-    await settings.setTextScale(1.6);
-    await settings.setThemeMode(ThemeMode.dark);
-    await settings.setHighContrast(true);
-    await tester.pumpAndSettle();
-    await shot(tester, 'big_02_main');
-    for (final key in ['03_stay_edit', '05_explore', '08_export']) {
-      nav()
-          .push(MaterialPageRoute<void>(builder: (_) => screens[key]!))
-          .ignore();
-      await tester.pumpAndSettle();
-      await shot(tester, 'big_$key');
-      nav().pop();
-      await tester.pumpAndSettle();
+    if (_part != 'normal') {
+      await settings.setTextScale(1.6);
+      await settings.setThemeMode(ThemeMode.dark);
+      await settings.setHighContrast(true);
+      for (final language in ['en', 'fr', 'es']) {
+        await settings.setLocale(Locale(language));
+        await tester.pumpAndSettle();
+        await walk('big_$language');
+      }
+      await settings.setLocale(const Locale('en'));
+      await settings.setTextScale(1.0);
+      await settings.setThemeMode(ThemeMode.light);
+      await settings.setHighContrast(false);
     }
-    await settings.setTextScale(1.0);
-    await settings.setThemeMode(ThemeMode.light);
-    await settings.setHighContrast(false);
+    if (_part == 'large') {
+      await prefs.clear();
+      return;
+    }
 
     // EN: 3. The exports, built as the export screen builds them.
     // FR: 3. Les exports, construits comme les construit l'écran d'export.
@@ -318,6 +347,11 @@ void main() {
         var page = 0;
         await for (final raster in Printing.raster(pdf, dpi: 110)) {
           page++;
+          // EN: The corner must be opaque white, or the text is unreadable
+          //     in an app that shows pictures on black.
+          // FR: Le coin doit être d'un blanc opaque, sinon le texte est
+          //     illisible dans une appli qui montre les images sur fond noir.
+          expect(raster.pixels.take(4), [255, 255, 255, 255]);
           files['record_${name}_${locale}_page$page.png'] =
               base64Encode(await raster.toPng());
         }
@@ -336,6 +370,7 @@ void main() {
 
     // EN: 4. The lock screen, with a check that does not pass.
     // FR: 4. L'écran de verrouillage, avec une vérification qui échoue.
+    await settings.setLocale(const Locale('en'));
     await settings.setAppLock(true);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(app(auth: const _Auth(false)));

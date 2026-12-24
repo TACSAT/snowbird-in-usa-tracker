@@ -218,7 +218,7 @@
   "visitsTitle": "Visitas de un día",
   "visitsExplain": "Una visita de un día es una parte del día en otro lugar, sin mudarse allí: trabajo, compras o una cita. Cuenta como un día de presencia en ese lugar, sin registrar una estancia de ida y otra de vuelta.",
   "visitsEmpty": "No hay visitas de un día registradas.",
-  "addVisit": "Agregar visita de un día",
+  "addVisit": "Agregar visita",
   "deleteVisit": "Eliminar visita de un día",
   "fieldVisitDate": "Fecha de la visita",
   "errorTooManyVisits": "Llegó al límite de {max} visitas de un día.",

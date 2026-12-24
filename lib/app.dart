@@ -160,11 +160,31 @@ class SnowBirdApp extends StatelessWidget {
       brightness: brightness,
       contrastLevel: high ? 1.0 : 0.0,
     );
+    // EN: Two-choice buttons are pills by default. At the largest text a label takes
+    //     three lines, the pill's round ends grow with it, and the first and last words
+    //     cross the edge (seen in French and Spanish). Small corners and some height
+    //     around the text keep every word inside.
+    // FR: Les boutons à deux choix ont par défaut des bouts ronds. Au plus grand texte,
+    //     un libellé prend trois lignes, les bouts ronds grandissent avec lui, et le
+    //     premier et le dernier mot dépassent le bord (vu en français et en espagnol).
+    //     De petits coins et un peu de hauteur autour du texte gardent chaque mot à
+    //     l'intérieur.
+    final segmented = SegmentedButtonThemeData(
+      style: ButtonStyle(
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+        padding: const WidgetStatePropertyAll(
+          EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        ),
+      ),
+    );
     if (!high) {
       return ThemeData(
         useMaterial3: true,
         brightness: brightness,
         colorScheme: base,
+        segmentedButtonTheme: segmented,
       );
     }
     final light = brightness == Brightness.light;
@@ -195,6 +215,7 @@ class SnowBirdApp extends StatelessWidget {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colors,
+      segmentedButtonTheme: segmented,
       cardTheme: CardThemeData(shape: shape(12)),
       dialogTheme: DialogThemeData(shape: shape(28)),
       // EN: The unfilled track defaults to the background colour; this grey is visible

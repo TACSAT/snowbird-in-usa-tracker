@@ -13,7 +13,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String appDisclaimerBody(String appName) {
-    return '$appName compte les jours passés dans chaque lieu que vous consignez et vous permet d\'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n\'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d\'un professionnel qualifié.';
+    return '$appName compte les jours passés dans chaque lieu que vous consignez et vous permet d\'imprimer ou de partager cet historique. Il ne donne pas de conseils en immigration, en fiscalité ou en droit, et n\'indique pas si un séjour est « sûr ». Vérifiez votre propre situation auprès d\'un professionnel qualifié.';
   }
 
   @override
@@ -63,7 +63,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteTripConfirm =>
-      'Supprimer ce séjour ? Cette action est irréversible.';
+      'Supprimer ce séjour ? Cette action est irréversible.';
 
   @override
   String get cancel => 'Annuler';
@@ -131,7 +131,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteAlertConfirm =>
-      'Supprimer cette alerte ? Vos séjours ne sont pas touchés.';
+      'Supprimer cette alerte ? Vos séjours ne sont pas touchés.';
 
   @override
   String get alertLabelField => 'Nom (facultatif)';
@@ -182,7 +182,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String alertPermissionDenied(String appName) {
-    return 'Les notifications sont désactivées pour $appName dans les réglages de votre appareil ; cette alerte ne peut donc pas être livrée.';
+    return 'Les notifications sont désactivées pour $appName dans les réglages de votre appareil ; cette alerte ne peut donc pas être livrée.';
   }
 
   @override
@@ -253,7 +253,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journeyRenameHelper =>
-      'Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.';
+      'Modifie chaque séjour de ce voyage. Laissez vide pour les retirer du voyage ; un nom déjà utilisé réunit les deux voyages.';
 
   @override
   String get entryDetailsTitle => 'Passage d\'entrée (facultatif)';
@@ -307,7 +307,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String exportError(String reason) {
-    return 'Impossible de créer l\'export : $reason';
+    return 'Impossible de créer l\'export : $reason';
   }
 
   @override
@@ -324,7 +324,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recordDisclaimer =>
-      'Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d\'un professionnel qualifié.';
+      'Ceci est une fiche personnelle tenue par vous-même : ni une preuve vérifiée, ni un document officiel, ni un conseil. Elle ne donne aucun avis en immigration, en fiscalité ni en droit. Vérifiez votre situation auprès d\'un professionnel qualifié.';
 
   @override
   String get recordSummaryTitle => 'Jours de présence aux États-Unis (réels)';
@@ -422,7 +422,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceIntro(String appName) {
-    return 'Des repères neutres pour chaque lieu que compte l\'application. $appName ne fixe aucune limite pour vous : vous saisissez les vôtres dans les Alertes. Cette page n\'est pas un conseil : vérifiez votre propre situation auprès d\'un professionnel qualifié.';
+    return 'Des repères neutres pour chaque lieu que compte l\'application. $appName ne fixe aucune limite pour vous : vous saisissez les vôtres dans les Alertes. Cette page n\'est pas un conseil : vérifiez votre propre situation auprès d\'un professionnel qualifié.';
   }
 
   @override
@@ -430,7 +430,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceSptBody(String appName) {
-    return 'Un test de résidence fiscale américaine fondé sur un compte pondéré sur trois ans : tous vos jours cette année, plus un tiers de l\'an dernier, plus un sixième de l\'année d\'avant. $appName affiche cette valeur comme un nombre neutre.';
+    return 'Un test de résidence fiscale américaine fondé sur un compte pondéré sur trois ans : tous vos jours cette année, plus un tiers de l\'an dernier, plus un sixième de l\'année d\'avant. $appName affiche cette valeur comme un nombre neutre.';
   }
 
   @override
@@ -453,7 +453,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceMythBody(String appName) {
-    return 'Il n\'existe aucune limite unique de « jours » cumulés que cette appli pourrait appliquer pour vous. Les avocats en immigration qualifient souvent la « règle des 180 jours » de mythe ; les vraies contraintes sont l\'admission par entrée, la discrétion de l\'agent et des tests fiscaux distincts. C\'est pourquoi $appName compte et ne juge jamais.';
+    return 'Il n\'existe aucune limite unique de « jours » cumulés que cette appli pourrait appliquer pour vous. Les avocats en immigration qualifient souvent la « règle des 180 jours » de mythe ; les vraies contraintes sont l\'admission par entrée, la discrétion de l\'agent et des tests fiscaux distincts. C\'est pourquoi $appName compte et ne juge jamais.';
   }
 
   @override
@@ -526,7 +526,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get storageProblemBody =>
-      'Une partie de vos données enregistrées n\'a pas pu être lue; elle n\'est donc ni affichée ni comptée. Rien n\'a été effacé : l\'original est conservé sur cet appareil, même après vos modifications.';
+      'Une partie de vos données enregistrées n\'a pas pu être lue; elle n\'est donc ni affichée ni comptée. Rien n\'a été effacé : l\'original est conservé sur cet appareil, même après vos modifications.';
 
   @override
   String storageNewerBody(String appName) {
@@ -539,12 +539,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordEntryLabel(String details) {
-    return 'Entrée : $details';
+    return 'Entrée : $details';
   }
 
   @override
   String recordExitLabel(String details) {
-    return 'Sortie : $details';
+    return 'Sortie : $details';
   }
 
   @override
@@ -570,12 +570,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String rangeActual(String days) {
-    return 'Jours réels à ce jour : $days';
+    return 'Jours réels à ce jour : $days';
   }
 
   @override
   String rangeWithPlanned(String days) {
-    return 'Séjours planifiés compris : $days';
+    return 'Séjours planifiés compris : $days';
   }
 
   @override
@@ -593,12 +593,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String whatIfWithout(String value) {
-    return 'Sans ce séjour : $value';
+    return 'Sans ce séjour : $value';
   }
 
   @override
   String whatIfWith(String value) {
-    return 'Avec ce séjour : $value';
+    return 'Avec ce séjour : $value';
   }
 
   @override
@@ -650,7 +650,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String alertToggleLabel(String name) {
-    return 'Alerte active : $name';
+    return 'Alerte active : $name';
   }
 
   @override
@@ -658,7 +658,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordLine(String label, String value) {
-    return '$label : $value';
+    return '$label : $value';
   }
 
   @override
@@ -699,7 +699,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String aboutContributeNote(String maker) {
-    return 'Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent $maker, ou GitHub pour le code source, dans votre navigateur.';
+    return 'Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent $maker, ou GitHub pour le code source, dans votre navigateur.';
   }
 
   @override
@@ -877,7 +877,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String moveConfirmTitle(String place) {
-    return 'Nouveau lieu : $place';
+    return 'Nouveau lieu : $place';
   }
 
   @override
@@ -909,7 +909,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String splitExplain(String country) {
-    return 'Les deux parties restent dans le pays ($country) ; son total ne change donc pas. La date choisie termine la première partie et commence la seconde ; elle compte donc dans les deux lieux.';
+    return 'Les deux parties restent dans le pays ($country) ; son total ne change donc pas. La date choisie termine la première partie et commence la seconde ; elle compte donc dans les deux lieux.';
   }
 
   @override
@@ -920,13 +920,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get visitsExplain =>
-      'Une visite d\'un jour est une partie de journée passée dans un autre lieu, sans y déménager : travail, courses ou rendez-vous. Elle compte comme un jour de présence dans ce lieu, sans séjour aller ni séjour retour.';
+      'Une visite d\'un jour est une partie de journée passée dans un autre lieu, sans y déménager : travail, courses ou rendez-vous. Elle compte comme un jour de présence dans ce lieu, sans séjour aller ni séjour retour.';
 
   @override
   String get visitsEmpty => 'Aucune visite d\'un jour enregistrée.';
 
   @override
-  String get addVisit => 'Ajouter une visite d\'un jour';
+  String get addVisit => 'Ajouter une visite';
 
   @override
   String get deleteVisit => 'Supprimer la visite d\'un jour';
@@ -947,7 +947,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tableRowSemantics(String place, String year, String last) {
-    return '$place : $year cette année civile, $last au cours des 365 derniers jours';
+    return '$place : $year cette année civile, $last au cours des 365 derniers jours';
   }
 
   @override
@@ -961,11 +961,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tableCrossingNote =>
-      'Les jours de passage comptent dans les deux lieux ; les lieux peuvent donc totaliser plus que le calendrier.';
+      'Les jours de passage comptent dans les deux lieux ; les lieux peuvent donc totaliser plus que le calendrier.';
 
   @override
   String tableNow(String place, String days) {
-    return 'Actuellement : $place, $days';
+    return 'Actuellement : $place, $days';
   }
 
   @override
@@ -973,7 +973,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tableEndOfDayNote =>
-      'Les lignes marquées « fin de journée » comptent là où vous étiez à minuit.';
+      'Les lignes marquées « fin de journée » comptent là où vous étiez à minuit.';
 
   @override
   String get tableEndOfDayTag => 'fin de journée';
@@ -1030,7 +1030,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get conventionExplain =>
-      'Toute partie du jour : une date compte si vous étiez sur place à un moment quelconque ; un jour de passage compte donc dans les deux lieux. Fin de la journée : une date compte là où vous étiez à minuit. Les règles diffèrent d\'un lieu à l\'autre ; l\'application ne choisit pas pour vous.';
+      'Toute partie du jour : une date compte si vous étiez sur place à un moment quelconque ; un jour de passage compte donc dans les deux lieux. Fin de la journée : une date compte là où vous étiez à minuit. Les règles diffèrent d\'un lieu à l\'autre ; l\'application ne choisit pas pour vous.';
 
   @override
   String get homeHeading => 'Domicile';
@@ -1060,7 +1060,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeNeedPlace => 'Ajoutez d\'abord votre lieu de domicile.';
 
   @override
-  String get whatsNewTitle => 'Nouveau : les jours par lieu';
+  String get whatsNewTitle => 'Nouveau : les jours par lieu';
 
   @override
   String whatsNewBody(String appName) {
@@ -1101,12 +1101,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String workDayWorked(String date) {
-    return '$date : travaillé';
+    return '$date : travaillé';
   }
 
   @override
   String workDayNotWorked(String date) {
-    return '$date : non travaillé';
+    return '$date : non travaillé';
   }
 
   @override
@@ -1120,7 +1120,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tableWorkedSemantics(String year, String last) {
-    return 'travaillés : $year cette année civile, $last au cours des 365 derniers jours';
+    return 'travaillés : $year cette année civile, $last au cours des 365 derniers jours';
   }
 
   @override
@@ -1146,12 +1146,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tableExtraSemantics(String period, String days) {
-    return '$period : $days';
+    return '$period : $days';
   }
 
   @override
   String tableWorkedExtraSemantics(String period, String days) {
-    return 'travaillés, $period : $days';
+    return 'travaillés, $period : $days';
   }
 
   @override
@@ -1188,11 +1188,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get placesWindowExplain =>
-      'Une autre période s\'affiche sur la ligne de son lieu et de ses régions, à côté de cette année et des 365 derniers jours. Une période ne dépasse jamais aujourd\'hui : pour regarder plus loin, ouvrez « Explorer les jours et projets ».';
+      'Une autre période s\'affiche sur la ligne de son lieu et de ses régions, à côté de cette année et des 365 derniers jours. Une période ne dépasse jamais aujourd\'hui : pour regarder plus loin, ouvrez « Explorer les jours et projets ».';
 
   @override
   String alertSummaryAt(String place, String summary) {
-    return '$place : $summary';
+    return '$place : $summary';
   }
 
   @override
@@ -1211,17 +1211,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String alertNotificationWithPlace(String place, String body) {
-    return '$place : $body';
+    return '$place : $body';
   }
 
   @override
   String alertNotificationWorkedPlace(String place, String body) {
-    return '$place, jours travaillés : $body';
+    return '$place, jours travaillés : $body';
   }
 
   @override
   String rangeWorked(String days) {
-    return 'Jours travaillés : $days';
+    return 'Jours travaillés : $days';
   }
 
   @override
@@ -1255,7 +1255,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordHeadingPlace(String place) {
-    return 'Fiche de présence : $place';
+    return 'Fiche de présence : $place';
   }
 
   @override
@@ -1263,22 +1263,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recordCountedBy(String convention) {
-    return 'Compté selon : $convention';
+    return 'Compté selon : $convention';
   }
 
   @override
   String recordAssumedLine(String year, String last) {
-    return 'Présumés au domicile, non enregistrés : $year cette année civile, $last au cours des 365 derniers jours';
+    return 'Présumés au domicile, non enregistrés : $year cette année civile, $last au cours des 365 derniers jours';
   }
 
   @override
   String recordPlannedLine(String year, String days) {
-    return 'Planifiés pour le reste de $year : $days';
+    return 'Planifiés pour le reste de $year : $days';
   }
 
   @override
   String recordWorkedLine(String year, String last) {
-    return 'Jours travaillés : $year cette année civile, $last au cours des 365 derniers jours';
+    return 'Jours travaillés : $year cette année civile, $last au cours des 365 derniers jours';
   }
 
   @override
@@ -1300,19 +1300,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportIncludeWorkHelper =>
-      'Désactivé à chaque ouverture de cet écran : ce que l\'on fait dans un pays peut compter pour le droit d\'y être.';
+      'Désactivé à chaque ouverture de cet écran : ce que l\'on fait dans un pays peut compter pour le droit d\'y être.';
 
   @override
   String get exportPreviewHeading => 'Cet export contient';
 
   @override
   String exportPreviewPlaces(String places) {
-    return 'Lieux : $places';
+    return 'Lieux : $places';
   }
 
   @override
   String exportPreviewDates(String from, String to) {
-    return 'Dates : du $from au $to';
+    return 'Dates : du $from au $to';
   }
 
   @override
@@ -1376,14 +1376,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get exportPreviewWorkYes => 'Jours travaillés : inclus';
+  String get exportPreviewWorkYes => 'Jours travaillés : inclus';
 
   @override
-  String get exportPreviewWorkNo => 'Jours travaillés : non inclus';
+  String get exportPreviewWorkNo => 'Jours travaillés : non inclus';
 
   @override
   String get exportPreviewHome =>
-      'Jours présumés au domicile : inclus, affichés à part';
+      'Jours présumés au domicile : inclus, affichés à part';
 
   @override
   String get exportFormatsHeading => 'Partager ou imprimer';
@@ -1396,12 +1396,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceHowBody(String appName) {
-    return 'Chaque séjour a lieu dans un seul lieu : un pays, avec une province, un territoire ou un État si vous le souhaitez. Par défaut, une date compte dans un lieu si vous y étiez à un moment quelconque ; un jour de passage de frontière compte donc dans les deux lieux. Vous pouvez plutôt choisir la fin de la journée pour n\'importe quel lieu. Les jours sans séjour apparaissent comme non enregistrés, ou comme présumés au domicile si vous avez défini un domicile. $appName n\'applique aucune exclusion (transit, navette, soins médicaux ni aucune autre) : elles dépendent de circonstances que l\'application ne connaît pas.';
+    return 'Chaque séjour a lieu dans un seul lieu : un pays, avec une province, un territoire ou un État si vous le souhaitez. Par défaut, une date compte dans un lieu si vous y étiez à un moment quelconque ; un jour de passage de frontière compte donc dans les deux lieux. Vous pouvez plutôt choisir la fin de la journée pour n\'importe quel lieu. Les jours sans séjour apparaissent comme non enregistrés, ou comme présumés au domicile si vous avez défini un domicile. $appName n\'applique aucune exclusion (transit, navette, soins médicaux ni aucune autre) : elles dépendent de circonstances que l\'application ne connaît pas.';
   }
 
   @override
   String referenceSptExclusions(String appName) {
-    return 'Le critère publié exclut certains jours, par exemple pour certains navetteurs réguliers venant du Canada ou du Mexique. $appName n\'applique pas ces exclusions : le chiffre compte chaque jour enregistré.';
+    return 'Le critère publié exclut certains jours, par exemple pour certains navetteurs réguliers venant du Canada ou du Mexique. $appName n\'applique pas ces exclusions : le chiffre compte chaque jour enregistré.';
   }
 
   @override
@@ -1409,7 +1409,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get referenceTerritoriesBody =>
-      'Porto Rico, les Îles Vierges des États-Unis, Guam, les Samoa américaines et les Îles Mariannes du Nord sont enregistrés comme des lieux distincts. Ils ne font pas partie du total des États-Unis : le critère de présence substantielle ne les inclut pas.';
+      'Porto Rico, les Îles Vierges des États-Unis, Guam, les Samoa américaines et les Îles Mariannes du Nord sont enregistrés comme des lieux distincts. Ils ne font pas partie du total des États-Unis : le critère de présence substantielle ne les inclut pas.';
 
   @override
   String get referenceCanadaTaxTitle => 'Résidence réputée au Canada';
@@ -1423,7 +1423,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceMexicoBody(String appName) {
-    return 'Les règles qui visent les visiteurs, les travailleurs et les résidents au Mexique sont fixées par les autorités mexicaines. $appName peut compter les jours par État si vous les notez ; vérifiez les règles en vigueur qui s\'appliquent à vous.';
+    return 'Les règles qui visent les visiteurs, les travailleurs et les résidents au Mexique sont fixées par les autorités mexicaines. $appName peut compter les jours par État si vous les notez ; vérifiez les règles en vigueur qui s\'appliquent à vous.';
   }
 
   @override
@@ -1436,20 +1436,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String referenceSource(String source, String date) {
-    return 'Source : $source. Vérifiée le $date.';
+    return 'Source : $source. Vérifiée le $date.';
   }
 
   @override
   String get referenceSourceIrs =>
-      'IRS, « Substantial Presence Test » (en anglais)';
+      'IRS, « Substantial Presence Test » (en anglais)';
 
   @override
   String get referenceSourceCra =>
-      'Agence du revenu du Canada, « Résidents réputés du Canada »';
+      'Agence du revenu du Canada, « Résidents réputés du Canada »';
 
   @override
   String get referenceSourceTravel =>
-      'Gouvernement du Canada, « Conseils aux voyageurs : Saint-Pierre-et-Miquelon »';
+      'Gouvernement du Canada, « Conseils aux voyageurs : Saint-Pierre-et-Miquelon »';
 
   @override
   String get referenceGeneralTitle => 'Tous les lieux';
@@ -1501,7 +1501,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String lockSettingHelper(String appName) {
-    return 'Demande le déverrouillage du téléphone à chaque ouverture de $appName. C\'est le téléphone qui vérifie ; rien n\'en sort.';
+    return 'Demande le déverrouillage du téléphone à chaque ouverture de $appName. C\'est le téléphone qui vérifie ; rien n\'en sort.';
   }
 
   @override

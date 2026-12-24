@@ -63,6 +63,17 @@ void main() {
     expect(english['translationDraftNote'], isEmpty);
   });
 
+  // EN: French puts a space before ; : ! ? and inside « ». An ordinary space there can
+  //     start a line with the lone sign, so it must be a no-break space (U+00A0).
+  // FR: Le français met une espace avant ; : ! ? et dans les « ». Une espace ordinaire
+  //     peut y faire commencer une ligne par le signe seul ; il faut donc une espace
+  //     insécable (U+00A0).
+  test('French punctuation never starts a line', () {
+    _texts('fr').forEach((key, text) {
+      expect(text, isNot(matches(RegExp('( [;:!?»])|(« )'))), reason: key);
+    });
+  });
+
   test('the iOS prompts exist in every language', () {
     for (final locale in AppLocalizations.supportedLocales) {
       final file =

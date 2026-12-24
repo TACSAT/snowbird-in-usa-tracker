@@ -440,7 +440,9 @@ what is still missing.
 - [ ] 10,000 stays: table and exports stay responsive on an old phone.
       _`test/logic/presence_ledger_test.dart`: "10,000 stays build a three-year ledger quickly"
       (desktop). Open: the table and exports on an old phone; the app still caps stays at 2,000
-      (`InputLimits.maxTrips`) until that measurement (decision 8)._
+      (`InputLimits.maxTrips`) until that measurement (decision 8). 2026-12-24, emulator only:
+      all fast except the PDF, 39 to 44 s at 10,000 against 1.7 s at 2,000, so 10,000 is not
+      ready (`DEVICE-PASS.md`). Measure an old phone with `tools/speed_pass.sh`._
 
 ## 19. Facts checked and to check
 

@@ -1,4 +1,50 @@
-# Device pass, Step 7 (simulators)
+# Device passes (simulators)
+
+## Three-language pass, 2026-12-24
+
+| | |
+|---|---|
+| **Build** | branch `phase-2-testing`, from `main` `60cde6a` |
+| **Devices** | iPhone 17e simulator (iOS 27.2), `pixel_test` emulator (Android 16) |
+| **How** | `tools/device_pass.sh`, `tools/lock_pass.sh`, `tools/speed_pass.sh` |
+
+| Check | iOS | Android |
+|---|---|---|
+| Every screen in EN, FR and ES, then again at the largest app text, dark, high contrast (92 captures each) | Pass; ES and FR reviewed | Pass; key screens reviewed |
+| PDF, page image and text of all places and US-only, in EN, FR and ES | Pass, reviewed | Pass |
+| Old schema 2 trips load; one-time note shown | Pass | Pass |
+| Real Face ID check | Pass | Not tried |
+
+**Found and fixed**
+
+- The record shared as an image had a transparent page on iOS, so its black text vanished in any
+  app that shows pictures on black. The page is now painted white, and the pass checks it.
+- At the largest text, French and Spanish words crossed the round ends of the two-choice buttons
+  (Add alert). They now have small corners.
+- "Ajouter une visite d'un jour" touched the screen edge. Now "Ajouter une visite"; the Spanish
+  is shorter too.
+- French lines could start with a lone ";" or ":". Those spaces are now no-break spaces (59
+  texts), and `translation_test.dart` checks it.
+
+**Speed, Android emulator on a fast Mac, profile mode (not an old phone)**
+
+| | 2,000 stays | 10,000 stays |
+|---|---|---|
+| Load, table, first screen | under 0.2 s each | under 0.2 s each |
+| Slowest frame while scrolling | 32 ms (1 late of 281) | 11 ms (0 late of 281) |
+| Text and both CSV files | under 0.1 s each | about 0.1 s each |
+| PDF | 1.7 s | 39 to 44 s |
+
+The PDF grows much faster than the number of stays, so 10,000 is not ready. Keep the limit at
+2,000 unless the PDF is reworked. An old phone still has to be measured, at 2,000 too.
+
+**Noted, not changed**
+
+- Both app icons are still Flutter's default, and the About screen shows a snowflake from the
+  old name (icon work, `RELEASING.md`).
+- At the largest text on iOS some titles are cut short ("Explorer les jours et ...").
+
+# Step 7 pass, 2026-11-27
 
 | | |
 |---|---|
