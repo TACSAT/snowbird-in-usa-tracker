@@ -78,12 +78,12 @@ The exact wording of the last three was not confirmed; read them in Play Console
 Google asks for a privacy contact, how data is protected, and how long it is kept. `PRIVACY.md`
 and the teagarden.net page now say all three, in English, French and Spanish (added 2026-12-24;
 the contact is the teagarden.net contact page). Still to do: a fluent review of the French and
-Spanish, and the effective date, then remove the draft notes.
+Spanish, and, on the day of the first tester release, the actual date (see `RELEASING.md`).
 
 ## Owner decisions
 
-Made on 2026-12-24: no non-exempt encryption; target audience 18 and over. Still open: the
-policy's effective date.
+Made on 2026-12-24: no non-exempt encryption; target audience 18 and over; the privacy policy
+takes effect on the day the first test version is released to testers.
 
 ## Sources (read 2026-12-24)
 

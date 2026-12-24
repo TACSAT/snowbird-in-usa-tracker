@@ -1,6 +1,7 @@
 # SENALOVIRA privacy policy
 
-> **DRAFT.** Review before publishing. Effective date: _to be set_.
+> **DRAFT.** Review before publishing. Effective date: the day the first test version is
+> released to testers.
 
 Created and maintained by teagarden.net
 
@@ -52,7 +53,8 @@ backed up, exported or shared.**
 
 # Politique de confidentialité de SENALOVIRA
 
-> **ÉBAUCHE.** À réviser avant publication. Date d'entrée en vigueur : _à déterminer_.
+> **ÉBAUCHE.** À réviser avant publication. Date d'entrée en vigueur : le jour où la première
+> version d'essai est remise aux testeurs.
 
 Créé et maintenu par teagarden.net
 
@@ -108,7 +110,8 @@ décidez s'ils sont sauvegardés, exportés ou partagés.**
 # Política de privacidad de SENALOVIRA
 
 > **BORRADOR.** Una persona que domine el español debe revisarla. Mientras tanto, si hay alguna
-> diferencia, se aplica la versión en inglés. Fecha de entrada en vigor: _por definir_.
+> diferencia, se aplica la versión en inglés. Fecha de entrada en vigor: el día en que la
+> primera versión de prueba se entregue a los probadores.
 
 Creada y mantenida por teagarden.net
 

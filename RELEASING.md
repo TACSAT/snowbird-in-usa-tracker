@@ -18,7 +18,9 @@ Created and maintained by teagarden.net
       `languageSpanish` to "Español" and empty `translationDraftNote`. Testers may see the
       draft; the public release may not go out with it.
 - [ ] Review `PRIVACY.md`, then publish it at a public URL for both store listings.
-      It has the privacy contact Google requires; it still needs its effective date.
+      It has the privacy contact Google requires.
+- [ ] **On the day of the first tester release:** replace the effective date in `PRIVACY.md`
+      (en, fr, es) with that day's date, and show the same date on the teagarden.net privacy page.
 - [ ] Check and submit the store forms: draft answers in `store/privacy-forms.md`.
 - [ ] Store pictures: `store/screenshots/` (not in git; `tools/store_shots.py` makes them again).
       Build with `--target=integration_test/store_shots_test.dart` (`flutter build ios --simulator
