@@ -18,7 +18,7 @@ Created and maintained by teagarden.net
       `languageSpanish` to "Español" and empty `translationDraftNote`. Testers may see the
       draft; the public release may not go out with it.
 - [ ] Review `PRIVACY.md`, then publish it at a public URL for both store listings.
-      Google also wants a privacy contact in it: wording in `store/privacy-forms.md`.
+      It has the privacy contact Google requires; it still needs its effective date.
 - [ ] Check and submit the store forms: draft answers in `store/privacy-forms.md`.
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.

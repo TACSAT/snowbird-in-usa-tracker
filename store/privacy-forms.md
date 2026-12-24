@@ -69,39 +69,18 @@ expects. Internal testing does not need this form; closed testing does.
 
 The exact wording of the last three was not confirmed; read them in Play Console.
 
-## Fix before closed testing: the privacy policy
+## Before closed testing: the privacy policy
 
-Google asks for a privacy contact, how data is protected, and how long it is kept. Neither
-`PRIVACY.md` nor the live page gives a contact, and `PRIVACY.md` is still marked as a draft with
-no date. Proposed additions, in every language (French and Spanish need review):
-
-> - **Protection:** your records are kept in the app's private storage on your phone, protected
->   by the phone's own security. You can also lock the app.
-> - **How long:** your records stay until you delete them. We hold none, so we have nothing to
->   keep or delete.
-> - **Questions about privacy:** write to teagarden.net through https://teagarden.net/contact.
->   Please do not include travel dates or passport numbers.
-
-> - **Protection :** vos données sont gardées dans l'espace privé de l'appli sur votre téléphone,
->   protégé par la sécurité du téléphone. Vous pouvez aussi verrouiller l'appli.
-> - **Durée :** vos données restent jusqu'à ce que vous les supprimiez. Nous n'en détenons
->   aucune ; nous n'avons donc rien à conserver ni à supprimer.
-> - **Questions sur la confidentialité :** écrivez à teagarden.net à
->   https://teagarden.net/contact. N'indiquez ni dates de voyage ni numéro de passeport.
-
-> - **Protección:** sus registros se guardan en el espacio privado de la app en su teléfono,
->   protegido por la seguridad del propio teléfono. También puede bloquear la app.
-> - **Por cuánto tiempo:** sus registros se quedan hasta que usted los borre. Nosotros no tenemos
->   ninguno, así que no hay nada que conservar ni borrar.
-> - **Preguntas sobre privacidad:** escriba a teagarden.net en https://teagarden.net/contact.
->   No incluya fechas de viaje ni números de pasaporte.
+Google asks for a privacy contact, how data is protected, and how long it is kept. `PRIVACY.md`
+and the teagarden.net page now say all three, in English, French and Spanish (added 2026-12-24;
+the contact is the teagarden.net contact page). Still to do: a fluent review of the French and
+Spanish, and the effective date, then remove the draft notes.
 
 ## Owner decisions
 
-1. Use the teagarden.net contact form as the privacy contact?
-2. Approve "no non-exempt encryption"?
-3. Target audience 18 and over?
-4. The policy's effective date.
+1. Approve "no non-exempt encryption"?
+2. Target audience 18 and over?
+3. The policy's effective date.
 
 ## Sources (read 2026-12-24)
 
