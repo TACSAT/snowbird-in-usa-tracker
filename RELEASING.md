@@ -21,6 +21,8 @@ Created and maintained by teagarden.net
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.
 - [ ] Store screenshots, led by the Presence Record by place.
+- [ ] Review the store texts in `store/listing/` (en, fr, es). The French and Spanish need a
+      fluent person, like the app.
 - [ ] Store descriptions, README, `PRIVACY.md`, the in-app text and the teagarden.net pages
       all describe the same app: days by place, optional days worked, and a personal record
       kept by the user (not verified evidence or an official document).
