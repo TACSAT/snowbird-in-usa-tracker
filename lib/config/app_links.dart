@@ -5,6 +5,9 @@
 //     must keep working if the name changes. Only the language is passed, so the page
 //     opens in the language of the app; never a version, a device or any user data.
 //
+//     No page about contributions: outside the United States, Apple does not clearly allow
+//     a link to another way to pay (guideline 3.1.1(a), read 2026-12-24). See PLAN.md.
+//
 //     ⚠ These pages must exist before release: run tools/check_links.sh.
 //
 // FR: Pages web ouvertes par l'écran À propos (FR-16), dans le navigateur de l'OS via
@@ -16,11 +19,15 @@
 //     transmise, pour que la page s'ouvre dans celle de l'appli ; jamais une version, un
 //     appareil ou une donnée de l'utilisateur.
 //
+//     Aucune page sur les contributions : hors des États-Unis, Apple n'autorise pas
+//     clairement un lien vers un autre moyen de paiement (règle 3.1.1(a), lue le
+//     2026-12-24). Voir PLAN.md.
+//
 //     ⚠ Ces pages doivent exister avant la publication : lancer tools/check_links.sh.
 
 import 'package:snowbird_in_usa_tracker/config/app_identity.dart';
 
-enum AppPage { report, request, status, roadmap, contribute, privacy }
+enum AppPage { report, request, status, roadmap, privacy }
 
 abstract final class AppLinks {
   static Uri page(AppPage page, String languageCode) => Uri.https(

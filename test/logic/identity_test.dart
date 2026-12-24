@@ -116,6 +116,27 @@ void main() {
     );
   });
 
+  test('the app never asks for a contribution', () {
+    // EN: Owner decision, 2026-12-24: outside the United States, Apple does not
+    //     clearly allow a link to another way to pay. Read both stores' rules
+    //     again before removing this test (PLAN.md, Donations).
+    // FR: Décision du propriétaire, 2026-12-24 : hors des États-Unis, Apple
+    //     n'autorise pas clairement un lien vers un autre moyen de paiement.
+    //     Relire les règles des deux magasins avant de retirer ce test
+    //     (PLAN.md, Donations).
+    for (final lang in ['en', 'fr', 'es']) {
+      final words = File('lib/l10n/app_$lang.arb').readAsStringSync();
+      expect(
+        words.toLowerCase(),
+        isNot(matches(RegExp('contribu|donat|donaci|faire un don'))),
+        reason: lang,
+      );
+    }
+    for (final page in AppPage.values) {
+      expect(page.name, isNot(contains('contribut')));
+    }
+  });
+
   test('the link checker covers exactly the pages the app opens', () {
     final script = File('tools/check_links.sh').readAsStringSync();
     for (final page in AppPage.values) {
