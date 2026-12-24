@@ -11,7 +11,7 @@ Created and maintained by teagarden.net
       `net.teagarden.senalovira`, contains the name and is permanent from then on.
 - [x] Contribution link: checked against both stores' rules on 2026-12-24 and removed from the
       app (see PLAN.md, Donations).
-- [x] App icon for iOS and Android: `tools/make_icons.py` draws every size, and
+- [x] App icon for iOS and Android: `tools/make_icons.py` draws every size, the iPhone launch image and
       `store/play-icon-512.png` for the Google Play listing.
 - [ ] Review the French wording.
 - [ ] Review the Spanish wording (a fluent person, LNG-2), then remove the draft markers: set
