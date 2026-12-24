@@ -53,9 +53,11 @@ the app never judges, but it computes any published formula the user could do by
   screen, LICENSE, exports and store listings; no personal name.
 - **The app name is provisional: `SENALOVIRA`.** It lives in `lib/config/app_identity.dart`
   and the two native labels, never in ARB text (use `{appName}`). Storage keys, bundle IDs,
-  package and repository names keep `snowbird` and must not follow the name. The one
-  exception is the local folder, renamed `SENALOVIRA` on 2026-11-28 (owner decision): only
-  the working copy's path changed, and the build symlink target keeps `snowbird`.
+  package and repository names keep `snowbird` and must not follow the name. The
+  exceptions are paths (owner decisions): the local folder, renamed `SENALOVIRA` on
+  2026-11-28, and the Android source folder `kotlin/ca/veidimadur/senalovira/`, renamed on
+  2026-12-24. The Kotlin `package` line, `namespace` and `applicationId` inside still say
+  `snowbird_in_usa_tracker` on purpose, and the build symlink target keeps `snowbird`.
 - **Links never name the app** (`teagarden.net/apps/days/...`): installed apps cannot
   change them. Site requirements live in the workspace repo,
   `Projects/Web-Sites/teagarden.net/REQUIREMENTS-app-hub.md`.
