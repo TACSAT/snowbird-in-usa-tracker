@@ -38,8 +38,15 @@ backed up, exported or shared.**
 - **Deleting your data:** delete stays, visits and alerts in the app, or uninstall it to remove
   everything from the device. Copies may remain in your phone backups and in anything you
   shared.
+- **Protection:** your records are kept in the app's private storage on your phone,
+  protected by the phone's own security. You can also lock the app.
+- **How long:** your records stay until you delete them. We hold none, so we have nothing to
+  keep or delete.
 - **Children:** the app collects no information from anyone, including children.
 - **Changes:** updates to this policy are published in the app's public source repository.
+- **Questions about privacy:** write to teagarden.net through the [contact
+  page](https://teagarden.net/contact). Please do not include travel dates or passport
+  numbers.
 
 ---
 
@@ -85,6 +92,68 @@ décidez s'ils sont sauvegardés, exportés ou partagés.**
 - **Supprimer vos données :** supprimez séjours, visites et alertes dans l'appli, ou désinstallez-la
   pour tout retirer de l'appareil. Des copies peuvent subsister dans les sauvegardes de
   votre téléphone et dans ce que vous avez partagé.
+- **Protection :** vos données sont gardées dans l'espace privé de l'appli sur votre
+  téléphone, protégé par la sécurité du téléphone. Vous pouvez aussi verrouiller l'appli.
+- **Durée :** vos données restent jusqu'à ce que vous les supprimiez. Nous n'en détenons
+  aucune ; nous n'avons donc rien à conserver ni à supprimer.
 - **Enfants :** l'appli ne recueille aucun renseignement de personne, y compris des enfants.
 - **Modifications :** les mises à jour de cette politique sont publiées dans le dépôt public
   du code source de l'appli.
+- **Questions sur la confidentialité :** écrivez à teagarden.net par la [page de
+  contact](https://teagarden.net/contact). N'indiquez ni dates de voyage ni numéro de
+  passeport.
+
+---
+
+# Política de privacidad de SENALOVIRA
+
+> **BORRADOR.** Una persona que domine el español debe revisarla. Mientras tanto, si hay alguna
+> diferencia, se aplica la versión en inglés. Fecha de entrada en vigor: _por definir_.
+
+Creada y mantenida por teagarden.net
+
+**Sus registros se guardan en su dispositivo. La app no los envía a teagarden.net ni a
+ningún servicio operado por el desarrollador, y no recopila nada. Usted decide si sus
+registros se incluyen en una copia de seguridad, se exportan o se comparten.**
+
+- **Lo que guarda la app:** sus estancias y los lugares que registra para ellas (países,
+  provincias, territorios o estados), las visitas de un día, los detalles y notas que
+  agrega, su casa y los días trabajados si los activa, sus alertas y su configuración. Un
+  historial de viajes por varios países dice mucho de una persona; por eso todo se queda en
+  el dispositivo. Si no se pueden leer los datos guardados, también se conserva una copia en
+  el dispositivo para que no se pierda nada.
+- **Lo que recibimos:** nada. No hay cuenta, publicidad, análisis de uso, rastreo ni
+  informes de fallos. En Android, la app no solicita el permiso de internet.
+- **La copia de seguridad de su teléfono:** si está activada, Apple o Google incluye en ella
+  los datos de la app según sus propias condiciones. El desarrollador no tiene acceso a
+  ella.
+- **Lo que usted comparte:** cuando exporta, comparte o imprime un registro, usted elige
+  quién lo recibe y qué abarca: todos los lugares o un solo país. Antes de compartir, la app
+  muestra lo que contendrá el archivo. Los días trabajados no se incluyen, a menos que usted
+  los agregue a esa exportación. La app borra su copia temporal del archivo en cuanto se
+  termina o se cancela el envío. En Android, el paso de compartir del sistema puede
+  conservar su propia copia hasta la próxima vez que comparta.
+- **Notificaciones:** se crean en el dispositivo, solo para las alertas que usted configura.
+  El nombre de una alerta y el lugar que vigila pueden aparecer en su pantalla de bloqueo.
+- **Permisos:** notificaciones, si crea una alerta. En Android, también restablecer las
+  alertas después de reiniciar, y la vibración. Si activa el bloqueo de la app, se usa la
+  verificación de rostro, huella o código del propio teléfono: el teléfono la hace y solo le
+  dice a la app si fue correcta; ningún dato biométrico llega a la app. La app no usa su
+  ubicación: usted elige cada lugar.
+- **Enlaces:** los botones de la pantalla “Acerca de” abren teagarden.net, o el código
+  fuente en GitHub, en su navegador, y solo cuando usted los toca. La app transmite el
+  idioma que está usando y nada más. Lo que envíe o pague en esos sitios se rige por sus
+  propias políticas de privacidad.
+- **Cómo borrar sus datos:** elimine las estancias, visitas y alertas en la app, o
+  desinstálela para quitar todo del dispositivo. Pueden quedar copias en las copias de
+  seguridad de su teléfono y en lo que haya compartido.
+- **Protección:** sus registros se guardan en el espacio privado de la app en su teléfono,
+  protegido por la seguridad del propio teléfono. También puede bloquear la app.
+- **Por cuánto tiempo:** sus registros se quedan hasta que usted los borre. Nosotros no
+  tenemos ninguno, así que no hay nada que conservar ni borrar.
+- **Menores:** la app no recopila información de nadie, tampoco de menores.
+- **Cambios:** las actualizaciones de esta política se publican en el repositorio público
+  del código fuente de la app.
+- **Preguntas sobre privacidad:** escriba a teagarden.net desde la [página de
+  contacto](https://teagarden.net/contact). No incluya fechas de viaje ni números de
+  pasaporte.

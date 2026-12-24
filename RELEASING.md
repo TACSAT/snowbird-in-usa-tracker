@@ -18,9 +18,13 @@ Created and maintained by teagarden.net
       `languageSpanish` to "Español" and empty `translationDraftNote`. Testers may see the
       draft; the public release may not go out with it.
 - [ ] Review `PRIVACY.md`, then publish it at a public URL for both store listings.
+      It has the privacy contact Google requires; it still needs its effective date.
+- [ ] Check and submit the store forms: draft answers in `store/privacy-forms.md`.
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.
 - [ ] Store screenshots, led by the Presence Record by place.
+- [ ] Review the store texts in `store/listing/` (en, fr, es). The French and Spanish need a
+      fluent person, like the app.
 - [ ] Store descriptions, README, `PRIVACY.md`, the in-app text and the teagarden.net pages
       all describe the same app: days by place, optional days worked, and a personal record
       kept by the user (not verified evidence or an official document).
