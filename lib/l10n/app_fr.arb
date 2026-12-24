@@ -570,10 +570,8 @@
 
   "aboutRoadmap": "Ce qui est prévu",
 
-  "aboutContribute": "Faire une contribution volontaire",
-
-  "aboutContributeNote": "Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent {maker}, ou GitHub pour le code source, dans votre navigateur.",
-  "@aboutContributeNote": {
+  "aboutLinksNote": "Toutes les fonctionnalités sont gratuites. Ces boutons ouvrent {maker}, ou GitHub pour le code source, dans votre navigateur.",
+  "@aboutLinksNote": {
     "placeholders": {
       "maker": { "type": "String" }
     }

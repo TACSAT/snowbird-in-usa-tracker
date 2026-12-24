@@ -234,11 +234,11 @@ invariants (published arithmetic, never verdicts) and the bilingual code-style r
   people commonly track (the IRS SPT/183 test, provincial health-coverage clocks, etc.),
   framed as "these are rules people track — ask your professional," so the user is not
   typing a number into a blank box from memory. It informs; it never prescribes or judges.
-- **FR-16 — Feedback, bug reports & donations as external links.** In-app buttons open
+- **FR-16 — Feedback and bug reports as external links.** In-app buttons open
   pages on teagarden.net in the browser: report a problem, request a feature, track both,
-  see what is planned, contribute voluntarily, privacy policy. Nothing is sent by the app,
-  no in-app purchase, nothing gated behind contributing. _(Revised 2026-11-25; replaces the
-  Tally / PayPal / Ko-fi options discussed below.)_
+  see what is planned, privacy policy. Nothing is sent by the app, no in-app purchase.
+  _(Revised 2026-11-25; replaces the Tally / PayPal / Ko-fi options discussed below. The
+  contribution button was removed on 2026-12-24: see "Donations" below.)_
 - **FR-17 — English, French and Spanish throughout.** Every user-facing string is localised via
   the l10n pipeline; no hard-coded strings in widgets. ✅ _(Spanish added 2026-12-24 as a draft,
   marked as one in the app until a fluent person has reviewed it.)_
@@ -351,7 +351,12 @@ rules and avoids the store 30% cut.
 **Donations** — a "Support the developer" button that opens an external browser link:
 - _Recommended:_ **PayPal.me** (most familiar to the snowbird demographic) and/or
   **Ko-fi** / **Buy Me a Coffee** (simple, low fees, one-time or recurring).
-- **Store rules are not settled (checked 2026-11-25).** Apple has rejected free apps for an
+- **Decided 2026-12-24: the app ships without a contribution button, on iOS and Android.**
+  Apple's guideline 3.1.1(a) bars links to other ways to pay outside the United States and
+  has no clear exception for a gift to the developer; Google's exemption for tips to a
+  "creator" does not say it covers an app's developer. The teagarden.net page stays. Read the
+  current rules again before bringing the button back.
+- **Store rules were not settled (checked 2026-11-25).** Apple has rejected free apps for an
   optional external "tip" link, including for the US storefront; Google exempts tax-exempt
   donations, which a contribution to a developer is not. Check both current policies before
   submission, and be ready to ship without the in-app button. Never gate a feature behind a

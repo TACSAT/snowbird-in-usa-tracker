@@ -1210,17 +1210,11 @@ abstract class AppLocalizations {
   /// **'What is planned'**
   String get aboutRoadmap;
 
-  /// No description provided for @aboutContribute.
+  /// No description provided for @aboutLinksNote.
   ///
   /// In en, this message translates to:
-  /// **'Make a voluntary contribution'**
-  String get aboutContribute;
-
-  /// No description provided for @aboutContributeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Contributions are optional and unlock nothing: every feature is free. These buttons open {maker}, or GitHub for the source code, in your browser.'**
-  String aboutContributeNote(String maker);
+  /// **'Every feature is free. These buttons open {maker}, or GitHub for the source code, in your browser.'**
+  String aboutLinksNote(String maker);
 
   /// No description provided for @aboutPrivacyPolicy.
   ///

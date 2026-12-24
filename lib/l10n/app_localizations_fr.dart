@@ -695,11 +695,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutRoadmap => 'Ce qui est prévu';
 
   @override
-  String get aboutContribute => 'Faire une contribution volontaire';
-
-  @override
-  String aboutContributeNote(String maker) {
-    return 'Les contributions sont facultatives et ne débloquent rien : toutes les fonctionnalités sont gratuites. Ces boutons ouvrent $maker, ou GitHub pour le code source, dans votre navigateur.';
+  String aboutLinksNote(String maker) {
+    return 'Toutes les fonctionnalités sont gratuites. Ces boutons ouvrent $maker, ou GitHub pour le code source, dans votre navigateur.';
   }
 
   @override

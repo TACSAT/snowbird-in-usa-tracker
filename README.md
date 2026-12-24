@@ -41,12 +41,12 @@ no tracking, and no location detection: you enter your stays yourself.
 [Flutter](https://flutter.dev) — one codebase for both iOS and Android. The app is
 fully on-device and uses local storage only.
 
-## Feedback, bugs, and donations
+## Feedback and bugs
 
-- **Problems, requests, status, plans and voluntary contributions** are handled at
+- **Problems, requests, status and plans** are handled at
   [teagarden.net](https://teagarden.net), from the app's About screen. Those pages are
   being prepared; until they open, use this repository's Issues tab.
-- Every feature is free. Contributions are optional and unlock nothing.
+- Every feature is free.
 
 ## Contributing
 
@@ -117,13 +117,12 @@ aucune détection de position : vous saisissez vous-même vos séjours.
 [Flutter](https://flutter.dev) — un seul code source pour iOS et Android. L'application
 fonctionne entièrement sur l'appareil et n'utilise que le stockage local.
 
-## Commentaires, bogues et dons
+## Commentaires et bogues
 
-- **Problèmes, demandes, suivi, projets et contributions volontaires** sont traités sur
+- **Problèmes, demandes, suivi et projets** sont traités sur
   [teagarden.net](https://teagarden.net), depuis l'écran « À propos » de l'appli. Ces pages
   sont en préparation; d'ici là, utilisez l'onglet Issues de ce dépôt.
-- Toutes les fonctionnalités sont gratuites. Les contributions sont facultatives et ne
-  débloquent rien.
+- Toutes les fonctionnalités sont gratuites.
 
 ## Auteur
 

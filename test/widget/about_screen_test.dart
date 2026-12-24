@@ -67,7 +67,6 @@ void main() {
         (s.aboutRequest, AppPage.request),
         (s.aboutStatus, AppPage.status),
         (s.aboutRoadmap, AppPage.roadmap),
-        (s.aboutContribute, AppPage.contribute),
         (s.aboutPrivacyPolicy, AppPage.privacy),
       ]) {
         launcher.opened.clear();
@@ -79,7 +78,7 @@ void main() {
       await tester.tap(find.text(s.aboutSourceButton));
       await tester.pumpAndSettle();
       expect(launcher.opened, [AppLinks.sourceUrl]);
-      expect(find.text(s.aboutContributeNote('teagarden.net')), findsOneWidget);
+      expect(find.text(s.aboutLinksNote('teagarden.net')), findsOneWidget);
     });
   }
 }

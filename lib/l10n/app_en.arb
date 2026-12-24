@@ -708,10 +708,8 @@
 
   "aboutRoadmap": "What is planned",
 
-  "aboutContribute": "Make a voluntary contribution",
-
-  "aboutContributeNote": "Contributions are optional and unlock nothing: every feature is free. These buttons open {maker}, or GitHub for the source code, in your browser.",
-  "@aboutContributeNote": {
+  "aboutLinksNote": "Every feature is free. These buttons open {maker}, or GitHub for the source code, in your browser.",
+  "@aboutLinksNote": {
     "placeholders": {
       "maker": { "type": "String" }
     }

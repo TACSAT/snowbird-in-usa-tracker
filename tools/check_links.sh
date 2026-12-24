@@ -10,7 +10,6 @@ pages="
 /apps/days/request
 /apps/days/status
 /apps/days/roadmap
-/apps/days/contribute
 /apps/days/privacy
 "
 urls=("https://github.com/TACSAT/snowbird-in-usa-tracker")

@@ -113,11 +113,6 @@ class AboutScreen extends StatelessWidget {
             (Icons.fact_check_outlined, strings.aboutStatus, AppPage.status),
             (Icons.map_outlined, strings.aboutRoadmap, AppPage.roadmap),
             (
-              Icons.favorite_outline,
-              strings.aboutContribute,
-              AppPage.contribute,
-            ),
-            (
               Icons.privacy_tip_outlined,
               strings.aboutPrivacyPolicy,
               AppPage.privacy,
@@ -143,7 +138,7 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            strings.aboutContributeNote(AppIdentity.maker),
+            strings.aboutLinksNote(AppIdentity.maker),
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 24),
