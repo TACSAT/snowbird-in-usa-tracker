@@ -1,4 +1,4 @@
-package ca.veidimadur.snowbird_in_usa_tracker
+package net.teagarden.senalovira
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

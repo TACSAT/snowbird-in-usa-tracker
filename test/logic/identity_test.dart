@@ -30,6 +30,29 @@ void main() {
     }
   });
 
+  // EN: The stores know the app by this ID alone. After the first upload it can never
+  //     change: another ID is another app, without the user's records. It is therefore
+  //     written out here, not taken from the name.
+  // FR: Les magasins ne connaissent l'appli que par cet identifiant. Après le premier
+  //     envoi, il ne peut plus changer : un autre identifiant est une autre appli, sans
+  //     les données de l'utilisateur. Il est donc écrit ici en entier, sans dépendre du
+  //     nom.
+  test('the app ID is the permanent one on both platforms', () {
+    const id = 'net.teagarden.senalovira';
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    expect(gradle, contains('applicationId = "$id"'));
+    expect(gradle, contains('namespace = "$id"'));
+    final project =
+        File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync();
+    expect(
+      RegExp('PRODUCT_BUNDLE_IDENTIFIER = (.*);')
+          .allMatches(project)
+          .map((m) => m[1])
+          .toSet(),
+      {id, '$id.RunnerTests'},
+    );
+  });
+
   test('no shown text hard-codes a name or an earlier maker', () {
     for (final locale in ['en', 'fr', 'es']) {
       final arb = jsonDecode(

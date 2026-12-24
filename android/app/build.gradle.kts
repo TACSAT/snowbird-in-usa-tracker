@@ -19,7 +19,7 @@ val keyProperties = Properties().apply {
 val hasReleaseKey = keyProperties.getProperty("storeFile") != null
 
 android {
-    namespace = "ca.veidimadur.snowbird_in_usa_tracker"
+    namespace = "net.teagarden.senalovira"
     // EN: flutter_local_notifications 23 requires compiling against API 37, newer than
     //     Flutter's default. This does not change targetSdk, hence runtime behaviour.
     // FR: flutter_local_notifications 23 exige de compiler avec l'API 37, plus récente
@@ -39,7 +39,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ca.veidimadur.snowbird_in_usa_tracker"
+        applicationId = "net.teagarden.senalovira"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

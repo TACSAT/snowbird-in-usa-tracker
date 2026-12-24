@@ -37,7 +37,16 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                const Icon(Icons.ac_unit_rounded, size: 56),
+                // EN: The app's own icon (tools/make_icons.py). Decorative: the
+                //     name just below says the same to a screen reader.
+                // FR: L'icône de l'appli (tools/make_icons.py). Décorative : le nom
+                //     juste en dessous dit la même chose à un lecteur d'écran.
+                Image.asset(
+                  'assets/icon/app_icon.png',
+                  width: 72,
+                  height: 72,
+                  excludeFromSemantics: true,
+                ),
                 const SizedBox(height: 8),
                 Text(AppIdentity.name, style: theme.textTheme.headlineSmall),
                 // EN: Version + build via package_info_plus — read locally from the

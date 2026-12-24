@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EN: Made by tools/make_icons.py; do not edit by hand. The one-colour icon for Android 13 themes.
+     FR: Produit par tools/make_icons.py ; ne pas modifier à la main. L'icône d'une couleur pour les thèmes d'Android 13. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:pathData="M522.0,293.6L509.4,293.6L496.9,294.3L484.6,295.5L472.4,297.3L460.5,299.8L448.9,302.9L437.8,306.6L427.1,311.1L417.1,316.2L407.7,321.9L399.0,328.4L391.1,335.6L384.1,343.5L378.1,352.2L373.1,361.6L369.2,371.7L366.5,382.7L365.0,394.4L364.9,406.0L366.4,415.9L369.2,425.2L373.4,433.9L378.9,442.0L385.6,449.7L393.3,456.8L402.0,463.4L411.6,469.7L422.0,475.7L433.1,481.3L444.7,486.6L456.9,491.7L469.5,496.7L482.4,501.5L495.5,506.2L508.7,510.8L521.9,515.5L535.1,520.2L548.1,524.9L560.8,529.8L573.2,534.8L585.2,540.0L596.5,545.5L607.3,551.3L617.3,557.4L626.4,563.8L634.7,570.7L641.9,578.1L648.0,585.9L652.8,594.4L656.4,603.4L658.5,613.0L659.2,623.4L658.4,635.6L656.3,646.9L653.0,657.4L648.5,667.2L643.0,676.2L636.5,684.5L629.1,692.1L620.8,698.9L611.7,705.0L602.0,710.5L591.6,715.2L580.7,719.3L569.4,722.7L557.6,725.5L545.6,727.7L533.3,729.2L520.8,730.1L508.3,730.4"
+        android:strokeColor="#FFFFFF" android:strokeWidth="103.0"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M576.4,353.8a86.5,86.5 0 1,0 173.0,0a86.5,86.5 0 1,0 -173.0,0zM627.9,353.8a35.0,35.0 0 1,0 69.9,0a35.0,35.0 0 1,0 -69.9,0zM274.6,670.2a86.5,86.5 0 1,0 173.0,0a86.5,86.5 0 1,0 -173.0,0zM326.2,670.2a35.0,35.0 0 1,0 69.9,0a35.0,35.0 0 1,0 -69.9,0z"
+        android:fillColor="#FFFFFF" android:fillType="evenOdd" />
+</vector>

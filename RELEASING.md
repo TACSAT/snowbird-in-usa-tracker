@@ -7,9 +7,12 @@ Created and maintained by teagarden.net
 - [ ] teagarden.net app pages live: `tools/check_links.sh` passes.
 - [ ] Final name chosen, and checked for trademark and store conflicts. To change it, edit
       `lib/config/app_identity.dart` and the two native labels.
+      **Settle this before the first upload, even a test one:** the app ID,
+      `net.teagarden.senalovira`, contains the name and is permanent from then on.
 - [ ] Confirm with Apple's current rules that an external contribution link is allowed in
       the storefronts you ship to; hide the button on iOS if it is not.
-- [ ] Supply an app icon (1024 x 1024 px) for iOS and Android.
+- [x] App icon for iOS and Android: `tools/make_icons.py` draws every size, and
+      `store/play-icon-512.png` for the Google Play listing.
 - [ ] Review the French wording.
 - [ ] Review the Spanish wording (a fluent person, LNG-2), then remove the draft markers: set
       `languageSpanish` to "Español" and empty `translationDraftNote`. Testers may see the
