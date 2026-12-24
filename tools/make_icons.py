@@ -136,6 +136,13 @@ def main():
     for item in json.loads((ROOT / ios / "Contents.json").read_text())["images"]:
         size = round(float(item["size"].split("x")[0]) * int(item["scale"][0]))
         save(draw(size, IOS_SCALE), ios + item["filename"])
+    # EN: The iPhone launch screen: the rounded icon, 120 points wide, on the system's own
+    #     background, so it suits light and dark. Android shows the app icon by itself.
+    # FR: L'écran de lancement de l'iPhone : l'icône arrondie, large de 120 points, sur le
+    #     fond du système, donc adaptée au clair et au sombre. Android montre l'icône seul.
+    for scale, suffix in ((1, ""), (2, "@2x"), (3, "@3x")):
+        save(draw(120 * scale, IOS_SCALE, rounded=True),
+             "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage%s.png" % suffix)
     for name, size in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         save(draw(size, IOS_SCALE, rounded=True), "android/app/src/main/res/mipmap-%s/ic_launcher.png" % name)
     vector("drawable/ic_launcher_foreground.xml", 108, ANDROID_SCALE, False,
