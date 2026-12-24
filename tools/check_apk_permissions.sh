@@ -29,7 +29,7 @@ android.permission.RECEIVE_BOOT_COMPLETED
 android.permission.USE_BIOMETRIC
 android.permission.USE_FINGERPRINT
 android.permission.VIBRATE
-ca.veidimadur.snowbird_in_usa_tracker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+net.teagarden.senalovira.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 LIST
 )"
 # EN: A failing aapt2 must not look like "no permissions".

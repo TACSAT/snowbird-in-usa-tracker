@@ -101,7 +101,7 @@ void main() {
     // FR: Simuler le canal de plateforme package-info pour résoudre la ligne de version.
     PackageInfo.setMockInitialValues(
       appName: 'SnowBird',
-      packageName: 'ca.veidimadur.snowbird_in_usa_tracker',
+      packageName: 'net.teagarden.senalovira',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',

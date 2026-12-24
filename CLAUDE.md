@@ -52,12 +52,14 @@ the app never judges, but it computes any published formula the user could do by
 - **Creator and maintainer is `teagarden.net`** (since 2026-11-25) in the README, About
   screen, LICENSE, exports and store listings; no personal name.
 - **The app name is provisional: `SENALOVIRA`.** It lives in `lib/config/app_identity.dart`
-  and the two native labels, never in ARB text (use `{appName}`). Storage keys, bundle IDs,
-  package and repository names keep `snowbird` and must not follow the name. The
-  exceptions are paths (owner decisions): the local folder, renamed `SENALOVIRA` on
-  2026-11-28, and the Android source folder `kotlin/ca/veidimadur/senalovira/`, renamed on
-  2026-12-24. The Kotlin `package` line, `namespace` and `applicationId` inside still say
-  `snowbird_in_usa_tracker` on purpose, and the build symlink target keeps `snowbird`.
+  and the two native labels, never in ARB text (use `{appName}`). Storage keys, the Dart
+  package and the repository name keep `snowbird` and must not follow the name, and the build
+  symlink target keeps it too. The local folder was renamed `SENALOVIRA` on 2026-11-28.
+- **The app ID is `net.teagarden.senalovira`** on iOS and Android (owner decision,
+  2026-12-24): `applicationId`, `namespace`, the Kotlin package and folder, and the Xcode
+  bundle identifier. It becomes **permanent at the first upload** to either store: settle the
+  name first, and never change it afterwards, even if the name changes
+  (`test/logic/identity_test.dart` checks it).
 - **Links never name the app** (`teagarden.net/apps/days/...`): installed apps cannot
   change them. Site requirements live in the workspace repo,
   `Projects/Web-Sites/teagarden.net/REQUIREMENTS-app-hub.md`.
