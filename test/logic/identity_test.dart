@@ -30,6 +30,33 @@ void main() {
     }
   });
 
+  // EN: An export declaration made by the owner (store/privacy-forms.md). If the
+  //     app's own code ever uses encryption, the answer must be reviewed first.
+  // FR: Une déclaration d'exportation faite par le propriétaire
+  //     (store/privacy-forms.md). Si le code de l'appli utilise un jour du
+  //     chiffrement, il faut d'abord revoir la réponse.
+  test('the encryption declaration matches the code', () {
+    expect(
+      File('ios/Runner/Info.plist').readAsStringSync(),
+      matches(
+        RegExp(r'<key>ITSAppUsesNonExemptEncryption</key>\s*<false/>'),
+      ),
+    );
+    for (final file in Directory('lib').listSync(recursive: true)) {
+      if (file is! File || !file.path.endsWith('.dart')) continue;
+      expect(
+        file.readAsStringSync(),
+        isNot(
+          matches(
+            RegExp('package:(crypto|encrypt|cryptography|pointycastle)/'
+                '|HttpClient|SecurityContext|SecureSocket'),
+          ),
+        ),
+        reason: file.path,
+      );
+    }
+  });
+
   // EN: The stores know the app by this ID alone. After the first upload it can never
   //     change: another ID is another app, without the user's records. It is therefore
   //     written out here, not taken from the name.

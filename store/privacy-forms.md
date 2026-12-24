@@ -31,9 +31,13 @@ sends it, and a phone backup belongs to the user's own account; neither reaches 
 
 ## Apple: encryption
 
-**Proposed: no non-exempt encryption** (`ITSAppUsesNonExemptEncryption` = `false`). The app
-encrypts nothing itself; one library makes ordinary checksums. Without this key Apple asks at
-every upload. Not added yet: it is an export declaration, so the owner decides.
+**No non-exempt encryption** (`ITSAppUsesNonExemptEncryption` = `false` in `Info.plist`). Owner
+decision, 2026-12-24. With this key Apple does not ask at every upload.
+
+What it rests on: the app's code encrypts nothing and makes no network connection. Two libraries
+(`pdf`, `uuid`) make ordinary checksums. The app lock uses the phone's own check. The Flutter
+engine contains BoringSSL, a standard library for secure web connections, as every Flutter app
+does; this app never uses it. Review the answer if a feature ever encrypts or connects.
 
 ## Apple: age rating
 
@@ -61,7 +65,7 @@ expects. Internal testing does not need this form; closed testing does.
 | Ads | No ads |
 | Advertising ID | Not used |
 | App access | Everything is available without a login. The app lock is optional and off |
-| Target audience | **18 and over** (proposed: it is made for adults, and this keeps it outside the rules for children's apps) |
+| Target audience | **18 and over** (owner decision, 2026-12-24: it is made for adults, and this keeps it outside the rules for children's apps) |
 | Content rating | Utility. No to every content question; users cannot contact each other or share location through the app |
 | Health apps | No health features |
 | Financial features | None. The US Substantial Presence figure is a day count, not a financial service |
@@ -78,9 +82,8 @@ Spanish, and the effective date, then remove the draft notes.
 
 ## Owner decisions
 
-1. Approve "no non-exempt encryption"?
-2. Target audience 18 and over?
-3. The policy's effective date.
+Made on 2026-12-24: no non-exempt encryption; target audience 18 and over. Still open: the
+policy's effective date.
 
 ## Sources (read 2026-12-24)
 
