@@ -32,6 +32,9 @@ void main() {
     final service = NotificationService(locale: () => chosen);
     final (_, fr) = service.textFor(entry(leadDays: 3));
     expect(fr, contains('16 mars 2026'));
+    chosen = const Locale('es');
+    final (_, es) = service.textFor(entry(leadDays: 3));
+    expect(es, contains('16 de marzo de 2026'));
     chosen = const Locale('en');
     final (_, en) = service.textFor(entry(leadDays: 3));
     expect(en, contains('March 16, 2026'));

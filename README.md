@@ -30,6 +30,8 @@ no tracking, and no location detection: you enter your stays yourself.
   (for screen readers), image or CSV, after a preview of what it will contain. It is a
   personal record that you keep, not verified evidence or an official document.
 - Optionally lock the app with your phone's face, fingerprint or code check.
+- Use it in English or French. Spanish is a draft, marked as one, until a fluent person has
+  reviewed it.
 - Your records are stored on your device. The app does not send them to teagarden.net
   or to any service run by the developer. You choose whether they are backed up (with
   your normal iCloud or Google phone backup), exported or shared.

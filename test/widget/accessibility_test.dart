@@ -165,6 +165,19 @@ List<String> _truncated(WidgetTester tester) {
   return found;
 }
 
+// EN: Words that change with the language: the date dialog's own button, and a place name.
+// FR: Des mots qui changent avec la langue : le bouton du dialogue de date et un nom de
+//     lieu.
+Finder _dialogOk(WidgetTester tester) => find.text(
+      MaterialLocalizations.of(tester.element(find.byType(Dialog)))
+          .okButtonLabel,
+    );
+String _yukonIn(String locale, {bool withCountry = false}) {
+  final s = lookupAppLocalizations(Locale(locale));
+  final name = s.placeName('CA_YT');
+  return withCountry ? s.placeInCountry(name, s.placeName('CA')) : name;
+}
+
 void main() {
   final today = DateTime.now();
   final openTrip = Trip.create(
@@ -189,7 +202,7 @@ void main() {
     (3.1, 1.0, true),
   ];
 
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final (os, app, high) in sizes) {
       testWidgets('all screens fit: $locale os=$os app=$app high=$high',
           (tester) async {
@@ -314,7 +327,7 @@ void main() {
   // FR: La liste groupée par voyage (STY-11), et sa boîte de renommage, à
   //     chaque taille de texte dans les deux langues : les en-têtes passent à
   //     la ligne, rien n'est coupé.
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final (os, app, high) in sizes) {
       testWidgets('journeys fit: $locale os=$os app=$app high=$high',
           (tester) async {
@@ -374,7 +387,7 @@ void main() {
   // FR: Le choix d'une autre période et sa boîte de jours (TBL-11) à chaque
   //     taille de texte dans les deux langues : chaque choix atteignable, rien
   //     de coupé.
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final (os, app, high) in sizes) {
       testWidgets('period dialogs fit: $locale os=$os app=$app high=$high',
           (tester) async {
@@ -417,7 +430,7 @@ void main() {
   //     manque donc : la boîte « J'ai changé de lieu... » (STY-3) et l'écran de
   //     verrouillage (WRK-11). Les deux doivent tenir à chaque taille de texte,
   //     dans les deux langues, sans rien de coupé (section 18).
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final (os, app, high) in sizes) {
       testWidgets(
           'move dialog and lock screen fit: $locale os=$os app=$app '
@@ -449,7 +462,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(move);
         await tester.pumpAndSettle();
-        final yukon = find.text('Yukon, Canada').first;
+        final yukon = find.text(_yukonIn(locale, withCountry: true)).first;
         await tester.ensureVisible(yukon);
         await tester.pumpAndSettle();
         await tester.tap(yukon);
@@ -495,7 +508,7 @@ void main() {
   //     ligne de domicile, un lieu en fin de journée, le critère de présence
   //     substantielle, les notes) doit tenir sur un petit téléphone au plus
   //     grand texte, dans les deux langues, sans rien de coupé (ACC-1, TBL-10).
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final high in [false, true]) {
       testWidgets('the full table fits: $locale high=$high', (tester) async {
         final a = await _start(
@@ -561,7 +574,7 @@ void main() {
           yukon.copyWith(work: WorkPlan(weekdays: const {1, 2, 3, 4, 5})),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Yukon'), findsOneWidget);
+        expect(find.text(_yukonIn(locale)), findsOneWidget);
         // EN: Both periods really are drawn: the range on Canada, its regions
         //     and "region not recorded" (several), 12 months on the US (its
         //     presence line and, with work on, its worked line).
@@ -570,11 +583,19 @@ void main() {
         //     les États-Unis (sa ligne de présence et, avec le travail activé,
         //     sa ligne de jours travaillés).
         expect(
-          find.textContaining(locale == 'en' ? '12 months to ' : '12 mois '),
+          find.textContaining(
+            {
+              'en': '12 months to ',
+              'fr': '12 mois ',
+              'es': '12 meses ',
+            }[locale]!,
+          ),
           findsNWidgets(2),
         );
         expect(
-          find.textContaining(locale == 'en' ? ' to ' : 'Du '),
+          find.textContaining(
+            {'en': ' to ', 'fr': 'Du ', 'es': 'Del '}[locale]!,
+          ),
           findsAtLeastNWidgets(3),
         );
         expect(_truncated(tester), isEmpty);
@@ -616,9 +637,7 @@ void main() {
         );
         await tester.ensureVisible(
           find.text(
-            locale == 'en'
-                ? 'Correct single days'
-                : 'Corriger des jours isolés',
+            lookupAppLocalizations(Locale(locale)).workCorrectDays,
           ),
         );
         await tester.pumpAndSettle();
@@ -774,16 +793,15 @@ void main() {
     expect(a.alerts.alertCount, 0);
   });
 
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     testWidgets('filled what-if fits at the largest text: $locale',
         (tester) async {
       final a = await _start(tester, os: 3.1, locale: locale);
       await a.trips.addTrip(openTrip);
       await _open(tester, const ExploreScreen());
       final list = find.byType(Scrollable).last;
-      for (final label in locale == 'en'
-          ? ['Possible arrival', 'Possible departure']
-          : ['Arrivée possible', 'Départ possible']) {
+      final strings = lookupAppLocalizations(Locale(locale));
+      for (final label in [strings.whatIfArrival, strings.whatIfDeparture]) {
         await tester.scrollUntilVisible(
           find.text(label),
           200,
@@ -793,7 +811,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text(label));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('OK'));
+        await tester.tap(_dialogOk(tester));
         await tester.pumpAndSettle();
       }
       final save = find.byType(FilledButton);
@@ -803,7 +821,7 @@ void main() {
     });
   }
 
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     for (final os in [1.0, 2.0, 3.1]) {
       testWidgets('date and time dialogs fit: $locale os=$os', (tester) async {
         final a = await _start(tester, os: os, locale: locale);
@@ -826,7 +844,7 @@ void main() {
             isNull,
             reason: '${screen.runtimeType}',
           );
-          await tester.tap(find.text('OK'));
+          await tester.tap(_dialogOk(tester));
           await tester.pumpAndSettle();
         }
       });
@@ -882,7 +900,7 @@ void main() {
     expect(dialog.firstDate.year, lessThanOrEqualTo(1970));
   });
 
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     testWidgets(
         'the export sheet fits and scrolls at the largest text: $locale',
         (tester) async {

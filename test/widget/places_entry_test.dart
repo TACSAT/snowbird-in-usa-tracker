@@ -129,6 +129,9 @@ void main() {
     ('en', 'georgia', 'Georgia, United States'),
     ('fr', 'nuevo leon', 'Nuevo León, Mexique'),
     ('fr', 'miquelon', 'Saint-Pierre-et-Miquelon'),
+    ('es', 'yukon', 'Yukón, Canadá'),
+    ('es', 'michoacan', 'Michoacán, México'),
+    ('es', 'nueva york', 'Nueva York, Estados Unidos'),
   ]) {
     testWidgets('search "$query" in $locale finds $expected', (tester) async {
       final (storage, trips) = await _setUp(tester);

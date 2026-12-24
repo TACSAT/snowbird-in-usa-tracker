@@ -61,8 +61,12 @@ the app never judges, but it computes any published formula the user could do by
 - **Links never name the app** (`teagarden.net/apps/days/...`): installed apps cannot
   change them. Site requirements live in the workspace repo,
   `Projects/Web-Sites/teagarden.net/REQUIREMENTS-app-hub.md`.
-- User-facing strings go through l10n: add to `lib/l10n/app_en.arb` **and**
-  `app_fr.arb`, never hard-code them in widgets.
+- User-facing strings go through l10n: add to `lib/l10n/app_en.arb`, `app_fr.arb` **and**
+  `app_es.arb`, never hard-code them in widgets. `test/logic/translation_test.dart` fails if a
+  language misses one. The Face ID prompt is in `ios/Runner/<language>.lproj/InfoPlist.strings`.
+- **The Spanish is a draft** (2026-12-24) until a fluent person has reviewed it (LNG-2). It is
+  plain Mexican Spanish, "usted"; "estancia" is a stay, "viaje" a journey. Once reviewed, change
+  `languageSpanish` to "Español" in all three files and empty `translationDraftNote`.
 
 ## Architecture
 

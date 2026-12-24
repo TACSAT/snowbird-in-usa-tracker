@@ -11,6 +11,9 @@ Created and maintained by teagarden.net
       the storefronts you ship to; hide the button on iOS if it is not.
 - [ ] Supply an app icon (1024 x 1024 px) for iOS and Android.
 - [ ] Review the French wording.
+- [ ] Review the Spanish wording (a fluent person, LNG-2), then remove the draft markers: set
+      `languageSpanish` to "Español" and empty `translationDraftNote`. Testers may see the
+      draft; the public release may not go out with it.
 - [ ] Review `PRIVACY.md`, then publish it at a public URL for both store listings.
 - [ ] Create and back up the Android upload key (below).
 - [ ] Apple Developer Program and Google Play Developer accounts.
@@ -57,7 +60,7 @@ do not want that, keep the real file elsewhere and symlink it.
 ## Device checklist (iPhone, iPad, Android)
 
 Before the real phones, run the simulator pass: `tools/device_pass.sh <device id>` (captures
-every screen in EN and FR and builds every export into `build/device_pass/`) and, on an iOS
+every screen in EN, FR and ES and builds every export into `build/device_pass/`) and, on an iOS
 simulator, `tools/lock_pass.sh <udid>` (real Face ID check). Results: `DEVICE-PASS.md`.
 
 1. First alert: permission prompt appears; the alert arrives with the app closed and open.
@@ -65,7 +68,7 @@ simulator, `tools/lock_pass.sh <udid>` (real Face ID check). Results: `DEVICE-PA
 3. Change the time zone and reopen; a delivered alert stays in the tray.
 4. Share the PDF, plain text, a multi-page PNG and the CSV, and print. Listen to the text
    file with VoiceOver and TalkBack. iPad especially.
-5. Largest text with VoiceOver and TalkBack, in English and French; open a date picker.
+5. Largest text with VoiceOver and TalkBack, in English, French and Spanish; open a date picker.
    Repeat with high contrast on, in light and dark.
 6. Run a what-if, then save it as a planned trip.
 7. Upgrade over the previous version and confirm the old trips load.

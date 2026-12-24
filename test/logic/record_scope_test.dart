@@ -207,7 +207,7 @@ void main() {
     test('text: every old line kept in order; only place and counting added',
         () {
       final r = Random(78);
-      for (final locale in ['en', 'fr']) {
+      for (final locale in ['en', 'fr', 'es']) {
         final strings = lookupAppLocalizations(Locale(locale));
         for (var n = 0; n < 60; n++) {
           final old = _legacyHistory(r);

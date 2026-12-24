@@ -414,6 +414,14 @@
       "build": { "type": "String" }
     }
   },
+  "languageSpanish": "Español (draft)",
+  "@languageSpanish": {
+    "description": "Spanish language name. The word draft goes once a fluent person has reviewed the Spanish (LNG-2)."
+  },
+  "translationDraftNote": "",
+  "@translationDraftNote": {
+    "description": "Shown while this language is an unreviewed draft. Empty means reviewed: nothing is shown."
+  },
 
   "aboutPrivacyTitle": "Your privacy",
   "@aboutPrivacyTitle": { "description": "About screen: privacy section heading." },

@@ -398,6 +398,12 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get languageSpanish => 'Español (ébauche)';
+
+  @override
+  String get translationDraftNote => '';
+
+  @override
   String get aboutPrivacyTitle => 'Votre vie privée';
 
   @override

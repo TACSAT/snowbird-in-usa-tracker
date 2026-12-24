@@ -267,6 +267,9 @@ void main() {
     await settings.setLocale(const Locale('fr'));
     await tester.pumpAndSettle();
     await walk('fr');
+    await settings.setLocale(const Locale('es'));
+    await tester.pumpAndSettle();
+    await walk('es');
 
     // EN: The hardest case: largest app text, dark, high contrast.
     // FR: Le cas le plus difficile : plus grand texte de l'appli, sombre,
@@ -292,7 +295,7 @@ void main() {
 
     // EN: 3. The exports, built as the export screen builds them.
     // FR: 3. Les exports, construits comme les construit l'écran d'export.
-    for (final locale in ['en', 'fr']) {
+    for (final locale in ['en', 'fr', 'es']) {
       final strings = lookupAppLocalizations(Locale(locale));
       for (final (scope, name) in <(Place?, String)>[
         (null, 'all'),

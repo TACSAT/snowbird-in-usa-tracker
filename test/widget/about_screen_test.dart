@@ -28,7 +28,7 @@ class _FakeLauncher extends UrlLauncherPlatform
 }
 
 void main() {
-  for (final locale in ['en', 'fr']) {
+  for (final locale in ['en', 'fr', 'es']) {
     testWidgets('buttons open their pages: $locale', (tester) async {
       tester.view.physicalSize = const Size(800, 2000);
       tester.view.devicePixelRatio = 1;

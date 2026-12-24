@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# EN: Fail unless every page the app opens answers 200, in both languages. Run before a
+# EN: Fail unless every page the app opens answers 200, in every language. Run before a
 #     release: an installed app cannot change its links.
-# FR: Échouer sauf si chaque page ouverte par l'appli répond 200, dans les deux langues. À
+# FR: Échouer sauf si chaque page ouverte par l'appli répond 200, dans chaque langue. À
 #     lancer avant une publication : une appli installée ne peut changer ses liens.
 set -uo pipefail
 
@@ -15,7 +15,7 @@ pages="
 "
 urls=("https://github.com/TACSAT/snowbird-in-usa-tracker")
 for p in $pages; do
-  for lang in en fr; do urls+=("https://teagarden.net$p?lang=$lang"); done
+  for lang in en fr es; do urls+=("https://teagarden.net$p?lang=$lang"); done
 done
 
 failed=0
